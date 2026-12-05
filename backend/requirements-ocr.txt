@@ -1,0 +1,5 @@
+-r requirements.txt
+docling>=2.50,<3
+rapidocr>=3,<4
+onnxruntime>=1.20,<2
+httpx[socks]==0.28.1

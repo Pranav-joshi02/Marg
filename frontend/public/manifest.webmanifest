@@ -1,0 +1,9 @@
+{
+  "name": "MARG Field Evidence", "short_name": "MARG Field", "id": "/field",
+  "start_url": "/field", "scope": "/", "display": "standalone",
+  "background_color": "#f6f8fa", "theme_color": "#10263f",
+  "icons": [
+    { "src": "/marg-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/marg-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

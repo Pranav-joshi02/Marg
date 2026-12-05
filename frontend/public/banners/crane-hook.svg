@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 190" width="120" height="190" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="hk-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f28b3c"/>
+      <stop offset="55%" stop-color="#df681b"/>
+      <stop offset="100%" stop-color="#9e410b"/>
+    </linearGradient>
+    <linearGradient id="hk-steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8795a4"/>
+      <stop offset="45%" stop-color="#dce4ec"/>
+      <stop offset="100%" stop-color="#4e5c6b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tension Steel Cables -->
+  <g stroke="#293848" stroke-width="2.2">
+    <line x1="40" y1="0" x2="40" y2="74"/>
+    <line x1="48" y1="0" x2="48" y2="74"/>
+    <line x1="72" y1="0" x2="72" y2="74"/>
+    <line x1="80" y1="0" x2="80" y2="74"/>
+  </g>
+  <g stroke="#92a0af" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="40" y1="0" x2="40" y2="74"/>
+    <line x1="72" y1="0" x2="72" y2="74"/>
+  </g>
+
+  <!-- Top Pulley Clevis -->
+  <rect x="34" y="64" width="52" height="14" rx="4" fill="#2c3a49" stroke="#141e29" stroke-width="1.5"/>
+
+  <!-- Pulley Sheave Block -->
+  <rect x="28" y="74" width="64" height="54" rx="14" fill="url(#hk-orange)" stroke="#1a2634" stroke-width="1.8"/>
+  <rect x="35" y="80" width="50" height="42" rx="10" fill="none" stroke="#ffd2ad" stroke-width="1.2" opacity="0.55"/>
+  <!-- Hazard Stripes -->
+  <path d="M 33 88 L 44 76 M 76 124 L 87 112" stroke="#18222d" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <!-- Center Axle & Pin -->
+  <circle cx="60" cy="101" r="13" fill="#2d3b4a" stroke="#141e29" stroke-width="1.6"/>
+  <circle cx="60" cy="101" r="6" fill="url(#hk-steel)"/>
+  <circle cx="60" cy="101" r="2.2" fill="#18222d"/>
+
+  <!-- Swivel Collar -->
+  <rect x="49" y="128" width="22" height="10" rx="3" fill="url(#hk-steel)" stroke="#1a2634" stroke-width="1.5"/>
+
+  <!-- Heavy Forged Crane Hook -->
+  <path d="M 60 138 v 9 c 0 4 14 7 14 19 c 0 11 -10 18 -20 18 c -10 0 -17 -7 -17 -16 c 0 -5 3 -8 7 -8 c 3 0 5 2 5 5 c 0 4 3 7 6 7 c 5 0 9 -4 9 -9 c 0 -6 -12 -10 -12 -16 v -9 Z" fill="url(#hk-steel)" stroke="#141e29" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Safety Latch -->
+  <line x1="40" y1="160" x2="54" y2="148" stroke="#df681b" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

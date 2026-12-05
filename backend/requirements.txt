@@ -1,0 +1,11 @@
+fastapi==0.128.0
+uvicorn==0.40.0
+python-multipart==0.0.21
+python-dotenv==1.2.2
+httpx==0.28.1
+psycopg[binary]==3.3.4
+pypdf==6.21.4
+duckdb==1.4.3
+Pillow==11.3.0
+defusedxml==0.7.1
+ezdxf==1.4.2

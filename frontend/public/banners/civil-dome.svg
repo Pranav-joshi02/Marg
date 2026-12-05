@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Civil corridor dome and construction site illustration">
+  <defs>
+    <linearGradient id="cd-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9ebfb"/>
+      <stop offset="100%" stop-color="#eaf7fe"/>
+    </linearGradient>
+    <clipPath id="cd-dome">
+      <path d="M 80 184 A 200 176 0 0 1 480 184 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="560" height="220" fill="#f7fbfe"/>
+
+  <!-- Sky Dome -->
+  <path d="M 80 184 A 200 176 0 0 1 480 184 Z" fill="url(#cd-sky)"/>
+
+  <g clip-path="url(#cd-dome)">
+    <!-- Clouds -->
+    <g fill="#ffffff" opacity="0.95">
+      <path d="M 155 56 h 74 a 10 10 0 0 0 0 -20 a 16 16 0 0 0 -30 -5 a 18 18 0 0 0 -33 7 a 10 10 0 0 0 -11 18 Z"/>
+      <path d="M 326 68 h 64 a 8 8 0 0 0 0 -16 a 13 13 0 0 0 -24 -4 a 15 15 0 0 0 -29 6 a 8 8 0 0 0 -11 14 Z"/>
+    </g>
+
+    <!-- Distant City / Corridor Skyline -->
+    <g fill="#9ed4df">
+      <rect x="92" y="106" width="22" height="78"/>
+      <rect x="118" y="92" width="18" height="92"/>
+      <rect x="142" y="114" width="26" height="70"/>
+      <rect x="174" y="84" width="24" height="100"/>
+      <rect x="206" y="102" width="20" height="82"/>
+      <rect x="234" y="74" width="18" height="110"/>
+      <rect x="260" y="96" width="26" height="88"/>
+      <rect x="330" y="76" width="20" height="108"/>
+      <rect x="358" y="92" width="26" height="92"/>
+      <rect x="392" y="68" width="22" height="116"/>
+      <polygon points="420,184 420,62 444,74 444,184"/>
+      <rect x="448" y="98" width="24" height="86"/>
+    </g>
+
+    <!-- Midground Teal Building Grid -->
+    <rect x="308" y="118" width="128" height="66" fill="#6ab3c2"/>
+    <g fill="#eaf7fe" opacity="0.88">
+      <rect x="316" y="126" width="8" height="9" rx="1"/><rect x="330" y="126" width="8" height="9" rx="1"/><rect x="344" y="126" width="8" height="9" rx="1"/><rect x="358" y="126" width="8" height="9" rx="1"/><rect x="372" y="126" width="8" height="9" rx="1"/><rect x="386" y="126" width="8" height="9" rx="1"/><rect x="400" y="126" width="8" height="9" rx="1"/><rect x="414" y="126" width="8" height="9" rx="1"/>
+      <rect x="316" y="140" width="8" height="9" rx="1"/><rect x="330" y="140" width="8" height="9" rx="1"/><rect x="344" y="140" width="8" height="9" rx="1"/><rect x="358" y="140" width="8" height="9" rx="1"/><rect x="372" y="140" width="8" height="9" rx="1"/><rect x="386" y="140" width="8" height="9" rx="1"/><rect x="400" y="140" width="8" height="9" rx="1"/><rect x="414" y="140" width="8" height="9" rx="1"/>
+      <rect x="316" y="154" width="8" height="9" rx="1"/><rect x="330" y="154" width="8" height="9" rx="1"/><rect x="344" y="154" width="8" height="9" rx="1"/><rect x="358" y="154" width="8" height="9" rx="1"/><rect x="372" y="154" width="8" height="9" rx="1"/><rect x="386" y="154" width="8" height="9" rx="1"/><rect x="400" y="154" width="8" height="9" rx="1"/><rect x="414" y="154" width="8" height="9" rx="1"/>
+    </g>
+
+    <!-- Tower Crane -->
+    <g stroke="#56a6b6" stroke-width="1.4" fill="none">
+      <rect x="307" y="48" width="12" height="136" fill="#77bfcd" stroke="none" opacity="0.35"/>
+      <line x1="307" y1="48" x2="307" y2="184"/><line x1="319" y1="48" x2="319" y2="184"/>
+      <path d="M307 60 L319 72 M319 60 L307 72 M307 72 L319 84 M319 72 L307 84 M307 84 L319 96 M319 84 L307 96 M307 96 L319 108 M319 96 L307 108"/>
+      <polygon points="282,42 384,28 384,35 282,49" fill="#78c0ce" stroke="#4c97a7" stroke-width="1.2"/>
+      <rect x="299" y="41" width="19" height="13" rx="2" fill="#4f99a8" stroke="none"/>
+      <rect x="282" y="45" width="13" height="8" rx="1" fill="#3f8290" stroke="none"/>
+      <line x1="364" y1="34" x2="364" y2="62" stroke="#4c97a7" stroke-width="1.3"/>
+      <path d="M362 62 a3 3 0 1 0 4 3" stroke="#3f8290" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Left Structure & Scaffolding -->
+  <rect x="228" y="114" width="54" height="70" fill="#6d7184"/>
+  <g fill="#f7fbfe" opacity="0.9">
+    <rect x="234" y="160" width="5" height="9"/><rect x="242" y="160" width="5" height="9"/><rect x="250" y="160" width="5" height="9"/><rect x="258" y="160" width="5" height="9"/><rect x="266" y="160" width="5" height="9"/>
+    <rect x="234" y="172" width="5" height="9"/><rect x="242" y="172" width="5" height="9"/><rect x="250" y="172" width="5" height="9"/><rect x="258" y="172" width="5" height="9"/><rect x="266" y="172" width="5" height="9"/>
+  </g>
+  <g stroke="#3f4a5a" stroke-width="2" fill="none">
+    <line x1="226" y1="90" x2="226" y2="184"/><line x1="254" y1="90" x2="254" y2="184"/><line x1="284" y1="90" x2="284" y2="184"/>
+    <line x1="226" y1="100" x2="284" y2="100"/><line x1="226" y1="115" x2="284" y2="115"/><line x1="226" y1="132" x2="284" y2="132"/>
+    <path d="M226 100 L254 115 M254 100 L226 115 M254 100 L284 115 M284 100 L254 115" stroke-width="1.3"/>
+  </g>
+
+  <!-- Left Frame Structure -->
+  <g stroke="#4b5a6b" stroke-width="2" fill="none">
+    <rect x="148" y="156" width="58" height="28" fill="#515868" stroke="none"/>
+    <line x1="156" y1="108" x2="156" y2="184"/><line x1="175" y1="104" x2="175" y2="184"/><line x1="194" y1="108" x2="194" y2="184"/>
+    <line x1="136" y1="120" x2="212" y2="120"/><line x1="136" y1="136" x2="212" y2="136"/><line x1="136" y1="152" x2="212" y2="152"/>
+  </g>
+
+  <!-- Right Tall Scaffolding -->
+  <g stroke="#3d4959" stroke-width="2" fill="none">
+    <line x1="382" y1="78" x2="382" y2="184"/><line x1="414" y1="70" x2="414" y2="184"/><line x1="446" y1="84" x2="446" y2="184"/>
+    <line x1="382" y1="92" x2="446" y2="92"/><line x1="382" y1="108" x2="446" y2="108"/><line x1="382" y1="124" x2="446" y2="124"/><line x1="382" y1="140" x2="446" y2="140"/><line x1="382" y1="156" x2="446" y2="156"/>
+    <path d="M382 92 L414 108 M414 92 L382 108 M414 92 L446 108 M446 92 L414 108 M382 108 L414 124 M414 108 L382 124 M414 108 L446 124 M446 108 L414 124 M382 124 L414 140 M414 124 L382 140 M414 124 L446 140 M446 124 L414 140" stroke-width="1.2"/>
+  </g>
+
+  <!-- Asphalt Road Base & Reflection -->
+  <rect x="64" y="180" width="432" height="12" rx="6" fill="#7c8598"/>
+  <rect x="78" y="182" width="404" height="3" rx="1.5" fill="#9ca4b6" opacity="0.6"/>
+  <g fill="#d5dce7">
+    <rect x="116" y="196" width="320" height="4" rx="2"/>
+    <rect x="150" y="203" width="256" height="4" rx="2"/>
+    <rect x="188" y="210" width="174" height="4" rx="2"/>
+  </g>
+
+  <!-- Barriers & Sand Mounds -->
+  <g>
+    <rect x="124" y="160" width="34" height="5" fill="#d97236"/><rect x="124" y="168" width="34" height="5" fill="#f29b4b"/>
+    <rect x="128" y="158" width="3" height="24" fill="#3a4554"/><rect x="151" y="158" width="3" height="24" fill="#3a4554"/>
+    <rect x="184" y="160" width="34" height="5" fill="#d97236"/><rect x="184" y="168" width="34" height="5" fill="#f29b4b"/>
+    <rect x="188" y="158" width="3" height="24" fill="#3a4554"/><rect x="211" y="158" width="3" height="24" fill="#3a4554"/>
+    <polygon points="124,184 140,174 156,184" fill="#f2c464"/>
+    <polygon points="146,184 168,167 192,184" fill="#eab34a"/>
+    <polygon points="196,184 214,173 230,184" fill="#f5cc74"/>
+  </g>
+
+  <!-- Yellow Road Paver -->
+  <g>
+    <rect x="276" y="152" width="18" height="19" rx="2" fill="#d6eff7" stroke="#536173" stroke-width="2"/>
+    <rect x="272" y="149" width="28" height="4" rx="1.5" fill="#f3c13a"/>
+    <path d="M 294 156 L 336 156 L 366 168 L 366 180 L 266 180 L 266 168 Z" fill="#f6c744"/>
+    <path d="M 252 170 L 274 164 L 274 182 L 252 182 Z" fill="#3d4959"/>
+    <rect x="282" y="175" width="60" height="9" rx="4.5" fill="#323b47"/>
+    <circle cx="288" cy="179.5" r="2.8" fill="#9ca4b6"/><circle cx="300" cy="179.5" r="2.8" fill="#9ca4b6"/><circle cx="312" cy="179.5" r="2.8" fill="#9ca4b6"/><circle cx="324" cy="179.5" r="2.8" fill="#9ca4b6"/><circle cx="336" cy="179.5" r="2.8" fill="#9ca4b6"/>
+  </g>
+
+  <!-- Stop Sign & Cones -->
+  <line x1="372" y1="166" x2="372" y2="182" stroke="#3f4a5a" stroke-width="2"/>
+  <circle cx="372" cy="162" r="5" fill="#d94e4e"/>
+  <polygon points="384,182 390,166 396,182" fill="#f58b2c"/>
+  <rect x="386" y="175" width="8" height="2.2" fill="#ffffff"/>
+  <polygon points="410,182 416,166 422,182" fill="#f58b2c"/>
+  <rect x="412" y="175" width="8" height="2.2" fill="#ffffff"/>
+
+  <!-- Mobile Crane Truck -->
+  <g>
+    <path d="M 432 180 L 432 169 L 448 169 L 456 158 L 474 158 L 484 169 L 484 180 Z" fill="#f6c744"/>
+    <polygon points="458,161 472,161 479,169 453,169" fill="#d9f0fa" stroke="#566375" stroke-width="1.2"/>
+    <path d="M 465 164 L 424 128 L 418 133 L 456 168 Z" fill="#eeb72e" stroke="#4c5666" stroke-width="1.2"/>
+    <line x1="421" y1="133" x2="421" y2="152" stroke="#3d4959" stroke-width="1.3"/>
+    <circle cx="443" cy="180" r="8" fill="#2b333e"/><circle cx="443" cy="180" r="3.5" fill="#9ea8b8"/>
+    <circle cx="474" cy="180" r="8" fill="#2b333e"/><circle cx="474" cy="180" r="3.5" fill="#9ea8b8"/>
+  </g>
+</svg>

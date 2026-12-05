@@ -1,0 +1,183 @@
+[
+  {
+    "file": "schedule.pdf",
+    "role": "schedule",
+    "scored_fields": [
+      "span_m"
+    ],
+    "facts": [
+      {
+        "asset": "design:B-81",
+        "key": "span_m",
+        "value": "30",
+        "unit": "m"
+      },
+      {
+        "asset": "design:B-82",
+        "key": "span_m",
+        "value": "18",
+        "unit": "m"
+      }
+    ],
+    "regions": [
+      {
+        "page": 1,
+        "bbox": [
+          0.08333333333333333,
+          0.2525,
+          0.20266,
+          0.275
+        ],
+        "accept_fields": [
+          "Span"
+        ]
+      },
+      {
+        "page": 2,
+        "bbox": [
+          0.08333333333333333,
+          0.2525,
+          0.20266,
+          0.275
+        ],
+        "accept_fields": [
+          "Span"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "drawing.pdf",
+    "role": "drawing",
+    "scored_fields": [
+      "span_m"
+    ],
+    "facts": [
+      {
+        "asset": "design:B-81",
+        "key": "span_m",
+        "value": "25",
+        "unit": "m"
+      }
+    ],
+    "regions": [
+      {
+        "page": 1,
+        "bbox": [
+          0.08333333333333333,
+          0.2525,
+          0.20266,
+          0.275
+        ],
+        "accept_fields": [
+          "Span"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "corrected-drawing.pdf",
+    "role": "drawing",
+    "scored_fields": [
+      "span_m"
+    ],
+    "facts": [
+      {
+        "asset": "design:B-81",
+        "key": "span_m",
+        "value": "30",
+        "unit": "m"
+      }
+    ],
+    "regions": [
+      {
+        "page": 1,
+        "bbox": [
+          0.08333333333333333,
+          0.2525,
+          0.20266,
+          0.275
+        ],
+        "accept_fields": [
+          "Span"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "scanned-drawing.pdf",
+    "role": "drawing",
+    "scored_fields": [
+      "span_m"
+    ],
+    "facts": [
+      {
+        "asset": "design:B-84",
+        "key": "span_m",
+        "value": "22",
+        "unit": "m"
+      }
+    ],
+    "regions": [
+      {
+        "page": 1,
+        "bbox": [
+          0.08333333333333333,
+          0.2525,
+          0.20266,
+          0.275
+        ],
+        "accept_fields": [
+          "Span"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mixed-report.pdf",
+    "role": "report",
+    "scored_fields": [
+      "span_m"
+    ],
+    "facts": [
+      {
+        "asset": "design:B-85",
+        "key": "span_m",
+        "value": "16",
+        "unit": "m"
+      },
+      {
+        "asset": "design:B-86",
+        "key": "span_m",
+        "value": "24",
+        "unit": "m"
+      }
+    ],
+    "regions": [
+      {
+        "page": 1,
+        "bbox": [
+          0.08333333333333333,
+          0.2525,
+          0.20266,
+          0.275
+        ],
+        "accept_fields": [
+          "Span"
+        ]
+      },
+      {
+        "page": 2,
+        "bbox": [
+          0.08333333333333333,
+          0.2525,
+          0.20266,
+          0.275
+        ],
+        "accept_fields": [
+          "Span"
+        ]
+      }
+    ]
+  }
+]

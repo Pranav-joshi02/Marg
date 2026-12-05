@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Highway viaduct construction skyline illustration">
+  <defs>
+    <linearGradient id="wh-sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e2d3b"/>
+      <stop offset="45%" stop-color="#3d4954"/>
+      <stop offset="100%" stop-color="#9e6d53"/>
+    </linearGradient>
+    <linearGradient id="wh-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f28b42" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#13212d" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" fill="url(#wh-sky)"/>
+
+  <!-- Skyline Buildings -->
+  <g fill="#263645" opacity="0.72">
+    <rect x="40" y="180" width="76" height="240"/><rect x="130" y="140" width="90" height="280"/>
+    <rect x="240" y="210" width="84" height="210"/><rect x="348" y="120" width="96" height="300"/>
+    <rect x="470" y="190" width="78" height="230"/><rect x="580" y="160" width="94" height="260"/>
+    <rect x="700" y="130" width="88" height="290"/><rect x="814" y="200" width="74" height="220"/>
+    <rect x="916" y="150" width="96" height="270"/><rect x="1036" y="184" width="110" height="236"/>
+  </g>
+
+  <!-- Tower Cranes Across Horizon -->
+  <g stroke="#e09457" stroke-width="2" fill="none" opacity="0.82">
+    <line x1="276" y1="86" x2="276" y2="380"/><line x1="292" y1="86" x2="292" y2="380"/>
+    <polygon points="150,92 430,92 418,80 162,80" fill="#d97d3a" fill-opacity="0.22"/>
+    <line x1="284" y1="48" x2="162" y2="80"/><line x1="284" y1="48" x2="418" y2="80"/>
+    <line x1="392" y1="92" x2="392" y2="178"/>
+
+    <line x1="654" y1="108" x2="654" y2="380"/><line x1="668" y1="108" x2="668" y2="380"/>
+    <polygon points="560,114 786,114 776,104 570,104" fill="#d97d3a" fill-opacity="0.2"/>
+    <line x1="661" y1="74" x2="570" y2="104"/><line x1="661" y1="74" x2="776" y2="104"/>
+  </g>
+
+  <!-- Highway Viaduct Deck & Piers -->
+  <g>
+    <rect x="0" y="310" width="1200" height="20" fill="#172430"/>
+    <rect x="0" y="306" width="1200" height="4" fill="#e87a24"/>
+    <rect x="160" y="330" width="32" height="90" fill="#15202b"/>
+    <rect x="460" y="330" width="32" height="90" fill="#15202b"/>
+    <rect x="760" y="330" width="32" height="90" fill="#15202b"/>
+    <rect x="1040" y="330" width="32" height="90" fill="#15202b"/>
+  </g>
+
+  <!-- Foreground Engineer Silhouette Right -->
+  <g transform="translate(860, 48)">
+    <path d="M 40 372 L 62 198 Q 70 166 116 166 L 204 166 Q 248 170 258 206 L 278 372 Z" fill="#17212a"/>
+    <path d="M 88 166 L 228 166 L 246 372 L 72 372 Z" fill="#e87320"/>
+    <rect x="78" y="252" width="160" height="16" fill="#f1f5f9" opacity="0.88"/>
+    <rect x="74" y="296" width="168" height="16" fill="#f1f5f9" opacity="0.88"/>
+    <circle cx="158" cy="112" r="40" fill="#2a3540"/>
+    <path d="M 114 102 a 44 36 0 0 1 88 0 Z" fill="#f1f5f9"/>
+    <rect x="104" y="98" width="108" height="10" rx="5" fill="#e2e8f0"/>
+  </g>
+
+  <rect width="1200" height="420" fill="url(#wh-glow)" opacity="0.48"/>
+</svg>

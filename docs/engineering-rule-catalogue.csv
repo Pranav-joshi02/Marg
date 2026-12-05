@@ -1,0 +1,42 @@
+ID,Family,Check,Required inputs and scope,Operator,Configuration or exception
+B01,Cost,Priced line amount,"Quantity, rate, declared amount, currency, common line and payment basis",decimal_product,"Currency rounding, allowed adjustments"
+B02,Cost,BOQ versus rate analysis,"Item, specification, unit, currency, revision, BOQ rate, final analysis rate",compare,"Item crosswalk, precision, approved premiums"
+B03,Cost,Rate component extension,"Resource quantity, resource rate, component amount, resource unit",decimal_product,Resource-specific precision
+B04,Cost,Analysis direct cost,Complete component group and declared direct cost,sum_compare,Displayed precision and excluded components
+B05,Cost,Overhead and profit,"Direct cost, ordered percentage bases, percentages, reported additions",recalculate,Approved calculation order and taxable base
+B06,Cost,Chapter subtotal,"All leaf lines in chapter, chapter subtotal, currency",sum_compare,"Continuation completeness, excluded allowances"
+B07,Cost,Estimate roll-up,"Chapter subtotals, allowances, taxes, grand total",sum_compare,Roll-up tree and rounding stage; avoid double counting
+B08,Cost,Measurement versus billed quantity,"Take-off, dimensional basis, conversion, BOQ quantity, applicable items",quantity_reconcile,"Waste, rounding and approved measurement method"
+B09,Cost,Duplicate pay line,"Bill, asset or reach, item, measurement scope, period and revision",duplicate_scope,Allow split quantities and approved alternatives
+B10,Cost,Unpriced scope,"Required measured work, BOQ item mapping, complete priced bill",anti_join,"Lump sums, bundled pay items, explicit exclusions"
+G01,Geometry,Horizontal curve radius,"Curve ID, speed, terrain, classification, measured radius",lookup_minimum,"Approved design table, edition, relaxation"
+G02,Geometry,Superelevation limit,"Curve ID, speed, terrain, applied crossfall, governing class",lookup_maximum,Percent versus ratio; approved exceptions
+G03,Geometry,Required versus provided superelevation,"Curve ID, speed, radius, calculation inputs, applied value",formula_compare,"Approved method, cap, rounding and exception"
+G04,Geometry,Transition length,"Curve ID, speed, radius, provided length, applicable design inputs",lookup_or_formula_minimum,Approved formula/table and governing criterion
+G05,Geometry,Grade by terrain,"Reach, signed gradient, terrain, length of grade",lookup_maximum,Ruling versus exceptional grade and approved length
+G06,Geometry,Vertical curve or sight-distance adequacy,"Curve class, approach and departure grades, length, design speed",lookup_or_formula_minimum,"Sight-distance method, visibility assumptions"
+G07,Geometry,Curve station sequence,"TS, SC, CS, ST, alignment direction and chainage system",ordered_interval,Station equations and reversed alignment
+S01,Structures,Vertical clearance,"Asset, passage class, clear height, governing requirement",lookup_minimum,"Traffic class, measurement datum, approved exceptions"
+S02,Structures,Deck or carriageway width,"Asset class, lanes, cross-section components, applicable width",lookup_minimum,Distinguish clear roadway from overall deck
+S03,Structures,Span arrangement reconciliation,"Same structure, revision, span count, ordered lengths and basis",vector_compare,Clear versus effective span and skew corrections
+S04,Structures,Hydraulic opening or freeboard,"Structure, design flood levels, soffit/datum, opening and criteria",lookup_or_formula_minimum,Hydraulic design basis and water-level datum
+X01,Consistency,Asset presence across sources,"Approved schedule asset, applicable drawing or design register, complete coverage",anti_join,Omissions need an exhaustive counterpart register
+X02,Consistency,Asset chainage agreement,"Verified asset identity, two stations, reference alignment and revision",compare,"Station equations, direction and tolerance"
+X03,Consistency,Drawing versus schedule dimensions,"Asset, dimension type, view, units, two independently located claims",compare,"Width, clearance, span and length are distinct fields"
+X04,Consistency,Curve schedule versus plan annotation,"Curve ID, revision, radius, transition length or superelevation on both sources",compare,Compare same parameter; label printed vs calculated
+X05,Consistency,Structure type or configuration,"Matched structure, class, cell or barrel count, opening form",enum_or_vector_compare,Approved synonym map and remodelled assets
+X06,Consistency,Major quantities across volumes,"Scope, work item, quantity, unit, approved quantity basis",quantity_reconcile,"Net/gross, provisional items, conversions"
+X07,Consistency,Inventory totals versus unique members,"Explicit class total, complete register, verified entities",count_compare,"Count by side, direction, component or structure"
+X08,Consistency,Alignment limits or package length,"Stated start/end, project length, station equations, package scope",interval_reconcile,"Realignments, station resets and exclusions"
+X09,Consistency,Survey or design values repeated across sources,"Matched investigation site or traffic station, date, method, units and value",compare,Do not compare different survey periods or scenarios
+X10,Consistency,Committed crossing versus included works,"Request, competent decision, conditions, verified location, schedule and BOQ",conditional_presence,"Separate requested, conditional, approved and rejected"
+C01,Completeness,Required deliverables and schedules,Applicable package checklist and document/section inventory,conditional_presence,"Accepted alternative titles, revisions and waivers"
+C02,Completeness,Required survey or investigation coverage,"Required reach/sites, method and intervals, observed coverage",interval_coverage,"Approved sampling design, exemptions and direction"
+C03,Completeness,Referenced attachment or drawing,"Reference ID and revision, attachment and drawing index, complete intake",reference_resolve,Superseded and external references
+C04,Completeness,Asset-specific supporting document,"Asset class, applicability, required calculation, drawing or investigation",conditional_presence,Class-specific document matrix
+C05,Completeness,"Environmental, utility and land evidence","Applicable impact, location, responsible authority, status and supporting record",conditional_presence,"Record pending, waived and obtained distinctly"
+C06,Completeness,Required fields and units,"Record type, template version, mandatory fields, units and evidence",schema_validate,"Conditional fields, permitted blanks and illegible source"
+A01,Documentation,Revision and issue metadata,"Cover, issue register, drawing title block, document ID and date",metadata_compare,Approved amendments and package issue sequence
+A02,Documentation,"Broken table, sheet or annexure reference",Printed cross-reference and indexed target in complete referenced volume,reference_resolve,"Alias, renumbered pages and annexures"
+A03,Documentation,Draft placeholders in issued documents,"Revision status, text region and exact placeholder context",flag_for_review,"Exempt quotations, standard forms and examples"
+A04,Documentation,Missing or conflicting endorsement,"Required approval roles, issue status, signature block and dates",flag_for_review,Image of a signature is not authentication

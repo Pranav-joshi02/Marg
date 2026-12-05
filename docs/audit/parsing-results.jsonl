@@ -1,0 +1,1 @@
+{"file": "sample_gad.pdf", "facts_correct": 6, "automatically_assigned": 6, "labelled_facts": 6, "assignment_precision": 1.0, "automatic_recall": 1.0, "regions_found": 0, "regions_labelled": 0, "missed_regions": [], "misses_on_unflagged_pages": [], "seconds_per_page": 0.15065826666614157, "review_items": 6}

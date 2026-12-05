@@ -1,0 +1,48 @@
+[
+  {
+    "file": "../backend/marg/sample_gad.pdf",
+    "role": "drawing",
+    "scored_fields": [
+      "span_m",
+      "width_m"
+    ],
+    "facts": [
+      {
+        "asset": "design:B-07",
+        "key": "span_m",
+        "value": "25",
+        "unit": "m"
+      },
+      {
+        "asset": "design:B-07",
+        "key": "width_m",
+        "value": "12.5",
+        "unit": "m"
+      },
+      {
+        "asset": "design:B-08",
+        "key": "span_m",
+        "value": "24",
+        "unit": "m"
+      },
+      {
+        "asset": "design:B-08",
+        "key": "width_m",
+        "value": "10.5",
+        "unit": "m"
+      },
+      {
+        "asset": "design:C-12",
+        "key": "span_m",
+        "value": "8",
+        "unit": "m"
+      },
+      {
+        "asset": "design:C-12",
+        "key": "width_m",
+        "value": "7.6",
+        "unit": "m"
+      }
+    ]
+  }
+]

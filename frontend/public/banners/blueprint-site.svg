@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Blueprint line-art construction and digital engineering illustration">
+  <rect width="560" height="220" fill="#f5faff"/>
+
+  <!-- Soft Sky-Blue Background Skyline -->
+  <g fill="#e1effd">
+    <rect x="96" y="116" width="36" height="82"/>
+    <rect x="148" y="102" width="46" height="96"/>
+    <polygon points="204,198 204,88 228,104 228,198"/>
+    <rect x="344" y="94" width="38" height="104"/>
+    <polygon points="444,198 444,104 468,90 492,104 492,198"/>
+  </g>
+
+  <!-- Ground Line -->
+  <line x1="20" y1="198" x2="540" y2="198" stroke="#6aa3df" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Blueprint Clouds -->
+  <g fill="#ffffff" stroke="#6aa3df" stroke-width="1.4">
+    <path d="M 272 28 h 22 a 4 4 0 0 0 0 -8 a 6 6 0 0 0 -11 -2 a 7 7 0 0 0 -11 2 a 4 4 0 0 0 0 8 Z"/>
+    <path d="M 150 110 h 28 a 5 5 0 0 0 0 -10 a 7 7 0 0 0 -13 -3 a 8 8 0 0 0 -15 3 a 5 5 0 0 0 0 10 Z"/>
+    <path d="M 484 114 h 24 a 4 4 0 0 0 0 -9 a 6 6 0 0 0 -11 -2 a 7 7 0 0 0 -13 2 a 4 4 0 0 0 0 9 Z"/>
+  </g>
+
+  <!-- Main Blueprint Tower Crane -->
+  <g stroke="#6aa3df" stroke-width="1.5" fill="none">
+    <rect x="370" y="190" width="44" height="8" fill="#c7e1fb"/>
+    <rect x="382" y="76" width="20" height="114" fill="#eef6ff"/>
+    <path d="M382 76 L402 94 M402 76 L382 94 M382 94 L402 112 M402 94 L382 112 M382 112 L402 130 M402 112 L382 130 M382 130 L402 148 M402 130 L382 148 M382 148 L402 166 M402 148 L382 166 M382 166 L402 184 M402 166 L382 184"/>
+    <polygon points="366,58 418,58 412,80 374,80" fill="#a8d0f9"/>
+    <rect x="182" y="54" width="338" height="10" rx="4" fill="#eef6ff"/>
+    <polygon points="222,54 234,38 358,38 368,54" fill="none"/>
+    <path d="M236 54 L250 38 M250 38 L264 54 M264 54 L278 38 M278 38 L292 54 M292 54 L306 38 M306 38 L320 54 M320 54 L334 38 M334 38 L348 54"/>
+    <line x1="392" y1="14" x2="392" y2="54"/>
+    <line x1="392" y1="20" x2="296" y2="38"/>
+    <line x1="392" y1="20" x2="464" y2="48"/>
+    <rect x="462" y="38" width="42" height="18" rx="2" fill="#c7e1fb"/>
+    <text x="483" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" font-weight="800" fill="#4f88c8" stroke="none">MARG</text>
+    <!-- Hook -->
+    <line x1="264" y1="64" x2="264" y2="96"/>
+    <path d="M264 96 a 4 4 0 1 0 5 4"/>
+  </g>
+
+  <!-- Central CAD Monitor & Workers -->
+  <g stroke="#5d97d6" stroke-width="1.6" fill="#ffffff">
+    <polygon points="274,198 286,174 308,174 320,198" fill="#d9ecfd"/>
+    <rect x="230" y="110" width="134" height="64" rx="5"/>
+    <rect x="237" y="117" width="120" height="46" rx="2" fill="#eef6ff"/>
+    <!-- Brickwork inside CAD screen -->
+    <g fill="#b5d6fa" stroke="#5d97d6" stroke-width="1">
+      <rect x="239" y="119" width="14" height="7"/><rect x="253" y="119" width="14" height="7"/><rect x="267" y="119" width="14" height="7"/><rect x="281" y="119" width="14" height="7"/>
+      <rect x="246" y="126" width="14" height="7"/><rect x="260" y="126" width="14" height="7"/><rect x="274" y="126" width="14" height="7"/>
+      <rect x="239" y="133" width="14" height="7"/><rect x="253" y="133" width="14" height="7"/><rect x="267" y="133" width="14" height="7"/>
+    </g>
+    <path d="M 310 119 h 45 v 42 h -18 v -24 h -27 Z" fill="#c7e1fb" stroke="none"/>
+    <circle cx="297" cy="146" r="6" fill="#5d97d6" stroke="none"/>
+  </g>
+
+  <!-- Scaffolding & Left/Right Workers -->
+  <g stroke="#5d97d6" stroke-width="1.4" fill="none">
+    <rect x="192" y="148" width="66" height="4" fill="#c7e1fb"/>
+    <line x1="202" y1="152" x2="202" y2="198"/><line x1="212" y1="152" x2="212" y2="198"/>
+    <path d="M202 162 h10 M202 172 h10 M202 182 h10 M202 192 h10"/>
+    <!-- Worker on scaffold -->
+    <circle cx="216" cy="130" r="3" fill="#ffffff"/><path d="M214 134 L216 142 L210 148 M216 142 L222 148 M216 137 L226 135"/>
+    <!-- Ladder & Painter on right -->
+    <line x1="340" y1="142" x2="340" y2="198"/><line x1="350" y1="142" x2="350" y2="198"/>
+    <path d="M340 152 h10 M340 164 h10 M340 176 h10 M340 188 h10"/>
+    <circle cx="334" cy="136" r="3" fill="#ffffff"/><path d="M334 140 L338 148 L346 154 M334 142 L324 134"/>
+  </g>
+
+  <!-- Left Field Tablet & Tree -->
+  <g stroke="#5d97d6" stroke-width="1.4" fill="#ffffff">
+    <rect x="134" y="140" width="38" height="58" rx="4"/>
+    <rect x="139" y="146" width="28" height="42" fill="#e1effd"/>
+    <circle cx="153" cy="166" r="5" fill="#9bc7f6"/><circle cx="153" cy="193" r="1.8" fill="#5d97d6"/>
+    <!-- Tree & Barrier -->
+    <ellipse cx="56" cy="168" rx="7" ry="12" fill="#c7e1fb"/>
+    <line x1="56" y1="168" x2="56" y2="198"/>
+    <rect x="78" y="186" width="22" height="6" fill="#c7e1fb"/>
+    <line x1="82" y1="192" x2="82" y2="198"/><line x1="96" y1="192" x2="96" y2="198"/>
+  </g>
+
+  <!-- Right Mobile Crawler Crane -->
+  <g stroke="#5d97d6" stroke-width="1.4" fill="#ffffff">
+    <path d="M 468 184 L 474 166 L 496 166 L 502 184 Z" fill="#e1effd"/>
+    <rect x="462" y="184" width="52" height="12" rx="6" fill="#c7e1fb"/>
+    <path d="M 476 172 L 434 128 L 438 124 L 482 168 Z" fill="#eef6ff"/>
+    <line x1="436" y1="128" x2="436" y2="148"/>
+    <path d="M 436 148 a 3.5 3.5 0 1 0 4 3" fill="none"/>
+  </g>
+</svg>

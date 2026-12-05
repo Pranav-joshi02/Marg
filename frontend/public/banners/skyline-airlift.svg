@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Navy and coral urban construction skyline and aerial lift illustration">
+  <rect width="560" height="220" fill="#fbf8f1"/>
+
+  <!-- Outlined Sparkle Clouds -->
+  <g fill="#ffffff" stroke="#112244" stroke-width="1.4">
+    <path d="M 462 34 h 34 a 6 6 0 0 0 0 -12 a 9 9 0 0 0 -16 -3 a 10 10 0 0 0 -18 3 a 6 6 0 0 0 0 12 Z"/>
+    <path d="M 294 74 h 30 a 5 5 0 0 0 0 -10 a 8 8 0 0 0 -14 -2 a 9 9 0 0 0 -16 2 a 5 5 0 0 0 0 10 Z"/>
+    <path d="M 38 118 h 30 a 5 5 0 0 0 0 -10 a 8 8 0 0 0 -14 -2 a 9 9 0 0 0 -16 2 a 5 5 0 0 0 0 10 Z"/>
+  </g>
+
+  <!-- Airship towing MARG banner -->
+  <g stroke="#112244" stroke-width="1.4">
+    <ellipse cx="42" cy="24" rx="22" ry="11" fill="#ffffff"/>
+    <path d="M 20 24 h 44 M 30 14 q 10 10 0 20 M 52 14 q -10 10 0 20" fill="none"/>
+    <polygon points="18,16 28,24 18,32" fill="#f1545c"/>
+    <line x1="64" y1="24" x2="82" y2="24"/>
+    <polygon points="82,16 144,16 138,24 144,32 82,32" fill="#ffffff"/>
+    <rect x="76" y="15" width="7" height="18" fill="#f1545c"/>
+    <text x="111" y="27" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" fill="#112244" stroke="none" letter-spacing="0.08em">CORRIDOR</text>
+  </g>
+
+  <!-- Helicopter Airlifting Truss -->
+  <g stroke="#112244" stroke-width="1.4">
+    <line x1="200" y1="42" x2="244" y2="42" stroke-width="2"/>
+    <line x1="222" y1="42" x2="222" y2="50"/>
+    <path d="M 206 52 h 28 l 8 10 h -36 Z" fill="#f1545c"/>
+    <polygon points="210,55 220,55 224,61 208,61" fill="#e6f2fa"/>
+    <path d="M 234 55 h 18 v -5 h 5 v 9 l -23 2 Z" fill="#112244"/>
+    <line x1="208" y1="68" x2="236" y2="68"/>
+    <line x1="222" y1="68" x2="222" y2="96"/>
+    <circle cx="222" cy="96" r="2.5" fill="#f1545c"/>
+    <polygon points="222,98 206,116 238,116" fill="none"/>
+    <rect x="206" y="110" width="32" height="6" fill="#f1545c"/>
+  </g>
+
+  <!-- Background Cream Skyline -->
+  <g fill="#e4e0d5" stroke="#112244" stroke-width="1.2">
+    <rect x="28" y="122" width="46" height="90"/>
+    <rect x="92" y="132" width="52" height="80"/>
+    <rect x="196" y="138" width="60" height="74"/>
+    <rect x="336" y="126" width="56" height="86"/>
+    <rect x="444" y="142" width="44" height="70"/>
+  </g>
+
+  <!-- Foreground Navy & Coral Buildings -->
+  <g stroke="#112244" stroke-width="1.4">
+    <!-- Coral Building -->
+    <rect x="116" y="150" width="46" height="62" fill="#f1545c"/>
+    <rect x="112" y="144" width="54" height="7" fill="#112244"/>
+    <g fill="#ffffff">
+      <rect x="124" y="158" width="22" height="6"/><rect x="124" y="168" width="22" height="6"/><rect x="124" y="178" width="22" height="6"/><rect x="124" y="188" width="22" height="6"/><rect x="124" y="198" width="22" height="6"/>
+      <rect x="150" y="158" width="6" height="6"/><rect x="150" y="168" width="6" height="6"/><rect x="150" y="178" width="6" height="6"/><rect x="150" y="188" width="6" height="6"/>
+    </g>
+
+    <!-- Striped Navy Tower -->
+    <rect x="184" y="142" width="52" height="70" fill="#112244"/>
+    <rect x="180" y="136" width="60" height="7" fill="#f1545c"/>
+    <rect x="188" y="170" width="44" height="22" fill="#ffffff"/>
+    <g stroke="#ffffff" stroke-width="2">
+      <line x1="194" y1="146" x2="194" y2="164"/><line x1="202" y1="146" x2="202" y2="164"/><line x1="210" y1="146" x2="210" y2="164"/><line x1="218" y1="146" x2="218" y2="164"/><line x1="226" y1="146" x2="226" y2="164"/>
+    </g>
+
+    <!-- Center Navy Tower -->
+    <rect x="252" y="154" width="48" height="58" fill="#112244"/>
+    <rect x="258" y="164" width="22" height="10" fill="#f1545c"/>
+    <rect x="262" y="182" width="10" height="12" fill="#ffffff"/><rect x="276" y="182" width="10" height="12" fill="#ffffff"/>
+
+    <!-- Right Radar Building -->
+    <path d="M 418 144 l -14 -14 l 14 -14" fill="#f1545c"/>
+    <line x1="414" y1="134" x2="414" y2="148"/>
+    <rect x="394" y="148" width="50" height="64" fill="#112244"/>
+    <rect x="390" y="143" width="58" height="6" fill="#f1545c"/>
+    <rect x="414" y="156" width="10" height="10" fill="#ffffff"/>
+    <rect x="414" y="172" width="10" height="10" fill="#ffffff"/>
+  </g>
+
+  <!-- Bold Navy & Coral Tower Crane -->
+  <g stroke="#112244" stroke-width="1.5" fill="none">
+    <rect x="466" y="88" width="18" height="124" fill="#ffffff"/>
+    <path d="M466 88 L484 106 M484 88 L466 106 M466 106 L484 124 M484 106 L466 124 M466 124 L484 142 M484 124 L466 142 M466 142 L484 160 M484 142 L466 160 M466 160 L484 178 M484 160 L466 178"/>
+    <polygon points="326,96 520,96 510,88 336,88" fill="#ffffff"/>
+    <path d="M342 88 L354 96 M354 88 L366 96 M366 88 L378 96 M378 88 L390 96 M390 88 L402 96 M402 88 L414 96 M414 88 L426 96 M426 88 L438 96 M438 88 L450 96 M490 88 L502 96"/>
+    <polygon points="475,58 430,88 498,88" fill="none" stroke-width="2"/>
+    <rect x="464" y="82" width="22" height="14" fill="#f1545c"/>
+    <rect x="496" y="96" width="24" height="9" fill="#112244"/>
+    <!-- Suspended Module -->
+    <line x1="364" y1="96" x2="364" y2="162"/>
+    <circle cx="364" cy="166" r="4" fill="#f1545c"/>
+    <rect x="348" y="176" width="32" height="22" fill="#ffffff"/>
+    <rect x="352" y="180" width="24" height="14" fill="#f1545c"/>
+    <rect x="328" y="198" width="194" height="14" fill="#112244"/>
+  </g>
+</svg>

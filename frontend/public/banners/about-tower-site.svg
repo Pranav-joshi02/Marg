@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420" role="img" aria-label="Sunlit highway tower crane and infrastructure hub illustration">
+  <defs>
+    <radialGradient id="at-sun" cx="0.46" cy="0.58" r="0.52">
+      <stop offset="0%" stop-color="#ffd99c" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#fcebd2" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="at-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#274c77"/>
+      <stop offset="58%" stop-color="#173252"/>
+      <stop offset="100%" stop-color="#df6d21"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="520" height="420" fill="#ffffff"/>
+  <circle cx="250" cy="240" r="200" fill="url(#at-sun)"/>
+
+  <!-- Background City & Crane Silhouette -->
+  <g fill="#f1d9bc" opacity="0.72">
+    <rect x="34" y="230" width="24" height="130"/>
+    <rect x="64" y="205" width="28" height="155"/>
+    <rect x="98" y="245" width="22" height="115"/>
+    <rect x="366" y="218" width="26" height="142"/>
+    <rect x="398" y="196" width="28" height="164"/>
+    <rect x="434" y="236" width="24" height="124"/>
+  </g>
+
+  <!-- Secondary Left Crane -->
+  <g stroke="#df9e64" stroke-width="1.4" fill="none">
+    <line x1="78" y1="158" x2="78" y2="360"/><line x1="86" y1="158" x2="86" y2="360"/>
+    <line x1="44" y1="162" x2="146" y2="162" stroke-width="2"/>
+    <line x1="82" y1="142" x2="46" y2="162"/><line x1="82" y1="142" x2="144" y2="162"/>
+  </g>
+
+  <!-- Main Golden Tower Crane -->
+  <g stroke="#d17927" stroke-width="1.8" fill="none">
+    <rect x="208" y="54" width="20" height="306" fill="#f7e1c4" opacity="0.45"/>
+    <line x1="208" y1="54" x2="208" y2="360"/><line x1="228" y1="54" x2="228" y2="360"/>
+    <path d="M208 60 L228 80 M228 60 L208 80 M208 80 L228 100 M228 80 L208 100 M208 100 L228 120 M228 100 L208 120 M208 120 L228 140 M228 120 L208 140"/>
+    <!-- Jib & Counterweight -->
+    <polygon points="116,58 372,58 362,48 126,48" fill="#e89a44" stroke="#b96317"/>
+    <path d="M136 48 L150 58 M150 48 L164 58 M164 48 L178 58 M178 48 L192 58 M242 48 L256 58 M256 48 L270 58 M270 48 L284 58 M284 48 L298 58 M298 48 L312 58 M312 48 L326 58 M326 48 L340 58"/>
+    <line x1="218" y1="18" x2="218" y2="48" stroke-width="2.2"/>
+    <line x1="218" y1="20" x2="128" y2="48"/>
+    <line x1="218" y1="20" x2="352" y2="48"/>
+    <rect x="116" y="58" width="28" height="12" rx="2" fill="#8f5321" stroke="none"/>
+    <rect x="202" y="50" width="32" height="16" rx="2" fill="#c9691b" stroke="none"/>
+    <!-- Cables & Hoisted Truss -->
+    <line x1="334" y1="58" x2="334" y2="118"/>
+    <rect x="316" y="118" width="36" height="18" rx="2" fill="#173252" stroke="#0d2038"/>
+  </g>
+
+  <!-- Central Glass & Steel Infrastructure Tower under Construction -->
+  <g>
+    <!-- Shadow / Ground Base -->
+    <ellipse cx="248" cy="364" rx="186" ry="11" fill="#0d2340"/>
+    <!-- Left Curved Wing -->
+    <path d="M 122 362 L 136 168 L 214 148 L 214 362 Z" fill="url(#at-glass)" stroke="#10263f" stroke-width="1.6"/>
+    <!-- Right Angled Wing -->
+    <path d="M 214 148 L 324 176 L 324 362 L 214 362 Z" fill="#1c3c63" stroke="#10263f" stroke-width="1.6"/>
+    <!-- Structural Steel Grid & Floor Slabs -->
+    <g stroke="#9dc1e2" stroke-width="1.4" opacity="0.72">
+      <line x1="132" y1="196" x2="324" y2="196"/><line x1="130" y1="224" x2="324" y2="224"/>
+      <line x1="128" y1="252" x2="324" y2="252"/><line x1="126" y1="280" x2="324" y2="280"/>
+      <line x1="124" y1="308" x2="324" y2="308"/><line x1="122" y1="336" x2="324" y2="336"/>
+      <line x1="164" y1="160" x2="156" y2="362"/><line x1="190" y1="154" x2="186" y2="362"/>
+      <line x1="246" y1="156" x2="246" y2="362"/><line x1="284" y1="166" x2="284" y2="362"/>
+    </g>
+    <!-- Warm Glowing Core Lights -->
+    <g fill="#ffb463" opacity="0.88">
+      <rect x="224" y="256" width="14" height="20" rx="1"/><rect x="252" y="256" width="20" height="20" rx="1"/>
+      <rect x="192" y="284" width="16" height="20" rx="1"/><rect x="224" y="284" width="14" height="20" rx="1"/>
+      <rect x="252" y="284" width="20" height="20" rx="1"/><rect x="192" y="312" width="16" height="20" rx="1"/>
+      <rect x="224" y="312" width="14" height="20" rx="1"/>
+    </g>
+    <!-- Foreground Scaffolding Frames -->
+    <g stroke="#e89a44" stroke-width="1.8" fill="none">
+      <rect x="148" y="132" width="142" height="32" stroke-dasharray="6 4"/>
+      <line x1="176" y1="132" x2="176" y2="164"/><line x1="214" y1="132" x2="214" y2="164"/><line x1="254" y1="132" x2="254" y2="164"/>
+    </g>
+  </g>
+</svg>

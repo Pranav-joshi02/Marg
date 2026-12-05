@@ -1,0 +1,39 @@
+name: marg-shared
+
+x-supabase: &supabase
+  MARG_MODE: shared
+  PGSSLMODE: "${PGSSLMODE:-prefer}"
+  MARG_DATABASE_URL: "${MARG_DATABASE_URL:?Set MARG_DATABASE_URL in the shared Compose env file}"
+  SUPABASE_URL: "${SUPABASE_URL:?Set the Supabase URL reachable by the containers}"
+  SUPABASE_ANON_KEY: "${SUPABASE_ANON_KEY:?Set the Supabase anon key}"
+  SUPABASE_SERVICE_ROLE_KEY: "${SUPABASE_SERVICE_ROLE_KEY:?Set the Supabase service role key}"
+
+services:
+  frontend:
+    build:
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: "${MARG_PUBLIC_SUPABASE_URL:-${SUPABASE_URL}}"
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: "${SUPABASE_ANON_KEY}"
+  backend:
+    image: marg-shared-backend:local
+    environment:
+      <<: *supabase
+      OLLAMA_URL: "${MARG_CONTAINER_OLLAMA_URL:-${OLLAMA_URL:-http://ollama:11434}}"
+  worker:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    image: marg-shared-backend:local
+    pull_policy: never
+    command: ["python", "-m", "marg.worker"]
+    environment:
+      <<: *supabase
+      MARG_ENABLE_OCR: "${MARG_ENABLE_OCR:-${MARG_INSTALL_OCR:-0}}"
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - marg_data:/data
+    restart: unless-stopped

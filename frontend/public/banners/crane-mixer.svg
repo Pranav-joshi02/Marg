@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Indigo tower crane and concrete mixer construction illustration">
+  <rect width="560" height="220" fill="#f8f9ff"/>
+  <line x1="20" y1="196" x2="540" y2="196" stroke="#2c2b6f" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Outline Clouds -->
+  <g fill="#ffffff" stroke="#2c2b6f" stroke-width="1.5">
+    <path d="M 68 52 h 34 a 6 6 0 0 0 0 -12 a 9 9 0 0 0 -16 -4 a 10 10 0 0 0 -18 4 a 6 6 0 0 0 0 12 Z"/>
+    <path d="M 432 126 h 32 a 5 5 0 0 0 0 -10 a 8 8 0 0 0 -14 -3 a 9 9 0 0 0 -18 3 a 5 5 0 0 0 0 10 Z"/>
+  </g>
+
+  <!-- Left Rebar & Multi-story Building -->
+  <g stroke="#2c2b6f" stroke-width="1.3">
+    <!-- Rebar rods -->
+    <line x1="70" y1="138" x2="70" y2="112"/><line x1="84" y1="138" x2="84" y2="104"/><line x1="100" y1="138" x2="100" y2="116"/>
+    <line x1="138" y1="64" x2="138" y2="42"/><line x1="158" y1="64" x2="158" y2="34"/><line x1="186" y1="64" x2="186" y2="45"/>
+    <!-- Left dark & pink wing -->
+    <rect x="34" y="168" width="28" height="28" fill="#18194a"/>
+    <rect x="64" y="142" width="52" height="54" fill="#7779f2"/>
+    <rect x="64" y="150" width="44" height="38" fill="#ff4e7a"/>
+    <rect x="74" y="158" width="7" height="9" fill="#18194a"/>
+    <rect x="92" y="158" width="7" height="9" fill="#18194a"/>
+    <rect x="74" y="176" width="12" height="20" fill="#18194a"/>
+    <!-- Coral boom accent -->
+    <path d="M 76 112 h 52 v 8 h -52 a 4 4 0 0 1 0 -8 Z" fill="#ff4e7a"/>
+    <!-- Main tower -->
+    <rect x="122" y="72" width="98" height="124" fill="#7779f2"/>
+    <rect x="132" y="64" width="74" height="8" fill="#18194a"/>
+    <rect x="166" y="64" width="46" height="8" fill="#5e60df"/>
+    <!-- White structural bays -->
+    <rect x="130" y="80" width="34" height="20" fill="#ffffff"/>
+    <rect x="130" y="106" width="34" height="20" fill="#ffffff"/>
+    <rect x="130" y="132" width="34" height="20" fill="#ffffff"/>
+    <rect x="130" y="160" width="34" height="36" fill="#ffffff"/>
+    <!-- Glass Grid Column -->
+    <rect x="174" y="98" width="12" height="98" fill="#18194a"/>
+    <rect x="186" y="98" width="40" height="98" fill="#ffffff"/>
+    <path d="M 206 98 v 98 M 186 118 h 40 M 186 138 h 40 M 186 158 h 40 M 186 178 h 40" fill="none"/>
+    <!-- Right annex -->
+    <polygon points="226,106 266,106 274,118 226,118" fill="#18194a"/>
+    <rect x="226" y="118" width="56" height="78" fill="#7779f2"/>
+    <rect x="246" y="128" width="8" height="14" fill="#18194a"/>
+    <rect x="260" y="128" width="8" height="14" fill="#18194a"/>
+    <polygon points="226,162 242,196 226,196" fill="#18194a"/>
+  </g>
+
+  <!-- Tower Crane -->
+  <g stroke="#2c2b6f" stroke-width="1.3" fill="none">
+    <!-- Stepped Base -->
+    <rect x="282" y="176" width="56" height="10" fill="#7779f2"/>
+    <rect x="292" y="168" width="40" height="8" fill="#7779f2"/>
+    <rect x="256" y="186" width="82" height="10" fill="#7779f2"/>
+    <!-- Lattice Mast -->
+    <rect x="304" y="42" width="14" height="126" fill="#ffffff"/>
+    <path d="M304 42 L318 56 M318 42 L304 56 M304 56 L318 70 M318 56 L304 70 M304 70 L318 84 M318 70 L304 84 M304 84 L318 98 M318 84 L304 98 M304 98 L318 112 M318 98 L304 112 M304 112 L318 126 M318 112 L304 126 M304 126 L318 140 M318 126 L304 140 M304 140 L318 154 M318 140 L304 154 M304 154 L318 168 M318 154 L304 168"/>
+    <!-- Boom & Tie Cables -->
+    <polygon points="246,42 396,42 406,52 256,52" fill="#ffffff"/>
+    <path d="M262 42 L274 52 M274 42 L286 52 M286 42 L298 52 M324 42 L336 52 M336 42 L348 52 M348 42 L360 52 M360 42 L372 52 M372 42 L384 52 M384 42 L396 52"/>
+    <line x1="311" y1="16" x2="311" y2="42"/>
+    <line x1="311" y1="20" x2="256" y2="42"/>
+    <line x1="311" y1="20" x2="386" y2="42"/>
+    <rect x="262" y="52" width="20" height="8" fill="#ff4e7a"/>
+    <circle cx="311" cy="20" r="2.5" fill="#ffffff"/>
+    <circle cx="256" cy="42" r="2.5" fill="#ffffff"/>
+    <circle cx="386" cy="42" r="2.5" fill="#ffffff"/>
+    <!-- Suspended Precast Load -->
+    <line x1="391" y1="52" x2="391" y2="82"/>
+    <line x1="397" y1="52" x2="397" y2="82"/>
+    <path d="M 388 82 h 12 v 5 a 4 4 0 0 1 -12 0 Z" fill="#ff4e7a"/>
+    <path d="M 394 90 v 4 L 372 102 M 394 94 L 416 102"/>
+    <rect x="370" y="102" width="48" height="32" fill="#7779f2"/>
+    <line x1="378" y1="112" x2="410" y2="112"/><line x1="378" y1="122" x2="410" y2="122"/>
+  </g>
+
+  <!-- Concrete Mixer Truck -->
+  <g stroke="#2c2b6f" stroke-width="1.4">
+    <path d="M 366 178 L 368 156 L 388 150 L 396 150 L 396 178 Z" fill="#ff4e7a"/>
+    <polygon points="373,167 375,157 389,155 389,167" fill="#18194a"/>
+    <path d="M 412 154 L 478 144 L 494 152 L 498 168 L 486 178 L 412 178 Z" fill="#ff4e7a"/>
+    <rect x="410" y="152" width="6" height="28" fill="#7779f2"/>
+    <path d="M 362 186 h 144 l -8 -10 h -48 l -6 10 h -28 l -6 -10 h -44 Z" fill="#7779f2"/>
+    <circle cx="390" cy="188" r="10" fill="#ffffff"/><circle cx="390" cy="188" r="4.5" fill="#7779f2"/>
+    <circle cx="424" cy="188" r="10" fill="#ffffff"/><circle cx="424" cy="188" r="4.5" fill="#7779f2"/>
+    <circle cx="468" cy="188" r="10" fill="#ffffff"/><circle cx="468" cy="188" r="4.5" fill="#7779f2"/>
+    <circle cx="494" cy="188" r="10" fill="#ffffff"/><circle cx="494" cy="188" r="4.5" fill="#7779f2"/>
+  </g>
+</svg>

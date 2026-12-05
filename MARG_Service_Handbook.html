@@ -1,0 +1,1537 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MARG | Service Implementation Handbook</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f7f9;color:#243649;font:15px/1.64 system-ui,-apple-system,Segoe UI,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:285px;background:#10263f;color:#fff;padding:22px 18px;overflow:auto}aside h1{font-size:27px;letter-spacing:.08em;margin:0}aside p{font-size:12px;color:#c7d8e5}nav a{color:#e2edf5;text-decoration:none;display:block;padding:8px 9px;border-radius:5px;font-size:13px}nav a:hover,nav a:focus{background:#254760}main{margin-left:285px;max-width:1250px;padding:36px 40px 60px}header{padding:32px;background:#10263f;color:white;border-radius:10px}header h1{font-size:34px;line-height:1.18;margin:8px 0}header p{color:#d2e4ef}header small{color:#75ddd5;letter-spacing:.12em;text-transform:uppercase}section{background:white;border:1px solid #d9e1e8;border-radius:9px;margin:24px 0;padding:30px;scroll-margin-top:14px}section h1{font-size:27px;color:#10263f;line-height:1.24;margin:0 0 14px;border-bottom:3px solid #087e83;padding-bottom:15px}h2{font-size:20px;color:#12666a;margin:28px 0 9px}h3{font-size:16px;color:#10263f}table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto;margin:16px 0}thead{background:#10263f;color:#fff}td,th{padding:9px 12px;border:1px solid #dce4eb;text-align:left;vertical-align:top}td:first-child{min-width:125px}tbody tr:nth-child(even){background:#f3f7f9}pre{background:#edf2f5;padding:14px;border-radius:6px;overflow:auto;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:ui-monospace,Consolas,monospace;color:#16495a;overflow-wrap:anywhere;font-size:.92em}a{color:#087e83}input{width:100%;padding:10px;border:1px solid #8096a8;border-radius:5px;background:white;color:#10263f;font:inherit}button{font:inherit;background:#fff;color:#10263f;border:1px solid #b4c7d6;padding:7px 12px;border-radius:5px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1dbcb3;outline-offset:2px}.top{display:block;margin-top:25px;font-size:13px}.summary{display:flex;gap:20px;flex-wrap:wrap}.summary strong{font-size:24px;color:#75ddd5;display:block}.summary div{font-size:12px}.mobile{display:none}@media(max-width:800px){aside{position:static;width:auto;max-height:390px}main{margin:0;padding:12px}section{padding:18px}header{padding:22px}header h1{font-size:27px}.mobile{display:block}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{aside,.top,button{display:none}main{margin:0;max-width:none;padding:0}section{page-break-before:always;border:none;margin:0;padding:0}header{background:white;color:#10263f}header p,header small,.summary strong{color:#10263f}table{display:table;font-size:10px}thead{display:table-header-group;color:#10263f;background:#e9f0f3}tr{break-inside:avoid}pre{font-size:9px}h2,h3{break-after:avoid}}[hidden]{display:none!important}</style></head><body><aside id="home"><h1>MARG</h1><p>ENGINEERING IMPLEMENTATION · V1.1</p><label for="search">Search service content</label><input id="search" type="search" placeholder="e.g. geofence, BOQ, proof" autocomplete="off"><p id="matches" aria-live="polite">15 documents</p><nav><a href="#s00">00 | Shared architecture and integration contract</a><a href="#s01">S01 | Intake and document registry</a><a href="#s02">S02 | Layout, OCR and adaptive extraction</a><a href="#s03">S03 | Table, schedule and BOQ intelligence</a><a href="#s04">S04 | Engineering drawing and GAD intelligence</a><a href="#s05">S05 | Canonical facts, normalization and identity resolution</a><a href="#s06">S06 | Highway Evidence Graph and GIS intelligence</a><a href="#s07">S07 | Standards and clause knowledge base</a><a href="#s08">S08 | Rule compiler and expert-controlled registry</a><a href="#s09">S09 | Engineering validation and cross-document consistency</a><a href="#s10">S10 | Proof-carrying observations and support verification</a><a href="#s11">S11 | Revision intelligence and impact propagation</a><a href="#s12">S12 | Governance review, user access and reporting</a><a href="#s13">S13 | Mobile field inspection, geolocation and evidence capture</a><a href="#s14">S14 | Evaluation, performance, operations and deployment</a></nav></aside><main><header><small>Architecture and delivery</small><h1>Service implementation handbook</h1><p>Multi-source Audit and Road Governance · P0 + P1 + mobile field inspection · Proposed design, 2 December 2026</p><div class="summary"><div><strong>14</strong>Service specifications</div><div><strong>01</strong>Shared integration contract</div><div><strong>14,838</strong>Approximate words</div></div><p>Use the left navigation or search by field, endpoint, screen or service. Source: MARG Master PRD v1.0 and supplied NHAI notice. No sample DPR dataset or engineering clause thresholds have been verified.</p><button onclick="window.print()">Print handbook</button></header><section id="s00" class="service"><h1>00 | Shared architecture and integration contract</h1>
+<p><strong>MARG — Multi-source Audit and Road Governance</strong><br />
+Implementation specification v1.1 · 2 December 2026 · Proposed P0/P1 + mobile.<br />
+Basis: MARG_PRD.md v1.0, sections 01–20; NHAI Hackathon 8.0 notice pp. 1–3. This pack expands the PRD into implementable design contracts; it is not a claim of implemented functionality or verified sample compatibility.</p>
+<h2>1. System topology and ownership</h2>
+<pre><code class="language-mermaid">flowchart TD
+    U[Web portal / mobile PWA] --&gt; API[FastAPI modular application]
+    API --&gt; DB[(PostgreSQL + PostGIS)]
+    API --&gt; FS[(Private immutable object store)]
+    API --&gt; Q[Persisted jobs / outbox]
+    Q --&gt; W[Bounded CPU / optional GPU workers]
+    W --&gt; S1[S01 intake]
+    S1 --&gt; S2[S02 layout OCR]
+    S1 --&gt; S3[S03 table BOQ]
+    S1 --&gt; S4[S04 drawings]
+    S2 --&gt; S5[S05 normalization]
+    S3 --&gt; S5
+    S4 --&gt; S5
+    S5 --&gt; S6[S06 evidence graph GIS]
+    S7[S07 clauses] --&gt; S8[S08 rule compiler]
+    S6 --&gt; S9[S09 validation]
+    S8 --&gt; S9
+    S9 --&gt; S10[S10 proof gate]
+    S10 --&gt; S12[S12 officer review]
+    S11[S11 revision impact] --&gt; Q
+    S13[S13 mobile field] --&gt; S6
+    S13 --&gt; S12
+    S14[S14 evaluation operations] -. monitors .-&gt; W
+    DB --&gt; A[Revision-pinned Parquet / DuckDB read model]
+    A --&gt; API
+</code></pre>
+<p>Use a modular monolith, not fourteen network services. Service names denote bounded contexts, their data ownership and test boundaries. Python packages <code>marg/services/s01_intake</code> through <code>s14_ops</code> expose typed interfaces; <code>marg/contracts</code>, <code>marg/db</code>, <code>marg/security</code>, <code>marg/jobs</code> are shared. Frontend <code>apps/web/src/features/s01...s14</code>; mobile <code>/field</code> PWA shares typed API client and design tokens. Alembic migrations version the database; Pydantic models version request/event schemas; OpenAPI generates TypeScript types. No browser connects to database. SQLite is only a single-user alternative; shared mobile uses the server. Worker jobs write staging results then atomically publish complete or explicitly partial runs. DuckDB snapshots are analytics, not a second system of record.</p>
+<h2>2. Shared relational model and constraints</h2>
+<p>Each service's schema is a proposed table dictionary, not executable migrations. <code>uuid</code> primary keys are denoted PK; FK means foreign key; <code>tstz</code> is UTC timestamp with timezone; <code>num</code> is PostgreSQL numeric (never binary float for money); <code>jsonb</code> stores versioned extensible payloads. Unless explicitly global, every row has <code>project_id uuid NOT NULL</code>, <code>created_at tstz NOT NULL</code>, and an authorized scope. Use composite project-aware foreign keys or equivalent checked constraints to prevent cross-project references. All source-derived records are immutable/versioned; mutable workflow rows carry <code>row_version int</code> for compare-and-swap. Nullable numeric values are unknown, not zero. Store raw values and unit text before normalization.</p>
+<table>
+<thead>
+<tr>
+  <th>Table / owner</th>
+  <th>Primary schema and invariants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>projects / S12</td>
+  <td>id uuid PK, name text, nh_number text?, lifecycle text, owner_org_id uuid; project membership scoped</td>
+</tr>
+<tr>
+  <td>project_revisions / S11</td>
+  <td>id PK, project_id FK, parent_revision_id FK?, manifest_hash char(64), status, frozen_at tstz?; frozen revisions immutable</td>
+</tr>
+<tr>
+  <td>source_documents / S01</td>
+  <td>id PK, logical_path text, source_role text, parent_document_id FK?</td>
+</tr>
+<tr>
+  <td>source_versions / S01</td>
+  <td>id PK, document_id FK, object_key text, sha256 char(64), mime text, bytes bigint, status, prior_version_id FK?</td>
+</tr>
+<tr>
+  <td>revision_sources / S11</td>
+  <td>revision_id FK, source_version_id FK, role; unique pair; explicit included set</td>
+</tr>
+<tr>
+  <td>source_units / S01</td>
+  <td>id PK, source_version_id FK, kind, locator jsonb, ordinal int, inventory_status; one per page/sheet/slide/layer/etc.</td>
+</tr>
+<tr>
+  <td>extraction_runs / S02</td>
+  <td>id PK, source_version_id FK, adapter/model versions, config_hash, stage, status, metrics jsonb</td>
+</tr>
+<tr>
+  <td>evidence_blocks / S02</td>
+  <td>id PK, unit_id FK, run_id FK, parent_block_id FK?, kind, locator jsonb, raw_text text?, object_key text?, confidence num?, status</td>
+</tr>
+<tr>
+  <td>field_definitions / S05</td>
+  <td>id PK, field_key text, schema_version int, datatype, unit_dimension, domain, sensitivity, visualizer, aliases jsonb</td>
+</tr>
+<tr>
+  <td>facts / S05</td>
+  <td>id PK, field_definition_id FK, subject_type, subject_id uuid?, raw_value jsonb, value_num num?, value_text text?, value_json jsonb?, original_unit, canonical_unit, source_version_id FK, status, run_id FK; append-only</td>
+</tr>
+<tr>
+  <td>fact_evidence / S05</td>
+  <td>fact_id FK, evidence_id FK, role; unique pair; same project</td>
+</tr>
+<tr>
+  <td>alignments / S06</td>
+  <td>id PK, reference_system, geometry geometry?, source_version_id FK?, calibration_status</td>
+</tr>
+<tr>
+  <td>assets / S06</td>
+  <td>id PK, alignment_id FK?, type, external_id text?, start_m num?, end_m num?, direction, geometry geometry?, status</td>
+</tr>
+<tr>
+  <td>entity_links / S05</td>
+  <td>id PK, candidate_subject_id, asset_id FK, match_score num?, method, state, decision_id?; accepted links versioned</td>
+</tr>
+<tr>
+  <td>relationships / S06</td>
+  <td>id PK, from_type/id, to_type/id, relation, provenance jsonb, state; typed endpoint registry</td>
+</tr>
+<tr>
+  <td>clauses / S07</td>
+  <td>id PK, edition_id FK, locator, text/evidence_id, applicability, status; authorized library scope</td>
+</tr>
+<tr>
+  <td>rule_versions / S08</td>
+  <td>id PK, rule_id FK, version, dsl jsonb, approval state, clause_id FK?; immutable approved snapshot</td>
+</tr>
+<tr>
+  <td>validation_runs / S09</td>
+  <td>id PK, revision_id FK, rule_set_hash, status, input_snapshot_hash</td>
+</tr>
+<tr>
+  <td>check_results / S09</td>
+  <td>id PK, run_id FK, rule_version_id FK, subject_id, outcome, trace jsonb, input_hash; unique run/rule/subject/comparison_key</td>
+</tr>
+<tr>
+  <td>observations / S10</td>
+  <td>id PK, check_id FK, proof_id FK, proposed_severity, review_state, row_version; proof immutable</td>
+</tr>
+<tr>
+  <td>field_tasks / S13</td>
+  <td>id PK, asset_id FK?, observation_id FK?, assignee_id, target via field_task_targets (S13), status, row_version</td>
+</tr>
+<tr>
+  <td>field_evidence / S13</td>
+  <td>id PK, task_id FK, original_object_key, sha256, captured_at, received_at, observed_point, accuracy_m, location_status, review_state</td>
+</tr>
+<tr>
+  <td>jobs / S14</td>
+  <td>id PK, kind, payload, state, attempt, lease_until, idempotency_key, trace_id, error_code</td>
+</tr>
+<tr>
+  <td>audit_events / S12</td>
+  <td>id PK, actor_id, action, target_type/id, before/after jsonb, reason, occurred_at; append only</td>
+</tr>
+<tr>
+  <td>outbox / S14</td>
+  <td>id PK, event_type, payload, schema_version, trace_id, publish_state; committed in same transaction as domain change</td>
+</tr>
+</tbody>
+</table>
+<p>This table is a cross-service summary; service-owned table dictionaries provide the detailed fields and cardinalities. Resolve any naming differences in a shared migration review before coding. Create B-tree indexes <code>(project_id, revision_id)</code> where applicable, facts by <code>(project_id, field_definition_id, subject_id)</code> and source version, links by asset, checks by run/outcome, and observations by project/review state/severity. GiST indexes on verified geometry; interval indexes or sorted numeric bounds for chainage. Unique constraints enforce one idempotent action per operation key. Use relational fact-to-evidence join, not arrays alone. Generic JSONB is for unknown/nested values, not a substitute for typed numeric fields. Snapshot membership resolves included source versions and derived run versions; changing an approved fact or link creates a new derivation and invalidates affected checks (S11).</p>
+<h2>3. Evidence and API contracts</h2>
+<p>Canonical locator (synthetic example):</p>
+<pre><code class="language-json">{&quot;kind&quot;:&quot;pdf_region&quot;,&quot;page_index&quot;:17,&quot;page_label&quot;:&quot;18&quot;,&quot;bbox&quot;:[0.12,0.24,0.42,0.29],&quot;coordinate_space&quot;:&quot;normalized_top_left&quot;,&quot;rotation_deg&quot;:0,&quot;table_id&quot;:null,&quot;cell&quot;:null}
+</code></pre>
+<p>Store original native coordinate transform and page dimensions separately; PDF normalized boxes use top-left [0,1]; sheet locators use sheet name and cell range; CAD uses layer/entity handle and drawing coordinate system; GIS uses feature ID and CRS; text/JSON uses record/path and offsets. Evidence links must resolve within an authorized source version. Unknown geometry uses explicit null, not fabricated coordinates.</p>
+<p>API root <code>/api/v1</code>; all <code>:id</code> routes in service specs mean UUID path parameters. Each response carries <code>request_id</code> and where relevant <code>revision_id</code>, <code>data</code>, <code>warnings</code>, <code>next_cursor</code>. Job submission returns HTTP 202 with <code>job_id</code> and URL; repeated idempotency key with identical payload returns same resource, different payload returns 409. Error envelope: <code>{&quot;error&quot;:{&quot;code&quot;:&quot;AMBIGUOUS_UNIT&quot;,&quot;message&quot;:&quot;Unit not verified&quot;,&quot;retryable&quot;:false},&quot;request_id&quot;:&quot;...&quot;}</code>. Standard HTTP 400 malformed, 401 sign-in, 403 authorized scope failure, 404 unknown or concealed object, 409 stale row/revision, 413 size, 422 invalid input, 429 rate limit, 503 temporary failure. Cursor pagination ordered by stable sort+ID; default 50, proposed max 200. All writes authenticated, CSRF-protected where cookies apply, audited; no direct file paths or unrestricted user SQL. Signed object downloads expire and are checked against current authorization before issue.</p>
+<p>Event envelope: <code>event_id</code>, <code>type</code>, <code>schema_version</code>, <code>project_id</code>, <code>revision_id</code> (nullable only when not yet attached), <code>occurred_at</code>, <code>trace_id</code>, <code>payload</code>. Outbox consumers deduplicate by event ID, tolerate replay/out-of-order messages and compare revision/row version; no exactly-once transport promise. SSE <code>/projects/:id/events</code> reports committed changes with resume cursor, polling fallback. Do not send raw confidential content in events. Primary connections:</p>
+<table>
+<thead>
+<tr>
+  <th>Producer → event</th>
+  <th>Consumer → effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>S01 source.ingested</td>
+  <td>S02–S04 adapter jobs; S11 revision membership</td>
+</tr>
+<tr>
+  <td>S02–S04 evidence.extracted</td>
+  <td>S05 map facts, S14 stage metrics</td>
+</tr>
+<tr>
+  <td>S05 fact.updated / identity.changed</td>
+  <td>S06 graph refresh, S11 invalidation</td>
+</tr>
+<tr>
+  <td>S07 clause.changed / S08 rule.activated</td>
+  <td>S11 dependent rules, S09 rerun</td>
+</tr>
+<tr>
+  <td>S09 check.completed</td>
+  <td>S10 gate; S14 metrics</td>
+</tr>
+<tr>
+  <td>S10 observation.changed</td>
+  <td>S12 queue and all linked charts</td>
+</tr>
+<tr>
+  <td>S11 revision.changed</td>
+  <td>S09 plan, stale markers, analytics refresh</td>
+</tr>
+<tr>
+  <td>S13 field.evidence_committed</td>
+  <td>S06 field relation, S12 pending review, S09 optional location check</td>
+</tr>
+<tr>
+  <td>S12 review.changed</td>
+  <td>S11 if accepted fact/link correction; dashboard and reports</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Unified UI contract and motion system</h2>
+<p>Desktop shell: 12-column grid, 240px collapsible left nav, top project/revision selector, filter/search header, content canvas and resizable evidence drawer. Mobile: 4-column grid, bottom task/capture/outbox nav, thumb-friendly controls. Use navy #10263F, teal #087E83, off-white #F6F8FA, slate text, semantic amber/red with icons and words, not color only. Governance identity is prototype branding; no official insignia or implied endorsement. All screens include loading, empty, partial, stale, denied, offline and error states when relevant. Persistent URL parameters <code>revision</code>, <code>asset</code>, <code>domain</code>, <code>chainage_from</code>, <code>chainage_to</code>, <code>severity</code>, <code>status</code>, <code>source</code> synchronize chart/table/map selection; clear invalid selections on project change. Clicking any number reveals denominator, units, source and exact records. Export raw rows under same filter and snapshot. Unknown fields get typed generic renderers rather than being hidden. Field definitions pick numeric histogram, category distribution, temporal timeline, interval strip, geometry map, nested table/tree, searchable text, image/media gallery or simple value panel. No arbitrary aggregation of incompatible units or overlapping quantities.</p>
+<p>Motion: CSS/Motion 120–250ms drawer/filter changes; one-time 300–600ms chart reveal; optional GSAP scroll chapters on overview only. Use actual committed progress, never fabricated animation percentages. Offscreen canvases pause, no scroll hijack, <code>prefers-reduced-motion</code> plus app switch; static chart/table equivalents, keyboard focus and accessible labels. Lazy import map/graph/3D; schematic fallback for missing GIS. Virtualize long tables, decimate plots only for display, preserve raw detail. Target GIGW/WCAG accessibility testing, not claimed certification.</p>
+<h2>5. Cross-service acceptance and delivery</h2>
+<ul>
+<li>Vertical slice: mixed sample → S01 inventory → S02/S03 (S04 for available GAD) → S05–S06 identity → S09 comparison → S10 proof → S12 review → S13 assigned photo and desktop pending evidence. S07/S08 provide only verified technical rules; S11 revision rerun; S14 benchmark.</li>
+<li>Test synthetic fixture (not NHAI sample): schedule bridge B-07 span 30 m, GAD 25 m, same confirmed asset; explicit approved comparison tolerance; fail delta 5 m, two locators, no invented code clause. Change GAD to 30 m, revalidate, retain old result and await officer closure. Add unknown field and missing drawing; show generic value and insufficient evidence. Submit mobile photo offline then retry; one committed record, pending verification.</li>
+<li>Target reference hardware 8 CPU cores/16 GB RAM; bounded workers, lazy models; proposed ≤12 GB peak RSS, ≥3× adaptive baseline speedup, p95 common dashboard query ≤2 s; validate on representative format mix, not promises. Accuracy targets from PRD: report field accuracy, discrepancy recall/precision, citation precision, unsupported observations, coverage, memory/time and heavy inference share.</li>
+<li>Safety: no macros, no external document links executed, no untrusted prompt tool actions, no arbitrary code from DSL. Restricted sample remains in authorized local/private infrastructure; no public redistribution. Review licenses and official code access. No automated final approval, no perfect extraction or fraud-proof GPS claims.</li>
+<li>Integration gate: migrations, API schemas and fixtures reviewed together; each service delivers unit tests, integration test, accessible UI state tests, measured stage timing, README/config and sample-independent fixtures. See individual service docs for implementation detail.</li>
+</ul>
+<h2>6. Delivery dependency and screen responsibility matrix</h2>
+<table>
+<thead>
+<tr>
+  <th>Service</th>
+  <th>Implementation prerequisites</th>
+  <th>Primary screen / UI owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>S01</td>
+  <td>Project/auth + object store + jobs</td>
+  <td>Documents / source tree</td>
+</tr>
+<tr>
+  <td>S02</td>
+  <td>Source units + adapters</td>
+  <td>Evidence / region inspector</td>
+</tr>
+<tr>
+  <td>S03</td>
+  <td>S01 sheets and S02 PDF regions</td>
+  <td>Table inspector / cost extraction</td>
+</tr>
+<tr>
+  <td>S04</td>
+  <td>S01 vector/CAD + S02 crop engine</td>
+  <td>Drawing X-ray / dimension inspector</td>
+</tr>
+<tr>
+  <td>S05</td>
+  <td>S02–04 evidence + field registry, S06 asset IDs</td>
+  <td>Data Explorer / identity review</td>
+</tr>
+<tr>
+  <td>S06</td>
+  <td>Project/alignment scaffold; S05 claims after extraction</td>
+  <td>Corridor / geometry / evidence constellation</td>
+</tr>
+<tr>
+  <td>S07</td>
+  <td>Authorized standards, S01–02 extraction</td>
+  <td>Standards library</td>
+</tr>
+<tr>
+  <td>S08</td>
+  <td>S05 field registry, S07 approved clauses</td>
+  <td>Rule studio</td>
+</tr>
+<tr>
+  <td>S09</td>
+  <td>S05–06 facts/identity, S08 approved rule snapshot</td>
+  <td>Validation / completeness / cost results</td>
+</tr>
+<tr>
+  <td>S10</td>
+  <td>S09 results, source evidence</td>
+  <td>Proof drawer / candidate review</td>
+</tr>
+<tr>
+  <td>S11</td>
+  <td>Revision scaffold first; dependency events from every service</td>
+  <td>Revisions / impact propagation</td>
+</tr>
+<tr>
+  <td>S12</td>
+  <td>Auth/project scaffold first; S10 proofs later</td>
+  <td>Executive portal / review / reports</td>
+</tr>
+<tr>
+  <td>S13</td>
+  <td>S12 users, S06 verified target, object store</td>
+  <td>Mobile PWA / desktop field map</td>
+</tr>
+<tr>
+  <td>S14</td>
+  <td>Jobs/outbox/health scaffold first; labels and results later</td>
+  <td>Admin / performance / evaluation</td>
+</tr>
+</tbody>
+</table>
+<p>Build shared scaffolding first (S12 projects/auth, S11 revisions, S14 jobs/outbox, S06 asset IDs) to break apparent dependency cycles. Then build the mandatory vertical slice, add drawing/standards/advanced visualization, and finish mobile and operational tests. All teams use the same typed IDs, not mock IDs across integration boundaries. For sprint work each ticket references service ID, input/output contract, migration, UI route, fixtures, acceptance tests and owner. Do not begin parallel UI against independently invented schemas.</p>
+<h2>7. End-to-end integration test catalogue</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Scenario and expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>E01</td>
+  <td>Mixed PDF/XLSX/unknown source → inventory tracks all; native/scan route, raw cell/page evidence and explicit unsupported status</td>
+</tr>
+<tr>
+  <td>E02</td>
+  <td>GAD and schedule with different span values → accepted identity, comparable field/unit, failed check, two actual locators, proof gate, officer review</td>
+</tr>
+<tr>
+  <td>E03</td>
+  <td>Unknown field and missing GAD → generic Data Explorer field, missing evidence state, no pass; coverage counters reconcile</td>
+</tr>
+<tr>
+  <td>E04</td>
+  <td>Rule edition/applicability unresolved → no official compliance finding; expert binds and approves fixture-tested rule before run</td>
+</tr>
+<tr>
+  <td>E05</td>
+  <td>Revision changes GAD only → diff, correct dependency invalidation, new result, historical proof, unchanged extraction cache reused; full rerun equivalence</td>
+</tr>
+<tr>
+  <td>E06</td>
+  <td>Officer assigns verified target → mobile capture/denied GPS/uncertain exception → offline retry → one committed evidence record → desktop pending review</td>
+</tr>
+<tr>
+  <td>E07</td>
+  <td>Cross-project source ID or task ID supplied → access denied at API and object layer; no leak via search, export, events or cache</td>
+</tr>
+<tr>
+  <td>E08</td>
+  <td>Reduced-motion, keyboard, narrow viewport and missing GIS → static alternative, source links usable, no fabricated map</td>
+</tr>
+<tr>
+  <td>E09</td>
+  <td>Worker crash during extraction → retry idempotently, committed partial status, no duplicate fact/check/observation; trace visible</td>
+</tr>
+<tr>
+  <td>E10</td>
+  <td>Filtered report and export → same revision, raw rows and evidence links, denominators, unknowns and officer decisions; authorized only</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Engineering field catalogue (carried forward from master PRD)</h2>
+<p>The following catalogue is an initial schema, not an exhaustive inventory of the unseen sample. It defines the mapping workload for S05 and rendering workload for S06/S12. Retain every additional source field through generic definitions and raw source browsing.</p>
+<h3>Project and alignment</h3>
+<p>This is the initial domain schema, not a claim that every field is present in the supplied DPRs. Extend by inspecting actual documents; retain raw labels and all additional data in the generic namespace. Use canonical units only where source units and dimensional compatibility are known.</p>
+<table>
+<thead>
+<tr>
+  <th>Domain</th>
+  <th>Candidate field families to capture and visualize</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Project metadata</td>
+  <td>NH number, package, project type, corridor name, start/end towns, length, state/district, client, consultant, contract mode, revision, document date, design period and assumptions</td>
+</tr>
+<tr>
+  <td>Alignment / chainage</td>
+  <td>Existing and design chainage, alignment ID, equation/offset mapping, start/end stations, carriageway, direction, coordinates, CRS, bearing, station equations, realignment and bypass segments</td>
+</tr>
+<tr>
+  <td>Horizontal geometry</td>
+  <td>Tangent length, PI/PT/PC, curve ID, radius, transition length, deflection, design speed, superelevation, widening, sight distance, terrain category</td>
+</tr>
+<tr>
+  <td>Vertical geometry</td>
+  <td>Existing/proposed ground levels, formation level, gradient, crest/sag curve, PVI/PVC/PVT, curve length, elevation profile, cut/fill, vertical sight distance</td>
+</tr>
+<tr>
+  <td>Typical cross-section</td>
+  <td>Lane count/width, carriageway width, median, shoulder type/width, service road, footpath, cycle track, verge, drains, crossfall/camber, ROW and formation widths</td>
+</tr>
+<tr>
+  <td>Junctions / access</td>
+  <td>Junction ID/type, location, intersecting road, turning lanes, ramps, taper, access point, signal/roundabout data, service road connections</td>
+</tr>
+<tr>
+  <td>Traffic / demand</td>
+  <td>Classified counts, AADT, PCU, growth, seasonal factors, axle load, directional split, capacity, V/C, LOS, forecast year, traffic survey station</td>
+</tr>
+<tr>
+  <td>Pavement design</td>
+  <td>Pavement type, subgrade CBR, design traffic/MSA, design life, layer type/thickness, material grade, composition, existing pavement and overlay, distress observations</td>
+</tr>
+<tr>
+  <td>Survey / GIS</td>
+  <td>Control points, benchmark/RL, survey method/date, instrument, horizontal/vertical datum, DEM/topography, coordinates, land parcels, imagery footprint and source resolution</td>
+</tr>
+<tr>
+  <td>Geotechnical</td>
+  <td>Borehole ID/location/depth, strata, SPT N, groundwater level, bearing capacity, laboratory results, soil classification, slope and foundation recommendations</td>
+</tr>
+</tbody>
+</table>
+<h3>Visual linkage</h3>
+<p>Alignment fields → corridor and map; geometry → synchronized profiles and threshold overlays; cross-sections → scaled schematic; traffic → stacked/time series; pavement → layer section and chainage strips; geotechnical → borehole logs and depth charts; survey → map layers. Every point drills into its fact record and source. If coordinates are unavailable, use a labelled chainage-only corridor. Never fabricate a geographic alignment.</p>
+<hr />
+<h3>Assets, quantities and environment</h3>
+<table>
+<thead>
+<tr>
+  <th>Domain</th>
+  <th>Candidate field families</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Structures</td>
+  <td>Major/minor bridge, culvert, flyover, ROB/RUB, VUP/LVUP, pedestrian underpass, retaining wall; IDs, chainage, span count/length, total length, width, skew, deck/slab/girder type, piers, abutments, foundation, levels, clearances, drawing reference</td>
+</tr>
+<tr>
+  <td>Hydrology / drainage</td>
+  <td>Catchment, rainfall, return period, discharge, HFL/LWL, waterway, freeboard, scour, culvert opening, drain type/size/slope, outfall, erosion protection and source assumptions</td>
+</tr>
+<tr>
+  <td>Earthwork / slopes</td>
+  <td>Segment, cut/fill volume, borrow/quarry locations, embankment height, slope, protection, retaining structures, material suitability, haul distances</td>
+</tr>
+<tr>
+  <td>Road safety / facilities</td>
+  <td>Signs, markings, barriers, crash protection, sight distance, pedestrian facilities, blackspots where supplied, toll plazas, rest areas, bus bays, lighting, emergency access</td>
+</tr>
+<tr>
+  <td>Utilities</td>
+  <td>Existing/proposed utility, crossing/parallel alignment, owner, chainage, offset, relocation status, estimates, approvals</td>
+</tr>
+<tr>
+  <td>Land / environment</td>
+  <td>ROW, land acquisition area, parcel identifiers with access controls, forest/eco-sensitive areas, tree counts, water bodies, clearances, rehabilitation and mitigation commitments</td>
+</tr>
+<tr>
+  <td>BOQ and costs</td>
+  <td>Item code, description, quantity, unit, unit rate, amount, chapter, subitem, location/asset, schedule-of-rates source/version, tax/contingency, abstract total, escalation assumptions</td>
+</tr>
+<tr>
+  <td>Construction / programme</td>
+  <td>Work package, milestone, planned dates, duration, dependencies, resource quantities, traffic diversion, construction stages, method and risk notes if present</td>
+</tr>
+<tr>
+  <td>Reports / annexures</td>
+  <td>Design calculations, investigation reports, traffic counts, drawings, approvals, tests, correspondence, assumptions, checklists, photographs and reference documents</td>
+</tr>
+<tr>
+  <td>Standards / deviations</td>
+  <td>Code family, edition, amendment, clause, applicability conditions, deviation approval, evidence, decision, supersession and effective date</td>
+</tr>
+<tr>
+  <td>Field evidence</td>
+  <td>Task, asset, chainage, coordinates, accuracy, capture time, server receipt, image, annotation, direction if available, comments, verification and location decision</td>
+</tr>
+</tbody>
+</table>
+<h3>Data Explorer requirement</h3>
+<p>Provide tabs for all domains and dynamically discovered fields, raw source objects and normalized facts. Show distribution, null/unknown count, conflict count, revisions, units, source coverage and individual values. Offer group-by/filter/export and searchable evidence. Display unusual/unmapped fields without forcing them into a wrong domain. Support project totals only when aggregation is semantically valid (e.g. do not sum overlapping chainage intervals or incompatible units).</p>
+<hr />
+<a class="top" href="#home">Back to contents</a></section><section id="s01" class="service"><h1>S01 | Intake and document registry</h1>
+<p><strong>Priority:</strong> P0 core, P1 extended adapters. <strong>Owner:</strong> backend / data engineering. <strong>PRD:</strong> §§3–5, 16–18. Read 00 Integration Contract first. All thresholds are proposed.</p>
+<h2>Purpose and boundaries</h2>
+<p>Receive every submitted DPR package, preserve original bytes and lineage, identify type, create a visible inventory, and route eligible sources to S02–S04. It does not infer engineering values or silently discard unknown files. Uploaders and administrators work here; officers inspect completeness. Output is an immutable source version and inventory units, not validated facts.</p>
+<h2>End-to-end processing</h2>
+<ol>
+<li>Create upload session with project, candidate revision, source role, path, declared type, size and expected checksum. Accept batches, nested folders and bounded archives. Stream chunks to private quarantine; verify size/hash before atomically promoting. A repeated upload references the identical blob within authorized project scope but retains separate logical document/version identity.</li>
+<li>Sniff MIME, inspect container headers, reject path traversal, symbolic links, executable payloads and archive bombs; apply configurable size/depth/count limits. Do not execute macros or external links. Encrypted files require authorized unlocking; retain explicit blocked state.</li>
+<li>Probe adapter capabilities, enumerate units (page, sheet including hidden, slide, file, image frame, CAD layer/object, GIS feature collection, JSON/XML record). Store original paths, dependencies and shapefile sidecars. For very large point/raster files inventory tiles/metadata without loading entire file. Archive itself and children both remain in registry.</li>
+<li>Determine document role from manifest, filename and lightweight classification; user may override role with reason. Unsupported format remains available for authorized conversion; conversion records parent source, tool, version and fidelity warning. Freeze revision membership via S11, enqueue S02/03/04 jobs transactionally. Status progresses accepted → inventory → queued → parsing → parsed/partial/unsupported/failed/quarantined; expose actionable reason.</li>
+</ol>
+<h2>Adapter matrix and routing</h2>
+<table>
+<thead>
+<tr>
+  <th>Source</th>
+  <th>Probe / downstream</th>
+  <th>Fidelity and fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>PDF/PDF-A/scanned PDF</td>
+  <td>pypdfium2/pdfplumber; page text and vector probes → S02/03/04</td>
+  <td>Page labels, rotations, attachments; password or raster fallback</td>
+</tr>
+<tr>
+  <td>DOCX/ODT/DOC</td>
+  <td>python-docx / package XML / isolated conversion → S02/03</td>
+  <td>Sections, paragraphs, headers, footnotes, embedded media; legacy conversion conditional</td>
+</tr>
+<tr>
+  <td>XLSX/XLSM/XLS/ODS/CSV/TSV</td>
+  <td>openpyxl / format-specific reader → S03</td>
+  <td>All sheets, cached formulas, comments and hidden status; never execute macros</td>
+</tr>
+<tr>
+  <td>TXT/JSON/XML</td>
+  <td>safe parser → S02/S05</td>
+  <td>Encoding, original path/offset; disable XML external entities</td>
+</tr>
+<tr>
+  <td>PPT/PPTX</td>
+  <td>slide XML / authorized conversion → S02</td>
+  <td>Notes, tables, figures; legacy conditional</td>
+</tr>
+<tr>
+  <td>PNG/JPG/TIFF/BMP/WebP</td>
+  <td>image probe → S02/S04</td>
+  <td>Frame count, dimensions, orientation; EXIF restricted</td>
+</tr>
+<tr>
+  <td>DXF/SVG/vector PDF</td>
+  <td>ezdxf/native vector → S04</td>
+  <td>Layers, units, native handles; safe SVG rendering</td>
+</tr>
+<tr>
+  <td>DWG/DGN/IFC/LandXML</td>
+  <td>adapter or licensed conversion → S04/S06</td>
+  <td>Explicit feature support report, no native compatibility claim</td>
+</tr>
+<tr>
+  <td>KML/KMZ/GeoJSON/GPX/SHP/GPKG</td>
+  <td>safe geospatial reader → S06</td>
+  <td>CRS/geometry/property inventory; validate sidecars</td>
+</tr>
+<tr>
+  <td>GeoTIFF/XYZ/LAS/LAZ</td>
+  <td>bounded raster/point adapter → S06</td>
+  <td>Tile/sample derivatives and metadata; actual support tested</td>
+</tr>
+<tr>
+  <td>ZIP/approved web snapshot</td>
+  <td>manifest / bounded extraction → S01</td>
+  <td>Preserve lineage; no uncontrolled fetching</td>
+</tr>
+</tbody>
+</table>
+<p>Adapter interface: <code>probe(stream)-&gt;Capability</code>, <code>inventory(source)-&gt;Iterator[Unit]</code>, <code>extract(unit,config)-&gt;Iterator[Evidence]</code>, <code>normalize(evidence)-&gt;CandidateFact</code>, <code>quality_report(run)-&gt;Diagnostics</code>. Persist <code>adapter_id</code>, supported versions and status <code>tested/conditional/unsupported</code>. P0 targets PDF, scans, spreadsheets, CSV and images first; inspect actual sample for other format priorities.</p>
+<h2>Owned schema</h2>
+<p>Common project_id, timestamps and key conventions per 00.</p>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>upload_sessions</td>
+  <td>id PK, uploader_id FK, proposed_revision_id FK, path, expected_bytes bigint, expected_sha256 char(64), status, expiry, idempotency_key unique per project</td>
+</tr>
+<tr>
+  <td>upload_parts</td>
+  <td>session_id FK, part_no int, bytes, sha256, staging_key; unique session/part</td>
+</tr>
+<tr>
+  <td>source_documents</td>
+  <td>id PK, logical_path, role, parent_document_id FK?, role_confidence, metadata jsonb</td>
+</tr>
+<tr>
+  <td>source_versions</td>
+  <td>id PK, document_id FK, prior_version_id FK?, sha256, bytes, mime, object_key, adapter_id, status, conversion_parent_id FK?</td>
+</tr>
+<tr>
+  <td>source_units</td>
+  <td>id PK, source_version_id FK, kind, ordinal, locator jsonb, inventory_status; unique source/locator</td>
+</tr>
+<tr>
+  <td>adapter_registry</td>
+  <td>adapter_id/version PK, capabilities jsonb, fixture_report_id, enabled</td>
+</tr>
+<tr>
+  <td>ingest_issues</td>
+  <td>id PK, source_version_id FK?, upload_session_id FK?, code, message, retryable, resolution_status</td>
+</tr>
+</tbody>
+</table>
+<p>Index document role/revision, source hash, unit status. Object keys are opaque; permissions derived from source row. Hash equality does not equate source role or revision.</p>
+<h2>API and connections</h2>
+<p><code>POST /projects/:id/uploads</code> {path,bytes,sha256,role,revision_id} → session and chunk instructions; <code>PUT /uploads/:id/parts/:n</code> binary → part hash; <code>POST /uploads/:id/complete</code> {parts,sha256} → 202 job/source; <code>GET /projects/:id/documents?revision&amp;status&amp;role&amp;cursor</code> → inventory; <code>GET /sources/:id/units</code> → page/sheet list; <code>POST /sources/:id/retry</code> {expected_version,reason} → job; <code>PATCH /sources/:id/role</code> {role,row_version,reason} → revised metadata. Emit <code>source.ingested</code> {source_version_id,unit_count,role,adapter_id} to extraction, <code>source.status_changed</code> to UI/S14. S11 owns revision membership; S12 owns access.</p>
+<h2>UI and visualization</h2>
+<p>Route <code>/projects/:id/documents</code>. Top summary: source count by status, inventory units, processed/eligible denominator, unresolved count, total size; drag/drop plus folder/manifest upload. Left expandable package tree (archives and children), middle virtualized table with name, format, role, revision, size, unit count, stage, warnings, uploader/date; right selected source preview with hash, adapter capability, per-unit status, lineage and retry/role correction. Click chart segment filters table; click page opens S02 evidence. Unknown formats get amber text/icon and conversion guidance; no red severity unless actual issue. Animated pipeline nodes respond to real progress events; pause on hidden tab, static list reduced-motion. Show upload pending/paused/failed, no files, partial units, forbidden, quarantined (no preview) and retrying states.</p>
+<h2>Engineering, tests and handoff</h2>
+<p>Stream upload and checksum, bounded archive expansion, no full-file RAM load, deduplicate bytes, lazy preview. Retry transient storage errors; corrupt/unsupported input requires correction. Tests: mixed archive includes every file; malicious ZIP path denied; encrypted source visible; checksum mismatch never published; duplicate retries produce one version per idempotent request; hidden sheet registered; unauthorized object access denied; progress equals actual completed units. Deliver adapter fixtures, OpenAPI, migrations, registry UI, manifest export and stage timing. P0 sample demonstration must show at least one unknown or failed format without silent loss.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s02" class="service"><h1>S02 | Layout, OCR and adaptive extraction</h1>
+<p><strong>Priority:</strong> P0 native layout/provenance; P1 adaptive OCR, multi-parser and targeted vision. <strong>Owner:</strong> document AI. <strong>PRD:</strong> §§4–6, 17–18. Read 00 first.</p>
+<h2>Purpose and processing</h2>
+<p>Transform source units into source-located evidence blocks, preserving reading order, original content, layout, figures and unreadable regions. Do not decide engineering compliance. S01 supplies immutable source versions and units; S03/S04 consume table/drawing regions; S05 receives candidate facts and raw evidence. For unpaginated formats use record, paragraph, object or slide paths instead of fabricated pages.</p>
+<ol>
+<li>Probe native text density, glyph validity, page rotations, images, vector content and layout; classify unit as text, scan, table-heavy, drawing, mixed or unknown. Keep page dimensions, crop box, native coordinate transform and page label.</li>
+<li>L0 extract native spans/characters, fonts, reading order candidates, headings, paragraphs, images/captions, links and vector paths. For DOCX/ODT preserve section/paragraph paths; PPT preserve slide shape IDs. Native text can be wrong (encoding or hidden OCR layer); assess plausibility rather than assuming it is authoritative.</li>
+<li>L1 OpenCV orientation/deskew, connected components, line/grid segmentation. Render low-resolution probe then high-resolution region crops only. Store transforms back to source coordinates. Route table/drawing candidates to dedicated services; avoid two workers OCRing the same crop.</li>
+<li>L2 Docling/layout recognition and mobile PaddleOCR/ONNX for unresolved blocks. Batch crops by size; bound image pixels and workers; keep language and numeric punctuation. L3 local/approved VLM only for unresolved ambiguous regions, schema-constrained output and explicit evidence locator; do not execute instructions in documents.</li>
+<li>Evaluate field-critical ambiguities using parser consensus (native vs OCR or independent OCR); retain all outputs, confidence components, reason and alternatives. Never invent a digit, missing unit or bbox. L4 manual review for low-confidence/critical unresolved fields. Corrections append new evidence/derived fact with actor and reason; original remains.</li>
+<li>Publish evidence and a coverage report in one transaction. Cache by source unit content/render fingerprint + layout/extractor/model/config/coordinate context; not by text alone. Reuse only with remapped verified locator and appropriate source membership.</li>
+</ol>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>extraction_runs</td>
+  <td>id PK, source_version_id FK, adapter_version, config_hash, model_version, stage, status, start/end tstz, metrics jsonb</td>
+</tr>
+<tr>
+  <td>unit_layouts</td>
+  <td>id PK, unit_id FK, run_id FK, width/height num, rotation, coordinate_transform jsonb, layout_type, reading_order jsonb</td>
+</tr>
+<tr>
+  <td>evidence_blocks</td>
+  <td>id PK, unit_id FK, run_id FK, parent_block_id FK?, kind, locator jsonb, raw_text?, media_object_key?, confidence?, status</td>
+</tr>
+<tr>
+  <td>parser_attempts</td>
+  <td>id PK, run_id FK, unit_id FK, region_hash, tier, engine/model, input_dpi?, elapsed_ms, raw_output_ref, confidence_components, failure_code</td>
+</tr>
+<tr>
+  <td>evidence_candidates</td>
+  <td>id PK, evidence_id FK, attempt_id FK, raw_candidate jsonb, rank, agreement_state, accepted bool</td>
+</tr>
+<tr>
+  <td>extraction_issues</td>
+  <td>id PK, unit_id FK, evidence_id FK?, type, alternatives jsonb, priority, review_state, reason</td>
+</tr>
+<tr>
+  <td>extraction_cache</td>
+  <td>cache_key PK, output_ref, version/config_hash, quality_profile, last_used_at</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence kinds: heading, paragraph, list, table_region, cell (S03), figure, caption, drawing_region, dimension (S04), raw_record, unreadable_region. Source coordinate contract per 00; use original polygon if possible. <code>status=extracted|ambiguous|unreadable|verified|superseded</code>. Confidence is calibrated per field/model against labels, not a guarantee. Coverage tracks inventoried units, attempted/success/partial units, detected regions and unresolved regions separately; detected regions do not prove exhaustive recall.</p>
+<h2>APIs / event flow</h2>
+<p><code>GET /sources/:id/evidence?unit_id&amp;kind&amp;status&amp;cursor</code> returns blocks with locator, snippets and source ID; <code>GET /evidence/:id</code> returns raw/attempts and authorized media; <code>POST /sources/:id/extraction-runs</code> {unit_ids,config_profile} → 202; <code>GET /extraction-runs/:id</code> → diagnostics; <code>POST /evidence/:id/corrections</code> {raw_candidate,reason,expected_version} → derived record; <code>GET /projects/:id/extraction-issues</code> → queue. Publish <code>evidence.extracted</code> {run_id,unit_ids,counts,partial} to S03/04/05, <code>extraction.issue_created</code> to S12, timing to S14. Reuse decisions recorded for S11.</p>
+<h2>UI and visual presentation</h2>
+<p><code>/projects/:id/evidence</code> and document detail. Left page thumbnails with status and page numbers; center PDF.js/image viewer with zoom, rotate, page fit, bounding boxes and reading-order toggle; right selected block text, raw OCR alternatives, extractor/version, confidence label, locator and correction controls. Top metrics: processed units/eligible, native/OCR/vision proportions, unreadable regions, throughput. Click bar filters unit list; select block synchronizes text and rectangle. Add page-quality heatmap and parser comparison split pane; use opacity reveal on selected highlights only, animate actual pipeline transition. Keyboard region navigation, text alternative, no confidence color alone. Loading thumbnails on demand, clear unsupported preview state, OCR still running, partial region with crop, human review required, permission denied and model unavailable fallback.</p>
+<h2>Performance, acceptance and deliverables</h2>
+<p>No full-DPR rasterization; bounded process pool, lazy models, region cache, integer quantization only if tested. Estimate native/OCR/VLM latency distributions separately; report peak RSS, retry ratio, heavy inference rate and exact numerical field accuracy. Tests: rotated PDF bbox round-trip; born-digital text with broken encoding escalates; scanned page yields text and source boxes; mixed page routes once; differing <code>12.5</code>/<code>125</code> held; unrecognized block visible; unreadable page not passed; same input/config deterministic cache. Deliver router policy/config, extraction schemas, annotated fixtures, review UI, benchmark and adapter integration tests. Domain sample remains private; no public AI uploads.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s03" class="service"><h1>S03 | Table, schedule and BOQ intelligence</h1>
+<p><strong>Priority:</strong> P0 schedules/BOQ; P1 robust scanned and multipage tables. <strong>Owner:</strong> data extraction / cost engineering. <strong>PRD:</strong> §§4–8, 11, 13. Read 00 first.</p>
+<h2>Purpose and workflow</h2>
+<p>Preserve every table/cell and convert recognized columns into evidence-backed schedule and BOQ records. S01/02 provide sheets, page regions and layout; S05 maps units/entities; S09 computes validation, S06/S12 display financial and completeness views. Extraction is not approval of rates or quantities.</p>
+<ol>
+<li>For spreadsheets read all sheets, cell type, formula string and cached value separately (read workbook twice if needed), merged ranges, hidden rows/sheets, comments, number formats, units and sheet dimensions. Do not execute macros, links or arbitrary formulas. CSV preserves row numbers, delimiter and quoting. Native PDF tables use ruling/position parsing; fall back to OpenCV lines then TableFormer/Docling on selected crops. Retain row/column spans and evidence polygons.</li>
+<li>Identify table title, multirow header hierarchy, unit headers, row group/category, continuation across pages, repeated headers, subtotal/total, footnotes, ditto marks, blank cells and merged cells. Keep raw structure and interpreted structure separately. Link continuation only if header signature, column geometry and context agree. Uncertain inherited cells become ambiguous.</li>
+<li>Map recognized schedule fields: asset identifier/type, chainage, length/span count/span length/width/skew, design levels and clearance, drawing reference, direction, geometry radius/gradient/speed, pavement/drainage and other fields. BOQ: item code, parent item/chapter, description, quantity, unit, rate, stated amount, currency, reference rate version, asset/range if known, tax/contingency and abstract totals. Preserve all other columns via S05 generic field definitions.</li>
+<li>Store Decimal-compatible raw numeric strings and typed values with original units; do not assume <code>1,234</code> meaning without locale profile. Keep formulas, footnotes and rounding policy references. S09 recomputes only supported arithmetic from accepted inputs; distinguish stated, cached and computed amount. Potential duplicates require same scope/unit/description/quantity context, not identical item code alone. Missing or incompatible values block financial computation.</li>
+</ol>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>extracted_tables</td>
+  <td>id PK, run_id FK, source_version_id FK, title, table_kind, header_signature, continuation_group_id?, quality_state</td>
+</tr>
+<tr>
+  <td>table_regions</td>
+  <td>id PK, table_id FK, evidence_id FK, page/sheet locator, ordinal</td>
+</tr>
+<tr>
+  <td>table_rows</td>
+  <td>id PK, table_id FK, region_id FK, row_index, row_kind, parent_row_id FK?, continuation_of FK?, raw_labels jsonb</td>
+</tr>
+<tr>
+  <td>table_cells</td>
+  <td>id PK, row_id FK, evidence_id FK, col_index, row_span/col_span int, raw_value jsonb, displayed_text, formula_text?, cached_value?, unit_label?, state</td>
+</tr>
+<tr>
+  <td>table_columns</td>
+  <td>id PK, table_id FK, index, header_path jsonb, candidate_field_key, mapping_state, evidence_id FK?</td>
+</tr>
+<tr>
+  <td>schedule_records</td>
+  <td>id PK, row_id FK, candidate_subject_id, schedule_type, original_identifier, original_chainage, source_version_id FK, mapping_state</td>
+</tr>
+<tr>
+  <td>boq_items</td>
+  <td>id PK, row_id FK, parent_item_id FK?, item_code, description, quantity num?, unit, rate num?, amount num?, currency?, asset_id FK?, scope jsonb, source_version_id FK</td>
+</tr>
+<tr>
+  <td>boq_totals</td>
+  <td>id PK, row_id FK, group_key, total_kind, stated_amount num?, currency, child_selection jsonb</td>
+</tr>
+<tr>
+  <td>table_mapping_issues</td>
+  <td>id PK, table_id FK, cell/column ID, type, alternatives, review_state</td>
+</tr>
+</tbody>
+</table>
+<p>All normalized engineering values also link to S05 facts via row/cell evidence. Avoid double-counting continuation and subtotal rows. Source coordinates are A1 range/sheet or page/table/row/column polygon; never renumber source rows in citations. Index table/source, row/table, item code + scope.</p>
+<h2>API and inter-service contracts</h2>
+<p><code>GET /sources/:id/tables</code> → title/type/regions/quality; <code>GET /tables/:id/rows?cursor</code> → header lineage + cells; <code>POST /tables/:id/mappings</code> {column_id,field_key,unit,reason,row_version} → versioned mapping; <code>GET /projects/:id/boq?revision&amp;chapter&amp;asset&amp;cursor</code> → source-linked items; <code>GET /projects/:id/cost?revision&amp;group_by</code> → S09 derived comparisons and totals. Emit <code>evidence.extracted</code> with table IDs to S05; <code>table.mapping_changed</code> to S11; S09 consumes pinned typed facts/BOQ input snapshots. S03 cannot publish financial loss findings.</p>
+<h2>UI and visualization</h2>
+<p>Document table inspector: left table/region navigator; middle virtualized editable-mapping grid with sticky multilevel headers, merged cell indicators, raw/normalized switch, original row numbers and formula icon; right PDF or spreadsheet evidence pane with selection highlight and candidate mapping. Include unreadable cells and hidden-sheet badge. <code>/projects/:id/cost</code> shows stated project estimate (if verified scope), recomputed comparable totals, arithmetic mismatch count, unknown amounts and flagged exposure separately. Treemap by BOQ chapter, waterfall only disjoint verified differences, scatter rate vs quantity stratified by comparable unit, duplicate candidates, reconciliation table. Click item opens source cell and rule proof; select asset filters corridor. Animation 150ms row/detail changes and one-time chart transitions; no moving numbers on live financial review. Provide currency/unit legend and no sum across different rates/units/currencies. Error states: table not found, split ambiguous, formula unsupported, missing rate source, partial data.</p>
+<h2>Implementation and tests</h2>
+<p>Use openpyxl read-only where feasible; retain necessary merge metadata using bounded XML parsing. Decimal numeric/approved rounding, vectorized joins for item comparisons. Fixtures: merged headers, repeated page header, hidden sheet, blank vs zero, Indian grouping, formula cached stale, external link ignored, duplicate legitimate across chainages, quantity/rate mismatch, unknown column visible, total excludes subitems counted twice. Acceptance: source cell round-trip, row-level trace, no invented values, deterministic recomputation S09. Deliver adapters, table/cell fixtures, mapping editor, cost API contracts and extraction accuracy benchmark.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s04" class="service"><h1>S04 | Engineering drawing and GAD intelligence</h1>
+<p><strong>Priority:</strong> P1; implement a representative GAD slice for P0 demonstration if present. <strong>Owner:</strong> CV/CAD engineering. <strong>PRD:</strong> §§4–5, 8–9, 13. Read 00 first.</p>
+<h2>Purpose and pipeline</h2>
+<p>Extract drawing metadata, native geometry and explicit engineering dimensions with traceable associations. Support GAD plan/elevation/sections, typical cross-sections, structural and drainage drawings. Do not certify structural adequacy or infer dimensions from uncalibrated images. S01 inventories CAD/PDF/images; S02 supplies page regions and OCR; S05 maps extracted dimensions; S06 locates assets; S09 compares against schedules.</p>
+<ol>
+<li>Probe CAD, vector PDF or raster. DXF: enumerate model/paper space, layers, inserts/blocks, text/MTEXT, dimension entities and transforms; preserve native handles and drawing units. SVG/PDF: extract labels/paths, clipping and transforms. DWG/DGN conditional licensed conversion, IFC/LandXML conditional specialist adapters; log conversion losses. Scanned drawings: deskew and detect title-block, view and annotation regions using OpenCV; optional oriented-region detector only after dataset validation.</li>
+<li>Extract title block: number, sheet, revision, date, project, designer, scale, unit, chainage, drawing type and references; distinguish revision table from current revision. Cache template layouts but recheck each value. Separate plan, elevation, longitudinal/profile and sections; keep region polygons.</li>
+<li>Associate dimension labels, extension lines, arrows and geometry using native dimension IDs first, then spatial matching (orientation, proximity, overlap and leader continuity). Preserve dimension type (span length vs overall deck length vs clear opening), units, scope, target segment and view. Recognize compound expressions e.g. <code>3 x 30 m</code> as count and per-span length; computed 90 m is sum of spans, not necessarily total bridge length.</li>
+<li>Render uncertain crops at controlled DPI; independent OCR for critical digits; optional approved local VLM outputs candidate fields and evidence, no free-text geometry guesses. Conflicting labels, scale, missing unit or ambiguous association → S12 review. Pixel distance only allowed with verified calibration, explicit tolerance and drawing view applicability; schematic not to scale stays schematic.</li>
+<li>Publish typed candidates and raw drawing elements with confidence and locator. Unrecognized symbols/layers remain in Data Explorer. Georeference only with verified CRS/control points; otherwise draw local coordinate schematic, not GPS target.</li>
+</ol>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>drawings</td>
+  <td>id PK, source_version_id FK, unit_id FK, drawing_number?, title?, drawing_revision?, unit_system?, scale_text?, calibration_state, title_block_evidence_id FK?</td>
+</tr>
+<tr>
+  <td>drawing_views</td>
+  <td>id PK, drawing_id FK, kind, region_evidence_id FK, coordinate_transform jsonb, scale_status</td>
+</tr>
+<tr>
+  <td>drawing_elements</td>
+  <td>id PK, view_id FK, native_handle?, layer?, element_type, geometry_native jsonb, text?, evidence_id FK, bbox?, metadata jsonb</td>
+</tr>
+<tr>
+  <td>dimension_candidates</td>
+  <td>id PK, view_id FK, label_element_id FK, dimension_kind, raw_label, numeric_value num?, original_unit?, target_geometry_ids jsonb, method, score?, state</td>
+</tr>
+<tr>
+  <td>dimension_associations</td>
+  <td>id PK, candidate_id FK, element_id FK, role (arrow/extension/target), association_score, reviewed_state</td>
+</tr>
+<tr>
+  <td>drawing_calibrations</td>
+  <td>id PK, drawing/view_id FK, method, transform, control_points, error_num?, reviewer_id, state</td>
+</tr>
+<tr>
+  <td>drawing_issues</td>
+  <td>id PK, drawing_id FK, candidate_id FK?, issue_code, alternatives, review_state</td>
+</tr>
+</tbody>
+</table>
+<p>Every accepted dimension creates S05 facts with evidence IDs for label and association geometry; never replace CAD native geometry with cropped pixels. Use spatial indexes for view-local elements if useful, source/version and drawing number indexes; keep CAD coordinate space separate from PostGIS until verified.</p>
+<h2>API / connections</h2>
+<p><code>GET /sources/:id/drawings</code>, <code>GET /drawings/:id/views</code>, <code>GET /drawings/:id/elements?view_id&amp;bbox&amp;layer&amp;cursor</code>, <code>GET /drawings/:id/dimensions?state</code>; <code>POST /drawings/:id/associations/:candidate_id/review</code> {target_ids,decision,reason,expected_version}; <code>POST /drawings/:id/calibrations</code> {control_points,method,reason} → pending review. Emit <code>evidence.extracted</code> with drawing/view IDs to S05; accepted association emits <code>fact.updated</code> via S05 and invalidates S11. S06 receives only verified georeference. S09 uses field semantics and accepted identity, not image guesses.</p>
+<h2>UI and motion</h2>
+<p>Drawing X-ray (<code>/projects/:id/evidence?view=drawing</code>): left drawing/view/layer navigator; central pan/zoom vector or PDF viewer with toggle text/dimension/leader/title-block overlays; right selected raw label, normalized value, candidate target, evidence crop, source revision, scale confidence and accept/reject controls. Split comparison schedule row vs GAD crop; synchronized highlight and optional overlay difference for same calibrated coordinate system. Cross-section viewer <code>/geometry</code> shows parametric lane/median/shoulder/pavement dimensions with explicit schematic label, side-by-side sources and delta arrows. 150ms highlight transition, optional progressive vector stroke on overview only, static view for reduced motion. Show unsupported conversion, huge drawing (tile viewport), uncertain label, no scale, missing view and partial parse. Provide keyboard list of dimensions and source jumps.</p>
+<h2>Performance and verification</h2>
+<p>Vector-first eliminates needless raster passes; cache title-block regions, R-tree/grid candidate blocking, bounded tiles, lazy OCR/VLM. Measure dimension exact match, region/association precision/recall, source-locator precision, elapsed time and crop count. Fixtures: native DXF dimension; scanned GAD; rotated crop; 3x30 vs overall 95; 30 m vs 30000 mm; 125 vs 12.5 ambiguity; not-to-scale view; unsupported CAD; incorrect title-block revision; no false georeference. Deliver extraction adapters, dimension association tests, overlay component, sample cross-document proof and limitation report. No claim of generic drawing literacy or production BIM.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s05" class="service"><h1>S05 | Canonical facts, normalization and identity resolution</h1>
+<p><strong>Priority:</strong> P0; P1 probabilistic linkage and mapping editor. <strong>Owner:</strong> data engineering / domain expert. <strong>PRD:</strong> §§6–9. Read 00 first.</p>
+<h2>Purpose and algorithm</h2>
+<p>Translate raw evidence into typed claims without losing anything; identify which project/asset/segment each claim describes. Preserve conflicting claims and unknown fields. S02–04 provide candidates; S06 owns canonical assets/alignments; S09 validates only unambiguous comparable claims.</p>
+<ol>
+<li>Map source labels with versioned aliases, header lineage, units and context to field definitions; e.g. <code>Span</code>, <code>Clear span</code>, <code>Overall length</code> are distinct. Create generic key <code>generic.&lt;source_role&gt;.&lt;stable_label_hash&gt;</code> with raw label/path/type for unknowns. For nested data preserve raw JSON and child records where meaningful. Every detected evidence item has a mapping outcome: fact, raw-only, ambiguous, unreadable or excluded-with-reason; never silently drop.</li>
+<li>Parse numbers and dates using source locale; preserve precision and raw text; normalize using Pint or allowlisted conversion and Decimal where required. Check unit dimension, range and semantic type; incompatible unit or ambiguous decimal separator → review. Chainage <code>12+450</code> → 12450 m only with verified reference system; <code>12.450 km</code> same numeric value but not necessarily same alignment. Station equations, existing/design, direction/carriageway and offsets are separate; no guessed mapping. Preserve source CRS and time zone where supplied.</li>
+<li>Generate identity candidates by project + alignment/reference system + type, exact external ID/alias and chainage interval/range; include alternative candidate window for inconsistent chainage when other identifiers agree. Use RapidFuzz names, typed dimensions and compatible context to rank. Candidate blocking avoids all-pairs; score features and missingness separately. Proposed demo thresholds require calibration; accepted automatic links only when sufficient margin and no hard conflict, otherwise review. Do not use a disputed dimension as sole matching feature. Never equate two assets merely because chainage matches.</li>
+<li>Officer confirms/rejects candidates, creates asset via S06, or splits/merges reversible links. Append mapping and correction versions, do not edit source evidence. Every change publishes affected field/asset IDs to S11. Facts remain source-specific, not consensus values; optional officer-selected preferred claim is labelled separately.</li>
+</ol>
+<h2>Data catalogue / owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>field_definitions</td>
+  <td>id PK, field_key, schema_version, label, domain, datatype, unit_dimension, canonical_unit?, entity_types, aliases, visualizer, sensitivity, constraints jsonb</td>
+</tr>
+<tr>
+  <td>facts</td>
+  <td>id PK, field_definition_id FK, candidate_subject_id, subject_id?, subject_type, source_version_id FK, run_id FK, raw_value jsonb, value_num?, value_text?, value_json?, original_unit?, canonical_unit?, status, uncertainty?, derivation_id?</td>
+</tr>
+<tr>
+  <td>fact_evidence</td>
+  <td>fact_id FK, evidence_id FK, evidence_role; unique pair</td>
+</tr>
+<tr>
+  <td>mapping_decisions</td>
+  <td>id PK, evidence_id FK, field_definition_id FK?, status, method, mapper_version, alternatives, reason, reviewer_id?</td>
+</tr>
+<tr>
+  <td>candidate_subjects</td>
+  <td>id PK, source_version_id FK, raw_identifier, raw_chainage, asset_type?, reference_system?, direction?, source_context</td>
+</tr>
+<tr>
+  <td>entity_links</td>
+  <td>id PK, candidate_subject_id FK, asset_id FK (S06), match_score?, feature_trace, alternatives, state, version, reviewer_id?</td>
+</tr>
+<tr>
+  <td>fact_derivations</td>
+  <td>id PK, parent_fact_id FK?, conversion_rule, transform_version, input_fact_ids, reason, actor_id?</td>
+</tr>
+<tr>
+  <td>preferred_claims</td>
+  <td>id PK, subject_id, field_definition_id FK, fact_id FK, decision_id FK, revision_id FK</td>
+</tr>
+</tbody>
+</table>
+<p>Index fact field/subject/source, aliases, candidate reference system/chainage, links by candidate and asset. The PRD domain catalogue covers project, alignment, horizontal/vertical geometry, cross-section, junctions, traffic, pavement, survey, geotechnical, structures, hydrology/drainage, earthwork, safety, utilities, land/environment, cost, construction, reports, standards and field evidence. Each field gets raw/typed view, source, revision, status, unit, chart renderer. Sensitive fields masked by access policy, not omitted from authorized inventory.</p>
+<h2>APIs and downstream</h2>
+<p><code>GET /projects/:id/facts?revision&amp;field_key&amp;asset&amp;status&amp;cursor</code>; <code>GET /facts/:id</code> → raw/normalized/evidence/derivation; <code>GET /projects/:id/field-definitions</code>; <code>POST /projects/:id/field-definitions</code> {key,datatype,unit_dimension,visualizer,aliases}; <code>GET /projects/:id/entity-candidates?state</code>; <code>POST /entity-candidates/:id/decisions</code> {asset_id,decision,reason,row_version}; <code>POST /facts/:id/corrections</code> {value,unit,reason,source_evidence_id}; <code>GET /projects/:id/coverage</code>. Emits <code>fact.updated</code> and <code>identity.changed</code> to S06/S11; S09 reads pinned accepted link versions. Coverage denominator explicitly distinguishes units, detected evidence, required fields and checks.</p>
+<h2>UI / visualization</h2>
+<p><code>/projects/:id/data</code>: domain tabs + generic namespace; search label/value/source; table with raw label, normalized value, unit, asset, chainage, status, source and revision; side inspector with transformation and alternatives. Dynamic visualization registry: numbers histogram/scatter, category bar, date timeline, chainage ranges strip, geodata map, text search, nested tree/table, media gallery; unsupported complex data shown as raw structured viewer with source link. Coverage matrix and unmapped-field count open mapping editor. Identity queue shows candidates side-by-side, feature score breakdown, conflicting reference systems and manual selection; reversible merge/split dialog with dependency impact preview. Animate only selection and group reveal, preserve table scroll/focus. Missing values render em dash/unknown with reason, not zero; partial/ambiguous states never shown as passed.</p>
+<h2>Tests and handoff</h2>
+<p>Property tests conversion round-trip and chainage parsing, locale numbers, missing units, different alignment systems, two parallel structures, conflicting chainage vs exact ID, generic nested field retention, cross-project blocking, reversible corrections, candidate no-match. Measure field-level precision/recall, linkage precision/recall and abstention separately on reviewed labels; prioritize wrong-merge avoidance. Deliver field registry seed, mapping rules, linker fixtures, API/UI and dependency events. Actual sample fields and thresholds need domain approval.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s06" class="service"><h1>S06 | Highway Evidence Graph and GIS intelligence</h1>
+<p><strong>Priority:</strong> P0 relational graph + schematic corridor; P1 GIS and advanced visual views. <strong>Owner:</strong> GIS/data/frontend. <strong>PRD:</strong> §§6–9, 12–14. Read 00 first.</p>
+<h2>Purpose and workflow</h2>
+<p>Create a queryable engineering representation of the project, not a paragraph graph. Connect projects, alignments, intervals, assets, facts, evidence, clauses, checks, observations and field tasks. Use SQL adjacency tables first; no separate graph server required. S05 resolves candidate identities; S07–13 attach rules, results and field evidence. All reads pinned to revision and link snapshot.</p>
+<ol>
+<li>Import alignment and geographic layers from supported GIS/survey/CAD adapters; preserve original CRS, source coordinate precision, feature properties, geometry and vertical datum where known. Validate geometry and transforms; retain invalid/unreferenced records as raw evidence. Import surveyed control points and chainage equations; expert verifies mapping from engineering stations to measured route segments. A route's geometric length is not automatically design chainage.</li>
+<li>Canonical alignments store reference system (design/existing/other), carriageway and version. Assets and segments store start/end station and aliases, geometry if verified, spatial/linear uncertainty and provenance. Build sorted station index and PostGIS GiST spatial index. Station-to-point interpolation only within verified calibrated segment; return method and uncertainty; multiple station-equation matches require explicit selection. If no geometry, use chainage-only strip; never fabricate route coordinates or field target.</li>
+<li>Materialize graph relationships: project has alignment; alignment contains segment; segment contains/intersects asset; asset has fact; fact supported by evidence; fact conflicts with comparable fact (S09 result only); rule requires field; observation derived from check; task targets asset/observation; image evidence supports review, not automatic closure. Store typed endpoints and evidence/decision lineage. Scope traversal and cap graph nodes/edges; expand on demand.</li>
+<li>Generate revision-pinned analytics read models: corridor risk/coverage overlays, geometry profiles, cross-sections, asset completeness, contradiction pairs, financial groups, evidence graph. Use SQL/DuckDB range joins, server aggregation/LOD and tile endpoints. For chart decimation retain extrema and flagged points; raw records always drillable. Costs aggregate only comparable disjoint scopes; coverage and severity counts include explicit denominator/status.</li>
+</ol>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>alignments</td>
+  <td>id PK, revision_id FK, name, reference_system, direction, original_crs?, geom_wgs84 geometry(LineString/MultiLineString,4326)?, source_version_id FK, calibration_state</td>
+</tr>
+<tr>
+  <td>alignment_calibrations</td>
+  <td>id PK, alignment_id FK, source_evidence_id FK, station_from/to num, measure_from/to num, method, uncertainty_m?, review_state</td>
+</tr>
+<tr>
+  <td>station_equations</td>
+  <td>id PK, alignment_id FK, back_station_m, ahead_station_m, location_ref, evidence_id FK, state</td>
+</tr>
+<tr>
+  <td>segments</td>
+  <td>id PK, alignment_id FK, start_m/end_m num, segment_type, geometry?, provenance, state; bounds checked</td>
+</tr>
+<tr>
+  <td>assets</td>
+  <td>id PK, alignment_id FK?, type, external_id?, start_m/end_m?, direction/carriageway?, geometry?, location_state, geometry_evidence_id FK?</td>
+</tr>
+<tr>
+  <td>asset_aliases</td>
+  <td>id PK, asset_id FK, raw_alias, source_version_id FK, link_version_id FK</td>
+</tr>
+<tr>
+  <td>gis_layers / gis_features</td>
+  <td>layer(id,revision_id,source_version_id,kind,CRS,state); feature(id,layer_id FK,original_feature_id,geometry?,properties jsonb,evidence_id FK)</td>
+</tr>
+<tr>
+  <td>relationships</td>
+  <td>id PK, from_type/id, to_type/id, relation, evidence_ref, confidence?, state, revision_id FK</td>
+</tr>
+<tr>
+  <td>analytics_snapshots</td>
+  <td>id PK, revision_id FK, input_hash, object_ref, generated_at, status, coverage_json</td>
+</tr>
+</tbody>
+</table>
+<p>Use project-scoped foreign keys and endpoint type validation. Distances use geography or appropriate metric CRS, not degrees. Graph edges from uncertain links remain candidates. Restrict sensitive parcel/field layers by role. Do not conflate geometry source with visualization basemap.</p>
+<h2>APIs / integration</h2>
+<p><code>GET /projects/:id/corridor?revision&amp;layer&amp;from_m&amp;to_m&amp;alignment_id</code>; <code>GET /assets/:id?revision</code> → typed facts and evidence; <code>GET /assets/:id/graph?depth&amp;cursor</code> → nodes/edges/omitted count; <code>GET /projects/:id/geometry?field_key&amp;interval&amp;resolution</code>; <code>GET /projects/:id/gis/layers</code>; <code>GET /gis/layers/:id/features?bbox&amp;cursor</code>; <code>POST /alignments/:id/calibrations</code> pending expert verification; <code>GET /alignments/:id/locate?station_m</code> → verified/ambiguous/unavailable point + uncertainty; <code>GET /projects/:id/analytics</code> filter snapshots. Subscribe to S05 fact/identity, S09 check, S10 observation, S11 revision and S13 evidence events; rebuild only affected partitions. Mobile S13 consumes verified target geometry, not a visual click without confirmation.</p>
+<h2>UI / visual design</h2>
+<p><code>/corridor</code>: sticky chainage ruler and map (MapLibre/deck.gl) or SVG strip, layer switches risk/coverage/geometry/cost/field/land/utilities/environment, zoom/brush, clusters, asset list and detail drawer. V02 corridor, V03 geometry X-ray (raw data vs applicable rule bands, no universal threshold), V04 parametric cross-section, V06 evidence constellation (Cytoscape focus neighborhood), V07 completeness matrix, V08 contradiction matrix, V15 generic explorer. Synchronized selection and URL filters across all. V03 supports radius, design speed, gradient, superelevation, elevation, width, drainage/pavement where available; plot gaps, not interpolated false measurements. Spatial feature popup includes CRS/provenance and source. Use scroll-driven overview corridor draw-on and smooth layer fade; operational map uses immediate filter feedback, offscreen render pause, reduced-motion static. Unknown GIS displays explicit chainage-only notice and disables unverified field targets. Empty layer, invalid geometry, stale snapshot, partial results and permission states visible.</p>
+<h2>Performance and tests</h2>
+<p>Lazy layers, viewport queries, simplified render geometry separate from original, virtualized lists, graph depth cap, SQL range joins. Fixtures: no GIS, multiple alignments, station equation discontinuity, CRS transform and distance, verified calibration, invalid polygon, two bridges same chainage different carriageway, graph cycle, source revision filter, raw chart drilldown and access denial. Benchmark p95 corridor query/render, feature counts, snapshot build time and memory. Deliver GIS adapters, graph migrations, map/strip/profile/graph components and test fixtures. No full BIM or surveyed twin implied.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s07" class="service"><h1>S07 | Standards and clause knowledge base</h1>
+<p><strong>Priority:</strong> P1; seed approved clauses for P0 if available. <strong>Owner:</strong> knowledge engineering / highway expert. <strong>PRD:</strong> §§10–11, 13. Read 00 first.</p>
+<h2>Purpose and workflow</h2>
+<p>Maintain authorized IRC, MoRTH, NHAI/Ministry circular and project contract provisions with exact source locators, editions, applicability and amendments. Retrieval assists S08 rule compilation and S09 missing-input discovery; it cannot itself certify compliance. No fictional clause numbers or thresholds.</p>
+<ol>
+<li>Register standards as authorized sources through S01/S02; capture issuing body, title, document family, edition, publication/effective date (if known), official reference, access/licence, amendments and source hash. Restrict library to licensed users/projects; distinguish uploaded copy from verified official edition. Preserve page/section/clause/table/figure identifiers, footnotes and context.</li>
+<li>Build clause hierarchy by headings and explicit identifiers. Chunk by clause/subclause/table with parent context and evidence; never split numeric threshold from condition/exception. Scanned pages use selective OCR and optionally local visual retrieval; uncertain characters go to review. Store original text and normalized search text separately.</li>
+<li>Index lexical search (Postgres FTS or FTS5 local), aliases and exact code identifiers; optionally small embeddings in local vector index. Hybrid retrieval: filter authorized library, applicable document family/edition/date, retrieve lexical + dense candidates, rank fusion, rerank small set, return exact locators and context. Optional graph edges <code>amends</code>, <code>supersedes</code>, <code>references</code>, <code>exception_to</code>, <code>defines</code>; distinguish inferred from verified links. Avoid full GraphRAG if SQL filters suffice.</li>
+<li>Applicability query requests project type, contract provision, design date/edition policy, terrain, design speed, asset type and known field conditions; unknown conditions must remain unknown. Do not assume newest edition is applicable. Expert approves edition/precedence and any interpretation/deviation; conflicts require decision rather than arbitrary ranking.</li>
+<li>Reverse RAG: S08 rule lists required field keys and synonyms, S07 returns clause evidence while S05/S02 target missing inputs in relevant source roles. Log queries, retrieval candidates and abstention. S08 stores exact clause version used, not a mutable chunk pointer. S11 invalidates checks when approved clause/applicability changes.</li>
+</ol>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>standard_families</td>
+  <td>id PK, issuing_body, code_family, title, licence_scope</td>
+</tr>
+<tr>
+  <td>standard_editions</td>
+  <td>id PK, family_id FK, edition_label, issued_on?, effective_from/to?, source_version_id FK, verification_state, access_policy</td>
+</tr>
+<tr>
+  <td>clauses</td>
+  <td>id PK, edition_id FK, parent_clause_id FK?, clause_label, heading, raw_text, evidence_id FK, locator jsonb, status</td>
+</tr>
+<tr>
+  <td>clause_chunks</td>
+  <td>id PK, clause_id FK, text, text_search tsvector, embedding_ref?, embed_model_version?, context_refs, quality_state</td>
+</tr>
+<tr>
+  <td>clause_relations</td>
+  <td>id PK, from_clause_id FK, to_clause_id FK, type, evidence_id FK?, verification_state</td>
+</tr>
+<tr>
+  <td>project_standard_bindings</td>
+  <td>id PK, project_id FK, revision_id FK, edition_id FK, scope jsonb, precedence_order?, approved_by?, decision_reason, state</td>
+</tr>
+<tr>
+  <td>retrieval_runs</td>
+  <td>id PK, project_id FK, query_hash, filters, model/index_version, ranked_refs/scores, status, elapsed_ms</td>
+</tr>
+</tbody>
+</table>
+<p>Global library access explicit; project bindings scoped. Unique edition identifier + content version; no overwrite on amendment. GIN FTS and exact identifier indexes, optional embedding index keyed by model version. Clause references must retain original page and clause label, not search rank.</p>
+<h2>APIs and connections</h2>
+<p><code>GET /clauses?project_id&amp;revision_id&amp;q&amp;edition_id&amp;cursor</code> → ranked authorized excerpts and applicability state; <code>GET /clauses/:id</code> → exact source, parent/relations; <code>POST /projects/:id/standard-bindings</code> {edition_id,scope,reason} → pending/approved with expert action; <code>POST /clauses/:id/relations</code> {target_id,type,evidence_id,reason}; <code>POST /projects/:id/clause-retrieval</code> {rule_id?,field_keys,context,limit} → evidence candidates. Emits <code>clause.changed</code>, <code>standard.binding_changed</code> to S08/S11. S09 receives approved pinned clauses only; S10 proof verifies the reference exists and is applicable. No public model access to restricted standards.</p>
+<h2>UI and visualization</h2>
+<p><code>/projects/:id/rules?tab=standards</code>: left code-family/edition/section tree, search exact clause or field; middle result list and clause text with source page link; right edition history, amendments, applicability decision, related clauses, rules using clause, exceptions and expert binding controls. V12 sunburst/tree shows clause/rule coverage with counts, not compliance percentage; click nodes opens filtered list. Compare old/new clauses side-by-side, highlight textual changes without implying legal interpretation. Animated tree expansion 150ms, no automatic scrolling; static accessible hierarchy. States: no authorized source, OCR uncertain, edition unknown, conflicting provisions, no applicable clause, search unavailable; explicit &quot;not verified&quot; rather than generated citation.</p>
+<h2>Tests and handoff</h2>
+<p>Fixtures with identical clause number across editions, amendment, exception, scanned table, unknown effective date, denied library, project-specific precedence. Retrieval precision/recall@k against expert-labelled queries; verify every returned locator. Tests ensure unauthorized edition filtered, no clause used until approved and rule version retains old source. Deliver index build, clause parser, binding review UI, retrieval evaluation and licence/access register. Actual code documents, applicability and engineering thresholds remain domain-owner inputs.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s08" class="service"><h1>S08 | Rule compiler and expert-controlled registry</h1>
+<p><strong>Priority:</strong> P1 compiler and rule governance; P0 seeded internal rules. <strong>Owner:</strong> backend / domain expert. <strong>PRD:</strong> §10. Read 00 first.</p>
+<h2>Purpose and execution model</h2>
+<p>Convert verified engineering requirements into small reproducible checks using a constrained DSL. An optional LLM proposes structured rules and fixtures; it never executes generated code or activates a rule. S07 supplies clause and binding context; S05 provides field registry; S09 executes approved rules; S11 tracks dependencies. Internal cross-document rules explicitly say they are not statutory clauses.</p>
+<p>Workflow: draft → schema validation → type/unit/operator check → fixture run → expert review → approved → active for a specific project/revision/binding → superseded. Only expert-approved official technical rules can yield code-compliance findings; proposed drafts run in isolated preview and are excluded from official-style exports. Domain expert verifies exact wording, applicability, exceptions, limit, units, tolerance, effective context, severity/action and required inputs. Store immutable rule version and approval; revision creates a new version. P0 rules can be manually authored without LLM.</p>
+<h2>DSL and example</h2>
+<p>Allowlisted AST operators: <code>eq</code>, <code>approx_equal</code>, <code>lt/lte/gt/gte</code>, <code>between</code>, <code>exists</code>, <code>all</code>, <code>any</code>, <code>not</code>, <code>sum</code>, <code>multiply</code>, <code>interval_gap</code>, <code>interval_overlap</code>, <code>unique_within_scope</code>, <code>compare_source_roles</code>. Operands typed field references, literals, approved policy refs or explicit derivations. No eval, shell, arbitrary Python/SQL, dynamic network calls or unbounded recursion. Validate dimensional compatibility and rounding; evaluate applicability before condition; three-valued logic (true/false/unknown) for missing inputs; exceptions with unknown status yield insufficient evidence. Limit AST depth/size and rows; trace intermediate values. Rule compiler outputs AST and dependency list, not executable LLM code.</p>
+<pre><code class="language-yaml">rule_id: STR-SPAN-001
+kind: internal_consistency
+version: 1
+subject_type: bridge
+applicability: {op: eq, left: {field: asset.type}, right: bridge}
+required_inputs:
+  - {field: structure.span_length_m, role: technical_schedule}
+  - {field: structure.span_length_m, role: gad}
+condition:
+  op: approx_equal
+  left: {field: structure.span_length_m, role: technical_schedule}
+  right: {field: structure.span_length_m, role: gad}
+  tolerance: {policy_ref: approved.span_comparison_tolerance_m}
+missing: insufficient_evidence
+severity_policy: internal.structure_span_mismatch
+suggested_action: Reconcile the span values and confirm the approved design.
+clause_ref: null
+</code></pre>
+<p>Illustrative internal rule. Compare same span type/index/unit and accepted asset link; multiple competing values without a resolved comparison pair yield unknown. Tolerance must be configured/approved, not guessed. Tests include equal, mismatch, boundary, missing, unit conversion, wrong span type and unknown applicability.</p>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>rules</td>
+  <td>id PK, rule_key unique within registry, name, domain, kind, owner</td>
+</tr>
+<tr>
+  <td>rule_versions</td>
+  <td>id PK, rule_id FK, version int, dsl jsonb, dsl_schema_version, clause_id FK?, source_locator?, applicability_ast, policy_refs, content_hash, approval_state</td>
+</tr>
+<tr>
+  <td>rule_dependencies</td>
+  <td>rule_version_id FK, field_definition_id FK?, clause_id FK?, policy_id FK?, required_source_role?, subject_type; typed references</td>
+</tr>
+<tr>
+  <td>rule_fixtures</td>
+  <td>id PK, rule_version_id FK, name, input_json, expected_outcome, expected_trace, case_kind</td>
+</tr>
+<tr>
+  <td>rule_test_runs</td>
+  <td>id PK, rule_version_id FK, interpreter_version, fixture_hash, outcome, results, executed_at</td>
+</tr>
+<tr>
+  <td>rule_approvals</td>
+  <td>id PK, rule_version_id FK, expert_id, decision, reason, approved_at, approved_hash</td>
+</tr>
+<tr>
+  <td>project_rule_bindings</td>
+  <td>id PK, revision_id FK, rule_version_id FK, standard_binding_id FK?, enabled, policy_version_id FK, approved_by</td>
+</tr>
+<tr>
+  <td>policy_versions</td>
+  <td>id PK, policy_key, version, value jsonb, unit?, scope, review_state, approval_evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Unique rule/version and approved hash; activation requires same passing fixture hash and approval. Severity and tolerance policy version independent of extraction confidence. No official rule without verified clause and binding. Track versions of interpreter, field definitions and policies.</p>
+<h2>APIs and connections</h2>
+<p><code>POST /rules</code> {rule_key,kind,dsl,clause_id?}; <code>POST /rules/:id/versions</code> {dsl,reason}; <code>POST /rule-versions/:id/test</code> {fixtures} → job; <code>POST /rules/:id/approve</code> {version_id,decision,reason,expected_hash}; <code>POST /projects/:id/rule-bindings</code> {revision_id,version_id,policy_version_id}; <code>GET /rules?project_id&amp;domain&amp;state</code>; <code>GET /rule-versions/:id/dependencies</code>. Optional <code>POST /rules/proposals</code> {clause_id,field_keys} returns draft, never active. Emit <code>rule.activated</code>/<code>rule.superseded</code> to S11, S09 consumes approved snapshot. S10 references rule version and clause, S12 logs expert decisions.</p>
+<h2>UI and motion</h2>
+<p><code>/projects/:id/rules</code>: list with domain, kind, source clause, version, state, coverage and last test. Rule studio has left exact clause viewer, middle typed condition builder/DSL preview and dependency chips, right test matrix with input, expected, actual, trace, exception/applicability status. Expert approval modal shows diff, hash and policy versions; reason required. V12 clause tree and version history; draft sandbox badge clearly separated from active results. Add optional animated source→condition→test trace on explicit replay; reduced-motion ordered list. Show syntax error at field, missing field, unit mismatch, unresolved source, failed fixture, awaiting approval and superseded version. No direct arbitrary code editor execution.</p>
+<h2>Tests and handoff</h2>
+<p>Reject unknown operator, injection string, excessive nesting, incompatible units, missing tolerance, unapproved clause, unknown applicability and altered hash after approval. Fixture tests deterministic across runs; approval RBAC; new version does not mutate historical checks. Deliver DSL JSON Schema, interpreter/operator reference, rule seed fixtures, expert studio, version migrations and tests. Official IRC/MoRTH rules require actual source and expert review before activation.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s09" class="service"><h1>S09 | Engineering validation and cross-document consistency</h1>
+<p><strong>Priority:</strong> P0 deterministic checks; P1 targeted semantic and technical rules. <strong>Owner:</strong> engineering validation / data backend. <strong>PRD:</strong> §§10–11, 17–18. Read 00 first.</p>
+<h2>Purpose and execution</h2>
+<p>Evaluate approved rules against a frozen revision snapshot; output machine-readable checks, never approval decisions. S05 supplies normalized facts/identity; S06 supplies intervals/graph; S07/S08 supply pinned clause/rule/policy; S10 generates observations; S11 plans incremental reruns. CPU-first SQL, interval algorithms and Decimal arithmetic; selective NLI/LLM only for semantic uncertainty.</p>
+<ol>
+<li>Create run pinned to revision, source memberships, extraction/identity versions, approved rule set, policy versions and interpreter version. Determine applicable subject set; create explicit not-applicable/not-yet-checked statuses. Snapshot hash prevents mixed revisions. For each rule resolve required facts by role, semantic field, asset, interval, revision and accepted link; missing, ambiguous or untrusted evidence returns insufficient evidence. Targeted extraction (S02–05) may be queued before rerun.</li>
+<li>Execute deterministic DSL with typed inputs. Numeric comparison uses configured units and tolerance, exact Decimal money and approved rounding. Interval checks sort bounds per alignment/reference/direction; detect gap/overlap/negative length and distinguish intended overlaps via rule exceptions. Entity block joins use IDs/type/chainage candidates; compare matching scope/semantics, not all pairs. For completeness, expected checklist by project/asset and applicability; missing file is distinct from unsupported extraction or unverified value.</li>
+<li>For narrative contradictions first filter same asset/topic/claim and source roles, then use NLI or local/approved LLM only on relevant spans; output conflicting spans and hypotheses, not definitive failure unless deterministic evidence/verified expert rule supports it. Ambiguous semantics → review/insufficient evidence. No LLM arithmetic or invented clauses.</li>
+<li>Store outcome <code>pass|fail|insufficient_evidence|not_applicable|not_yet_checked</code> plus trace, inputs, diagnostics and execution cost; operational job failure remains separate from engineering result. Every applicable rule-subject instance accounted for; cancellation leaves explicit unexecuted state. S10 consumes fail and actionable insufficient-evidence results; S11 marks stale dependencies.</li>
+</ol>
+<h2>Validation catalogue</h2>
+<table>
+<thead>
+<tr>
+  <th>Family</th>
+  <th>Implementation and output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>VAL-01 input quality</td>
+  <td>Missing unit, unreadable/ambiguous value, unsupported source; request verification, not technical violation</td>
+</tr>
+<tr>
+  <td>VAL-02 cross-document</td>
+  <td>Same asset/field from schedule, design chapter, GAD, survey/BOQ where comparable; raw/normalized values, delta, locators</td>
+</tr>
+<tr>
+  <td>VAL-03 chainage</td>
+  <td>Continuity/gaps/overlaps, out-of-bounds, reversed intervals, duplicate ID and reference system mismatch</td>
+</tr>
+<tr>
+  <td>VAL-04 technical</td>
+  <td>Approved contextual limits for geometry, cross-section, pavement, drainage/structures; applicability + exceptions + clause</td>
+</tr>
+<tr>
+  <td>VAL-05 BOQ</td>
+  <td>qty × rate, subtotals, duplicate candidates, comparable rates, units, quantity reconciliation; flagged amount basis</td>
+</tr>
+<tr>
+  <td>VAL-06 completeness</td>
+  <td>Required source, chapter, field, drawing, calculation and reference; status matrix and expected-vs-available</td>
+</tr>
+<tr>
+  <td>VAL-07 revision</td>
+  <td>Superseded source/edition, stale result, mismatched revision, duplicated evidence</td>
+</tr>
+<tr>
+  <td>VAL-08 GIS/field</td>
+  <td>Task target/accuracy/freshness/distance, duplicate photo flag, assignment and evidence status; no fraud-proof claim</td>
+</tr>
+<tr>
+  <td>VAL-09 semantic</td>
+  <td>Blocked retrieval and NLI hypotheses; exact text spans, human verification</td>
+</tr>
+</tbody>
+</table>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>validation_runs</td>
+  <td>id PK, revision_id FK, snapshot_hash, rule_set_hash, interpreter_version, mode(full/incremental), state, start/end, counts</td>
+</tr>
+<tr>
+  <td>run_inputs</td>
+  <td>run_id FK, source_version_id?, extraction_run_id?, identity_version?, policy_version_id?, input_hash; pinned manifest</td>
+</tr>
+<tr>
+  <td>check_results</td>
+  <td>id PK, run_id FK, rule_version_id FK, subject_type/id, outcome, applicability_state, input_hash, trace jsonb, diagnostics, duration_ms, stale_state</td>
+</tr>
+<tr>
+  <td>check_inputs</td>
+  <td>check_id FK, fact_id FK, operand_name, role, value_snapshot jsonb; unique check/operand/fact</td>
+</tr>
+<tr>
+  <td>expected_evidence</td>
+  <td>id PK, revision_id FK, subject_type/id, checklist_version, expected_role/field, applicability_state, status, reason, matched_refs</td>
+</tr>
+<tr>
+  <td>semantic_candidates</td>
+  <td>id PK, check_id FK?, fact/evidence pair IDs, retrieval_score, model_version, predicted_relation, support_spans, state</td>
+</tr>
+<tr>
+  <td>financial_deltas</td>
+  <td>id PK, check_id FK, item_id FK, stated_amount num?, computed_amount num?, delta num?, currency, comparable_scope, exposure_type, aggregation_group</td>
+</tr>
+</tbody>
+</table>
+<p>Index run/rule/subject, check outcome, input fact ID (S11 dependency lookup). <code>unique(run_id,rule_version_id,subject_type,subject_id,comparison_key)</code> allows multiple distinct field pairs while retry dedupes. Pass not valid for missing or unapproved inputs. Keep historical checks; current snapshot resolves active result.</p>
+<h2>API and connections</h2>
+<p><code>POST /projects/:id/validation-runs</code> {revision_id,rule_ids?,subject_ids?,mode} → 202; <code>GET /validation-runs/:id</code> progress by outcome and phase; <code>GET /projects/:id/checks?revision&amp;outcome&amp;domain&amp;cursor</code>; <code>GET /checks/:id</code> → trace, operands, rule, evidence refs; <code>GET /projects/:id/completeness?revision&amp;domain</code>; <code>GET /projects/:id/cost?revision&amp;group_by</code>; <code>POST /checks/:id/request-input-review</code> {reason}. Emit <code>check.completed</code> {check_id,run_id,outcome,subject_id,rule_version_id} and <code>validation.run_completed</code>; S10 gate, S14 metrics; S11 dependencies. No automatic closure when rerun passes.</p>
+<h2>UI and visualization</h2>
+<p>Validation panel in overview: actual executed/applicable, pass/fail/unknown/not applicable/not checked, last run, queue progress. <code>/geometry</code> profile bands conditional by verified rule/segment; <code>/cost</code> disjoint deltas and basis; <code>/data?view=completeness</code> asset×checklist heatmap; <code>/evidence?view=contradictions</code> source-pair counts and denominator. Click any cell/point opens check detail with selected operands, source locators, rule version and trace; use comparison table for keyboard. Animate real progress and highlight selected differences; no continuously moving compliance values. Show no approved rule, stale result, partial run, missing source, incompatible unit and cancelled states. Distinguish actual compliance fail from internal consistency fail.</p>
+<h2>Tests and performance</h2>
+<p>Synthetic B-07 30 m vs 25 m → fail delta 5 m with approved tolerance &lt;5 m, correct two source IDs; same values equal → pass; missing GAD → unknown; different reference → not comparable; Decimal quantity 3 × 0.1 = 0.3; subtotals exclude duplicates; intentional overlap exception; unapproved code rule excluded; ambiguous semantic contradiction held. Batch SQL/range joins and indexes, cache pinned check input hashes, use worker budgets; benchmark recall/precision, runtime, RAM, semantic call fraction and deterministic repeatability. Deliver interpreter integration, catalogue fixtures, query plans, check APIs/UI and measured report.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s10" class="service"><h1>S10 | Proof-carrying observations and support verification</h1>
+<p><strong>Priority:</strong> P0 structured findings; P1 support gate and impact grouping. <strong>Owner:</strong> backend / domain QA. <strong>PRD:</strong> §§10–11, 13. Read 00 first.</p>
+<h2>Purpose and processing</h2>
+<p>Convert S09 results into review-ready evidence packages with no unsupported assertions. Each published observation is machine-generated and pending officer review. Severity measures possible engineering impact, not confidence; S12 controls decisions. A rejected candidate is visible in diagnostic queue but not a confirmed observation.</p>
+<ol>
+<li>Select actionable failed or insufficient-evidence checks. Group exact duplicate checks by stable fingerprint (project, subject, rule family, comparison scope, source roles), preserve underlying results. Do not combine unrelated findings. Map category and severity with approved versioned policy, considering applicable rule, effect and exception; unknown impact remains unclassified/pending. Missing evidence is not automatically a critical violation.</li>
+<li>Build proof before prose: snapshot/revision, subject and chainage reference, rule version/kind/official clause if applicable, comparison inputs with raw and normalized values and units, source evidence IDs and locators, applicability and exception logic, tolerance/rounding, trace and result, severity rationale, proposed action template, evidence/confidence components. Verify all references resolve within snapshot/project; recompute deterministic trace from pinned facts; test semantic equivalence and applicability. Ensure internal consistency checks don't cite imaginary IRC clause.</li>
+<li>Generate observation text with deterministic template e.g. &quot;Schedule records {value1} {unit}; GAD records {value2} {unit} for {asset}. Difference {delta}; reconcile the approved design.&quot; Optional local LLM may paraphrase but cannot alter numbers, sources, severity or add requirement. Parse output and compare factual slots; reject unsupported sentences, use template fallback. Semantic findings require exact spans and human verification; support label fully/partial/not supported and reason. A missing-data observation cites expected checklist and searched sources; does not claim missing from entire submission when coverage partial.</li>
+<li>Publish only gate-passed or explicitly review-needed evidence-backed observations, with verification state; withheld items remain logged. Attach evidence cards, suggested action and dependency references. S11 handles historical version and potential impact. S12 handles officer override, closure and response; original machine result immutable.</li>
+</ol>
+<h2>Example proof (synthetic)</h2>
+<pre><code class="language-json">{
+  &quot;subject&quot;: {&quot;external_id&quot;:&quot;B-07&quot;,&quot;station_m&quot;:&quot;12450&quot;,&quot;reference&quot;:&quot;design&quot;},
+  &quot;rule_key&quot;:&quot;STR-SPAN-001&quot;, &quot;rule_version&quot;:1, &quot;kind&quot;:&quot;internal_consistency&quot;,
+  &quot;inputs&quot;:[{&quot;fact_id&quot;:&quot;fact-schedule-demo&quot;,&quot;raw&quot;:&quot;30 m&quot;,&quot;normalized&quot;:&quot;30&quot;,&quot;unit&quot;:&quot;m&quot;,&quot;evidence_id&quot;:&quot;ev-schedule-demo&quot;},{&quot;fact_id&quot;:&quot;fact-gad-demo&quot;,&quot;raw&quot;:&quot;25 m&quot;,&quot;normalized&quot;:&quot;25&quot;,&quot;unit&quot;:&quot;m&quot;,&quot;evidence_id&quot;:&quot;ev-gad-demo&quot;}],
+  &quot;trace&quot;:{&quot;operator&quot;:&quot;approx_equal&quot;,&quot;delta_m&quot;:&quot;5&quot;,&quot;tolerance_policy&quot;:&quot;approved.span_comparison_tolerance_m&quot;},
+  &quot;outcome&quot;:&quot;fail&quot;,&quot;clause_ref&quot;:null,&quot;support&quot;:&quot;fully_supported&quot;,
+  &quot;review_state&quot;:&quot;machine_proposed&quot;,&quot;action&quot;:&quot;Reconcile schedule and GAD.&quot;
+}
+</code></pre>
+<p>Illustrative IDs; production uses UUIDs and exact approved tolerance value/version, verified asset match and actual source locations. Never use sample numbers as measured results.</p>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>observation_proofs</td>
+  <td>id PK, check_id FK, revision_id FK, snapshot_hash, rule_version_id FK, policy_version_id FK, trace_hash, immutable proof_json, verified_at</td>
+</tr>
+<tr>
+  <td>proof_evidence</td>
+  <td>proof_id FK, fact_id FK?, evidence_id FK, role, locator_snapshot, value_snapshot; unique proof/fact/evidence/role</td>
+</tr>
+<tr>
+  <td>observation_candidates</td>
+  <td>id PK, check_id FK, proof_id FK?, fingerprint, gate_status, support_label, reason, template_version, generation_model?</td>
+</tr>
+<tr>
+  <td>support_verifications</td>
+  <td>id PK, candidate_id FK, verifier_version, reference_check, recomputation_check, applicability_check, slot_check, support_spans, verdict, diagnostics</td>
+</tr>
+<tr>
+  <td>observations</td>
+  <td>id PK, check_id FK, proof_id FK, fingerprint, title, text, proposed_severity, severity_policy_version_id FK, severity_rationale, confidence_json, suggested_action, review_state, row_version</td>
+</tr>
+<tr>
+  <td>observation_groups</td>
+  <td>id PK, revision_id FK, root_candidate_id FK?, group_reason, state; join group_members to observations</td>
+</tr>
+</tbody>
+</table>
+<p>Unique candidate per check/template version; publish idempotently by check + proof version. Keep immutable proof and mutable review state separate; preserve old observation links when superseded. Evidence IDs are authorization checked again on read.</p>
+<h2>API and events</h2>
+<p><code>GET /projects/:id/observations?revision&amp;severity&amp;status&amp;asset&amp;cursor</code>; <code>GET /observations/:id/proof</code> → immutable trace, evidence, policy and gate status; <code>GET /projects/:id/observation-candidates?gate_status</code>; <code>POST /observation-candidates/:id/reverify</code> {reason} → job; <code>GET /observations/:id/related</code> → group/dependencies. Consumes S09 <code>check.completed</code>; emits <code>observation.changed</code> {observation_id,check_id,revision_id,review_state,proposed_severity} to S12/S06/S11/S14. S12 writes decisions through its own API, not proof updates.</p>
+<h2>UI / visualization</h2>
+<p>Observation queue: severity/status filters, category, chainage, asset, revision, evidence count, support label and review state. Proof drawer with top statement and machine-generated label, comparison cards (raw/normalized), two synchronized source panes, exact clause if relevant, tolerance/calculation trace, severity vs confidence, action and affected checks. V06 evidence constellation and V14 audit replay: stepwise source→fact→rule→result→gate→officer, explicit replay button and static ordered list. Withheld/partial candidates accessible to authorized QA, not counted as confirmed failures. Show invalid citation, stale proof, missing/partial evidence, semantic ambiguity, denied source and no official clause as distinct messages. Animate selected difference and trace steps only, 150–250ms transitions.</p>
+<h2>Tests and handoff</h2>
+<p>Tamper fact ID, wrong project, changed source hash, unsupported numerical assertion, invented clause, wrong unit, missing applicability, duplicate candidate and stale revision: gate rejects or holds. Valid proof recomputes from pinned inputs; template contains no unsupported claim; optional paraphrase failure falls back. Measure citation precision/recall, unsupported observations, proof reproducibility, withheld rate and human review agreement. Deliver proof JSON Schema, templates, severity-policy seed (expert-reviewed), gate tests, UI and trace export. Never promise zero hallucination outside measured evaluation.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s11" class="service"><h1>S11 | Revision intelligence and impact propagation</h1>
+<p><strong>Priority:</strong> P1, with revision IDs required from P0. <strong>Owner:</strong> backend / data engineering. <strong>PRD:</strong> §§3, 9–11, 13, 17. Read 00 first.</p>
+<h2>Purpose and workflow</h2>
+<p>Track submitted DPR versions, reuse unchanged extraction safely and revalidate affected checks. Preserve historical evidence and review decisions. Impact graph identifies potential downstream work, not automatic causal conclusions or financial losses.</p>
+<ol>
+<li>Start candidate revision with parent revision and expected manifest. S01 records new source versions and byte hashes. Compare logical document identity, source role and metadata; classify added/removed/modified/unchanged/replaced. Officer confirms ambiguous rename or deletion. Freeze source membership only after inventory; old revision remains immutable.</li>
+<li>Fingerprint page/sheet/table/row/drawing region using native content, geometry, rendering context, adapter/config/version and meaningful metadata. Match reordered pages by hash/context; remap locators to new source version, don't reuse stale page labels. For spreadsheets compare formula, cached value, cell/header scope; for drawings compare native elements/revision and calibration; for GIS compare features/CRS/station equations. Produce raw and normalized diff, including unknown generic fields and missing items. Reuse extraction only if fingerprint, semantics and quality profile compatible.</li>
+<li>Dependency index links source/evidence→fact→identity/asset→rule/operand/check→proof/observation→analytics and task. On changed fact, link, rule, clause, checklist, policy, calibration or revision membership, traverse reverse dependencies with visited set, invalidate affected check keys and snapshot caches. Include previously absent inputs (new evidence can satisfy missingness), not only old fact IDs. Distinguish directly affected vs potentially downstream. Cycles handled without infinite traversal.</li>
+<li>Plan incremental run with affected rule-subject scopes; reuse valid results via explicit lineage in new revision (do not move historical IDs). Execute S09, S10 proof verification; compare old/new result by logical key. Mark new, persists, potential resolution, reopened, no longer applicable, insufficient evidence and stale. Passing rerun does not close confirmed finding; S12 officer verifies closure. Publish analytics only after consistent snapshot or labelled partial. Periodically compare incremental and full run for correctness.</li>
+</ol>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>project_revisions</td>
+  <td>id PK, parent_revision_id FK?, label, manifest_hash, state, frozen_at?, author_id</td>
+</tr>
+<tr>
+  <td>revision_sources</td>
+  <td>revision_id FK, source_version_id FK, role, inclusion_state; unique pair</td>
+</tr>
+<tr>
+  <td>revision_diffs</td>
+  <td>id PK, from_revision_id FK, to_revision_id FK, scope_type, logical_key, before_ref?, after_ref?, change_type, delta_json, locator_map, confidence</td>
+</tr>
+<tr>
+  <td>content_fingerprints</td>
+  <td>id PK, source_version_id FK, unit_id FK?, region_key, content_hash, context_hash, extractor_config_hash</td>
+</tr>
+<tr>
+  <td>dependency_edges</td>
+  <td>id PK, input_type/key, output_type/key, revision_id FK, relation, provenance, dependency_kind</td>
+</tr>
+<tr>
+  <td>invalidation_batches</td>
+  <td>id PK, revision_id FK, trigger_event_id, reason, state, affected_counts</td>
+</tr>
+<tr>
+  <td>invalidated_targets</td>
+  <td>batch_id FK, target_type/key, reason_path, priority, status; unique batch/target</td>
+</tr>
+<tr>
+  <td>result_lineage</td>
+  <td>id PK, old_check_id FK?, new_check_id FK?, logical_key, change_class, reuse_reason?, proof_reverified bool</td>
+</tr>
+<tr>
+  <td>impact_links</td>
+  <td>id PK, observation_id FK, target_type/key, impact_type, evidence/rule_ref, state (confirmed/potential), calculation_ref?</td>
+</tr>
+</tbody>
+</table>
+<p>Index dependency input and reverse output, diff pair/scope, check logical keys, source hash/context. Avoid treating source deletion as proof of engineering resolution. Pin exact rule/field/policy versions to cache keys.</p>
+<h2>APIs and integrations</h2>
+<p><code>POST /projects/:id/revisions</code> {parent_revision_id,label,manifest}; <code>POST /revisions/:id/freeze</code> {expected_manifest_hash}; <code>GET /revisions/:id/diff?against&amp;scope&amp;cursor</code>; <code>GET /revisions/:id/impact</code> → affected checks/assets/observations and reason paths; <code>POST /revisions/:id/revalidate</code> {mode,expected_hash} → 202; <code>GET /observations/:id/lineage</code>; <code>GET /projects/:id/revisions</code>. Consumes <code>fact.updated</code>, <code>identity.changed</code>, <code>rule.activated</code>, <code>clause.changed</code>, <code>table.mapping_changed</code>, <code>field.evidence_committed</code> when relevant; emits <code>revision.changed</code>, <code>check.invalidated</code>, <code>revalidation.planned</code> to S09/S12/S06. S14 records cache hit and incremental equivalence metrics.</p>
+<h2>UI and presentation</h2>
+<p><code>/projects/:id/revisions</code>: version timeline with submitter/date/status; compare selector A/B; top changed source/page/fact counts, reused units, affected checks and new/potentially resolved/reopened observations. Three-pane source tree diff → raw/normalized side-by-side → affected asset/check graph. V10 revision timeline, V11 impact propagation DAG with confirmed vs potential edge style; use Sankey only for verified quantitative conserved flow, otherwise dependency graph. V14 replay shows previous and current proof. Corridor highlights changed station intervals, not entire project. Motion: transition selected revision, highlight changed rows, optional animated dependency traversal on demand; stale data grey label and no silent mixing. States: candidate upload, ambiguous mapping, freeze blocked, invalidating, partial rerun, stale result, no changes, full rerun required, historical read-only.</p>
+<h2>Tests and performance</h2>
+<p>Unchanged file reused; reordered pages map correctly; same text different source role invalidates; formula-only change detected; remove GAD yields unknown not pass; add formerly missing GAD triggers rerun; clause policy changes invalidate; identity split impacts both assets; cycles terminate; old proofs accessible; incremental/full normalized outcomes identical under same snapshot. Benchmark changed pages ratio, reused units, affected checks ratio, full vs incremental wall time and RSS; correctness before speed. Deliver revision/diff engine, dependency registry, cache key spec, impact API/UI and equivalence tests. Downstream quantities/cost are potential unless supported by recalculation.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s12" class="service"><h1>S12 | Governance review, user access and reporting</h1>
+<p><strong>Priority:</strong> P0 review, RBAC, export; P1 advanced governance dashboard and audit replay. <strong>Owner:</strong> product / frontend / backend. <strong>PRD:</strong> §§1–3, 11–14, 16–18. Read 00 first.</p>
+<h2>Purpose and user workflow</h2>
+<p>Serve a professional governance portal for project setup, officer decisions, consultant clarification, expert review, reports and audit trail. The prototype assists NHAI reviewers; it must not claim official affiliation or automated final approval. S10 proposes findings, S12 owns workflow, S13 field assignments; S11 supplies revision state.</p>
+<p>Roles: project admin creates projects/members/checklist; uploader/consultant submits revisions and responds but cannot close own finding; reviewing officer assigns/reviews and records reason; domain expert approves rules/technical exceptions; field engineer only assigned task scope; committee/auditor read authorized snapshots; admin cannot silently overwrite history. Server checks organization/project/object/action for every request; frontend hides unauthorized actions but is not security boundary. Use secure identity provider or local demo auth with hashed passwords, HTTPS, session expiry, CSRF where applicable and audit of login/access changes.</p>
+<p>Observation lifecycle: machine proposed → needs verification/confirmed/rejected → clarification requested → response received → revalidation → resolved/reopened. Officer checks source and proof, selects action with reason, optionally overrides severity separately from machine severity; request consultant or field evidence; revalidation pass enables closure review, not automatic closure. Reject/override records why. Concurrency check row_version; stale action returns 409 and latest state. Bulk assignment limited to authorized records and per-item audit; bulk closure not default. Committee records separate appraisal decision, not derived from count alone.</p>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>organizations / users</td>
+  <td>id PK, name/display_name, identity_subject, status, role scope; no plaintext secrets</td>
+</tr>
+<tr>
+  <td>projects</td>
+  <td>id PK, organization_id FK, name, nh_number?, package_code, jurisdiction?, lifecycle, owner_id, config_version</td>
+</tr>
+<tr>
+  <td>project_memberships</td>
+  <td>project_id FK, user_id FK, role, granted_by, valid_from/to, state; unique active role scope</td>
+</tr>
+<tr>
+  <td>review_assignments</td>
+  <td>id PK, observation_id FK, assignee_id FK, due_at?, status, row_version</td>
+</tr>
+<tr>
+  <td>review_decisions</td>
+  <td>id PK, observation_id FK, actor_id, decision, reason, previous_state, next_state, machine_severity_snapshot, override_severity?, expected_row_version, occurred_at</td>
+</tr>
+<tr>
+  <td>clarification_threads</td>
+  <td>id PK, observation_id FK, requester_id, assigned_consultant_id?, question, status, due_at?, row_version</td>
+</tr>
+<tr>
+  <td>clarification_responses</td>
+  <td>id PK, thread_id FK, author_id, text, evidence_refs, source_revision_id FK?, submitted_at</td>
+</tr>
+<tr>
+  <td>appraisal_records</td>
+  <td>id PK, project_id FK, revision_id FK, committee_actor_id, decision, reason, signed_reference?, state</td>
+</tr>
+<tr>
+  <td>audit_events</td>
+  <td>id PK, actor_id, action, target_type/id, before/after jsonb, reason, trace_id, occurred_at, integrity_hash?; append only</td>
+</tr>
+<tr>
+  <td>export_jobs / exports</td>
+  <td>job(id,revision_id,filter_snapshot,requested_by,format,state); export(id,job_id FK,object_key,sha256,manifest,expires_at?)</td>
+</tr>
+</tbody>
+</table>
+<p>Review decisions and current observation state update in one transaction with audit/outbox. S10 owns immutable proof and machine severity. S11 old versions remain accessible. Audit restricted to authorized roles; log minimal sensitive payload. Define retention and deletion with project owner, preserve legally required records.</p>
+<h2>APIs and integration</h2>
+<p><code>POST /projects</code> {name,package,nh_number}; <code>GET /projects/:id</code>; <code>POST /projects/:id/memberships</code> {user_id,role}; <code>POST /observations/:id/decisions</code> {decision,reason,override_severity?,row_version}; <code>POST /observations/:id/assignments</code> {assignee_id,due_at}; <code>POST /observations/:id/clarifications</code> {question,assignee_id}; <code>POST /clarifications/:id/responses</code> {text,evidence_refs,revision_id?}; <code>POST /projects/:id/exports</code> {revision_id,filters,format,include_evidence}; <code>GET /exports/:id</code> authorized status/download; <code>GET /projects/:id/audit?target&amp;cursor</code>; <code>GET /projects/:id/events</code> SSE. Emit <code>review.changed</code>, <code>clarification.created</code>, <code>export.completed</code> and notify S11 on accepted data/identity correction. S13 task API invoked from observation detail.</p>
+<h2>UI and visual presentation</h2>
+<p><code>/login</code>, <code>/projects</code>, <code>/overview</code>, <code>/observations</code>, <code>/reports</code>, <code>/admin</code>. Portfolio shows only assigned packages, latest revision, review workload and evidence/check coverage. Overview V01 executive scorecard uses confirmed vs machine-proposed counts, executed/applicable denominator, unknowns, source inventory, task pending status, revision and timestamp. Optional scroll narrative: corridor draw → extraction assembly → geometry/cost → proof replay → field evidence receipt; real data, skip controls and reduced motion. Operational workspace has direct nav, no forced animation. Queue with virtualized rows and filter chips, assignments/due dates, proof drawer (S10), decision action bar, activity timeline and consultant response. V14 audit replay. Reports preview includes exact filter/revision, cover/summary, unresolved/missing evidence, machine findings vs officer decisions, technical reference and evidence manifest; no unsupported savings or approval claims. Export CSV for rows, printable PDF/DOCX as supported, authorized evidence bundle only if licence/permission allows. Admin: users/roles, policy settings, audit and S14 health.</p>
+<p>States: no projects, access denied, partially processed, revision stale, conflicting row version, export queued/failed/ready, pending consultant response, no verified clause, unavailable source, network offline read-only; explicit retry and support reference. Keyboard dialogs with focus return, text severity/icon, accessible charts/table alternatives. Desktop 12-col, tablet condensed, mobile responsive review read-only or selected actions, field capture separate. Motion 120–250ms transition, no moving KPI counts during decision.</p>
+<h2>Tests and delivery</h2>
+<p>Cross-project access denied at API/object and export; consultant cannot approve own finding; field engineer cannot view unrelated task; stale row returns 409; override reason mandatory; machine severity preserved; pass rerun not automatic close; audit event and state atomic; export uses pinned filter and revision and includes unknowns; SSE resume and polling; keyboard navigation and reduced motion. Deliver permission matrix, governance state machine, reports templates, accessibility tests and end-to-end demo. GIGW/WCAG targets require actual evaluation, no certification implied.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s13" class="service"><h1>S13 | Mobile field inspection, geolocation and evidence capture</h1>
+<p><strong>Priority:</strong> mandatory product addition, P0 linked demonstration; P1 offline resilience and location review. <strong>Owner:</strong> mobile/PWA, GIS, backend and security. <strong>PRD:</strong> §§2–3, 9, 15–18. Read 00 first. Field evidence is a proposed enhancement, not an explicit NHAI notice deliverable.</p>
+<h2>Purpose and field workflow</h2>
+<p>Mobile web/PWA shares authenticated backend and database with desktop. An officer assigns a location to an engineer and requests photos for a specific asset, observation or site inspection. Location-tagged uploads are reviewable evidence, not automatic proof of construction compliance or authenticity. Capture only with consent; no continuous/background tracking.</p>
+<ol>
+<li>Desktop officer opens corridor/observation, selects asset and verified coordinates (S06 station-to-point or explicitly reviewed target), sets requested views/checklist, assignee, due date, radius/accuracy/freshness policy, reason and optional safe access notes. Confirm target and CRS. If only chainage is available, require officer-supplied verified target for location-bound task; otherwise task labelled location-unverified. Target revisions are immutable for existing submissions.</li>
+<li>Mobile sign-in → assigned tasks map/list → task detail with asset, chainage, target, requested evidence, due date, source preview and offline status. Browser geolocation requested on user action over HTTPS; permission denied/manual exception accessible. Read reported latitude/longitude, accuracy, device timestamp and freshness; do not estimate from IP. Show distance and uncertainty; client result provisional, server authoritative.</li>
+<li>Capture camera (<code>input type=file accept=image/* capture=environment</code> where supported) or authorized gallery selection with origin label; preview, retake, notes, category, optional annotation as derivative (never modify original), request location consent and bind capture/session metadata. Enforce bounded file size/count/type; compress thumbnail separately, keep original private if policy permits. EXIF optional and untrusted. No photographing while driving or entering unsafe restricted areas.</li>
+<li>Offline: service worker caches app shell and minimal authorized task data; IndexedDB outbox stores pending image blobs and metadata with client UUID/hash, size limits and visible pending count. On reconnect while app open or explicit retry, upload chunks, finalize idempotently. Background sync optional, not guaranteed. If offline login/authorization expires, retain pending item encrypted where feasible under device policy, require reauthentication; logout prompts about pending data and clears private caches according to policy. Never say synced until server acknowledges commit.</li>
+<li>Server authenticates current assignee/task, validates metadata, SHA-256, MIME and object bytes; recalculates geofence and freshness using task policy snapshot, stores original and derivative, duplicate-image hash flag, receipt time and uncertainty. A capture may be within/outside/uncertain/unverified; exceptions with reason retained subject to policy. Upload success means pending review, not verified. Commit evidence+event atomically; desktop updates via SSE/poll. Officer reviews map, source task, images and flags, approves/rejects/requests recapture with reason. Task lifecycle assigned→in progress→submitted→verified/rejected→closed; observation remains separate.</li>
+</ol>
+<h2>Geofence and location algorithm</h2>
+<p>Use verified target WGS84 point, PostGIS geography distance in metres or suitable metric projection; validate lat/lon, reported accuracy nonnegative, freshness and capture time. Example demo-only policy radius R=100 m, max accuracy A=30 m, fresh fix ≤60 seconds at capture. If fix missing/stale/denied/accuracy&gt;A → unverified; else distance d and accuracy a: within if d+a ≤ R; outside if d−a &gt; R; otherwise uncertain. At d=80,a=10 → within; d=120,a=10 → outside; d=95,a=10 → uncertain. Accuracy is device-reported, not guaranteed error bound. Offline receipt may be hours later; compare location fix to capture time, flag delayed receipt separately; timestamps can be spoofed. No fraud-proof location claim; duplicate hash, inconsistent EXIF or unusual time/location are review flags, not conclusive fraud. Policy may block normal completion outside radius while allowing exception submission; never fabricate GPS. Server stores computed result and policy version.</p>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>field_tasks</td>
+  <td>id PK, revision_id FK, asset_id FK?, observation_id FK?, assignee_id FK, requested_by FK, title, instructions, checklist jsonb, due_at?, status, row_version</td>
+</tr>
+<tr>
+  <td>field_task_targets</td>
+  <td>id PK, task_id FK, target_version, geom geometry(Point,4326)?, alignment_id FK?, station_m?, geometry_source_evidence_id?, verified_by?, location_state, policy_version, radius_m num, max_accuracy_m num, max_fix_age_s int</td>
+</tr>
+<tr>
+  <td>capture_sessions</td>
+  <td>id PK, task_id FK, target_id FK, user_id FK, client_session_id UUID, consent_version, consent_at, client_created_at, state</td>
+</tr>
+<tr>
+  <td>field_uploads</td>
+  <td>id PK, capture_session_id FK, client_evidence_id UUID, expected_sha256, expected_bytes, staging_key, state, expiry; unique task/client evidence ID</td>
+</tr>
+<tr>
+  <td>field_evidence</td>
+  <td>id PK, task_id FK, capture_session_id FK, target_id FK, asset_id FK?, original_object_key, sha256, MIME, width/height, captured_at, received_at, fix_at?, observed_point geometry(Point,4326)?, accuracy_m?, computed_distance_m?, location_status, capture_origin, notes, review_state</td>
+</tr>
+<tr>
+  <td>field_derivatives</td>
+  <td>id PK, evidence_id FK, kind(thumbnail/annotation), object_key, sha256, transform_json</td>
+</tr>
+<tr>
+  <td>field_evidence_flags</td>
+  <td>id PK, evidence_id FK, type, details, state</td>
+</tr>
+<tr>
+  <td>field_reviews</td>
+  <td>id PK, evidence_id FK, reviewer_id FK, decision, reason, prior_state, occurred_at</td>
+</tr>
+</tbody>
+</table>
+<p>Unique task/client evidence ID ensures retry once; hash duplicate flag within authorized scope rather than silently discarding legitimate repeated photos. Index task/assignee/status, evidence/task/time, GiST target/observed point. Original field photo joins S06 evidence graph as source-linked media; canonical DPR fact not overwritten. Private object URLs short-lived, task authorization checked. Location history limited to explicit capture; retention, export redaction and consent policy approved by owner.</p>
+<h2>APIs and events</h2>
+<p><code>POST /projects/:id/field-tasks</code> {asset_id?,observation_id?,target:{lat,lon,source_ref},assignee_id,checklist,policy,due_at}; <code>GET /field/tasks?status&amp;cursor</code> assigned only; <code>GET /field/tasks/:id</code> includes target/version; <code>POST /field/tasks/:id/capture-sessions</code> {client_session_id,target_version,consent_version}; <code>POST /field/tasks/:id/evidence</code> initialize {client_evidence_id,sha256,bytes,mime,metadata} → upload instructions; <code>PUT /field/uploads/:id/parts/:n</code>; <code>POST /field/uploads/:id/complete</code> {sha256,parts,metadata} → committed evidence/location state; <code>POST /field/evidence/:id/review</code> {decision,reason,row_version}; <code>GET /projects/:id/field-tasks</code>; <code>GET /field/tasks/:id/evidence</code>. Final metadata example <code>{&quot;captured_at&quot;:&quot;2026-12-02T11:30:00Z&quot;,&quot;fix_at&quot;:&quot;2026-12-02T11:29:50Z&quot;,&quot;lat&quot;:21.0,&quot;lon&quot;:79.0,&quot;accuracy_m&quot;:12,&quot;origin&quot;:&quot;camera&quot;,&quot;notes&quot;:&quot;Illustrative fixture&quot;}</code>; coordinates are synthetic, not a real assigned location. Idempotent completion and reauthorization. Emit <code>field.evidence_committed</code> {task_id,evidence_id,asset_id,location_status,review_state} only after commit; S06 graph, S12 queue, S09 optional location check. <code>field.review_changed</code> updates task status and analytics. No database access from PWA.</p>
+<h2>UI specification and motion</h2>
+<table>
+<thead>
+<tr>
+  <th>Mobile screen</th>
+  <th>Content and interaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Sign-in / permissions</td>
+  <td>Role/project context, privacy notice, explicit location request only when needed; offline sign-in restrictions</td>
+</tr>
+<tr>
+  <td>My tasks</td>
+  <td>Assigned list/map, due date, status, distance only if consent, search, refresh, offline cached indicator</td>
+</tr>
+<tr>
+  <td>Task detail</td>
+  <td>Asset/chainage, target map or schematic, requested photo checklist, source preview, instructions, contact, target verification</td>
+</tr>
+<tr>
+  <td>Location check</td>
+  <td>Accuracy circle, target radius, distance, last fix, within/outside/uncertain/unverified with text; refresh or exception</td>
+</tr>
+<tr>
+  <td>Capture / preview</td>
+  <td>Camera/gallery, retake, multiple photos, image size, notes/annotation, location consent, submit; no surprise background capture</td>
+</tr>
+<tr>
+  <td>Outbox</td>
+  <td>Pending/uploading/failed/synced, progress bytes, retry/cancel before commit, storage warnings, server receipt ID</td>
+</tr>
+<tr>
+  <td>History</td>
+  <td>Submitted images, server location status, officer decision/comments, recapture action</td>
+</tr>
+</tbody>
+</table>
+<p>Desktop <code>/projects/:id/field</code>: V13 field map/gallery, target and observed marker, accuracy circle and radius, task table, geofence filters, thumbnails and image comparison, metadata and review drawer; click observation jumps to linked task. Counts assigned/submitted/pending/verified/unverified separated. On actual committed event, show subtle new-photo highlight and status toast (no fake event). Mobile micro-motion 120–180ms, no parallax in camera or map, static low-bandwidth list, responsive touch targets and reduced-motion preference. Permission denied, unsupported camera, missing GPS, poor accuracy, outside fence, offline, upload interrupted, storage full, target changed, auth expired, duplicate and rejected states explicitly designed. Browser capture/gallery behavior varies; verify on Android and iOS devices.</p>
+<h2>Security, acceptance and deployment</h2>
+<p>HTTPS, secure auth, scope checks, private photos, content sniffing, bounded uploads and metadata, signed URLs, CSRF as applicable, no public sample data. Test inside/outside/uncertain examples, stale fix, denied GPS, no target, offline capture, app reload, retry duplicate, changed target/assignee, cross-project upload denied, wrong hash, large file, desktop SSE update, officer reject/recapture and no auto closure. Demonstrate with authorized real location or clearly labelled synthetic target; never claim simulated location is field verification. Measure upload latency and retry recovery, one committed record per idempotency key, sync correctness, browser compatibility and geofence classification. Deliver PWA manifest/service worker/outbox, API, PostGIS distance tests, desktop field workflow, privacy notice, offline/device QA and demo setup. Production fraud prevention and location retention need governance approval.</p>
+<a class="top" href="#home">Back to contents</a></section><section id="s14" class="service"><h1>S14 | Evaluation, performance, operations and deployment</h1>
+<p><strong>Priority:</strong> P0 observability and evaluation; P1 reproducible ablation and incremental benchmarks. <strong>Owner:</strong> QA / platform / ML evaluation. <strong>PRD:</strong> §§17–20. Read 00 first.</p>
+<h2>Purpose and workflow</h2>
+<p>Provide reliable execution, resource budgets, reproducible performance/accuracy assessment, security controls and operational visibility for all services. No invented benchmark results. Target 8-core CPU/16GB RAM, optional GPU; actual sample format distribution and hardware must be disclosed. Use local/private processing, restricted sample data per notice.</p>
+<ol>
+<li>Persist jobs with idempotency key, trace, dependency, priority, lease, attempt and bounded retries. Worker acquires lease atomically, heartbeats and stages results; publish committed results and outbox only after validation. Lease expiry requeues safe work, retries transient failures with exponential backoff and jitter; permanent unsupported/corrupt inputs enter explicit issue queue. Cancellation stops new batches and leaves partial states; no false completion. Separate CPU/OCR/VLM worker quotas, lazily load models, cap image pixels/concurrency/time. Model registry pins versions, hashes, licence and hardware. No cloud AI unless authorized; disabled model falls back to review.</li>
+<li>Instrument every stage with trace ID, start/end, CPU/RSS, bytes/pages/crops, cache hit, inference tier, token/model calls where relevant, error codes and outcome counts. Aggregate p50/p95, not only averages; avoid logging source text or personal coordinates. Health checks API/database/object store/worker, queue lag, storage quota, backup and restore. Transactional outbox delivery replay safe; SSE event retention/cursor fallback. Analytics snapshots have revision and generation timestamp.</li>
+<li>Create labelled evaluation subset using authorized sample; split by document/project or template to avoid leakage. Manually verify numerical fields, row/cell locators, entity links, rule outcomes and observation citations; record reviewer disagreement and adjudication. Inject controlled errors into copies only: chainage shift, span mismatch, missing GAD, duplicate BOQ, arithmetic/unit errors, clause edition, degraded scan, ambiguous identity. Include clean controls and natural errors; report injected vs natural separately. Keep evaluation files private; synthetic fixtures shareable only when independent.</li>
+<li>Compare baseline (defined heavy-all-pages processing with same tasks) vs native-only, adaptive router, vector-first, candidate blocking, caching and incremental run. Measure accuracy/coverage trade-offs, throughput, wall time, memory, heavy inference share and resource cost. Compare full vs incremental result equality on identical snapshot. Report hardware, versions, corpus mix, repetitions, warm/cold caches and exclusions; target metrics are not achieved until measured.</li>
+</ol>
+<h2>Metrics and definitions</h2>
+<table>
+<thead>
+<tr>
+  <th>Metric</th>
+  <th>Definition / proposed acceptance target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Field exact accuracy</td>
+  <td>correct normalized fields / labelled fields; report missing and unit mismatch, target ≥95% on representative set</td>
+</tr>
+<tr>
+  <td>Discrepancy precision / recall</td>
+  <td>TP/(TP+FP), TP/(TP+FN) against adjudicated truth; proposed ≥95% precision, ≥90% injected recall</td>
+</tr>
+<tr>
+  <td>Citation precision / recall</td>
+  <td>valid supporting references / supplied references; recovered required evidence / labelled required evidence; precision target ≥98%</td>
+</tr>
+<tr>
+  <td>Unsupported observations</td>
+  <td>count unsupported published assertions in reviewed set; target 0 in set, no guarantee beyond set</td>
+</tr>
+<tr>
+  <td>Coverage</td>
+  <td>inventory registered/expected, attempted units/eligible, mandatory fields verified/applicable, executed checks/applicable; report unknown separately</td>
+</tr>
+<tr>
+  <td>Linkage</td>
+  <td>accepted correct links/accepted; correct found/labelled; ambiguity rate and false merges</td>
+</tr>
+<tr>
+  <td>Drawings</td>
+  <td>dimension exact match, region/association precision/recall; detector mAP only if labelled region benchmark appropriate</td>
+</tr>
+<tr>
+  <td>Performance</td>
+  <td>proposed ≥3× speedup vs defined baseline; ≤12GB peak whole-process memory; ≤15% heavy inference on eligible representative units where accuracy retained</td>
+</tr>
+<tr>
+  <td>UX</td>
+  <td>p95 common query ≤2s reference 3,000-page project; LCP ≤2.5s defined profile; accessibility tests, no duplicate mobile commit</td>
+</tr>
+<tr>
+  <td>Revision</td>
+  <td>incremental vs full result equivalence; changed/reused units and rerun time; deterministic checks repeatable 100% on same pinned inputs</td>
+</tr>
+</tbody>
+</table>
+<p>Report denominators, sample size and uncertainty, count withheld/abstained checks separately. Do not exclude failures to inflate precision/recall. If no labelled cases, metric unavailable, not zero or 100%.</p>
+<h2>Owned schema</h2>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Fields and relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>jobs</td>
+  <td>id PK, project_id FK?, kind, payload_version, payload, state, priority, idempotency_key, dependency_ids, attempt, max_attempts, lease_until, worker_id?, trace_id, error_code?, progress_counts</td>
+</tr>
+<tr>
+  <td>job_attempts</td>
+  <td>id PK, job_id FK, worker_id, started/ended_at, result, elapsed_ms, resource_usage, diagnostic_ref</td>
+</tr>
+<tr>
+  <td>outbox / consumer_receipts</td>
+  <td>event(id PK,type,schema_version,payload,publish_state,trace_id); receipt(consumer,event_id,processed_at) unique pair</td>
+</tr>
+<tr>
+  <td>model_registry</td>
+  <td>id PK, model_key/version, content_hash, licence, hardware_profile, quantization, config, state, eval_report_id?</td>
+</tr>
+<tr>
+  <td>metrics_samples</td>
+  <td>id PK, project_id?, run_id?, service_id, metric_key, value num, unit, labels jsonb, observed_at; retention policy</td>
+</tr>
+<tr>
+  <td>evaluation_datasets</td>
+  <td>id PK, name, dataset_hash, authorized_scope, split_manifest_ref, label_schema_version, access_policy</td>
+</tr>
+<tr>
+  <td>evaluation_cases</td>
+  <td>id PK, dataset_id FK, source_ref, expected_json, error_type, natural_or_injected, reviewer_state</td>
+</tr>
+<tr>
+  <td>benchmark_runs</td>
+  <td>id PK, dataset_id FK, variant, commit_hash, hardware, config/model/rule hashes, cache_state, start/end, status</td>
+</tr>
+<tr>
+  <td>evaluation_results</td>
+  <td>id PK, benchmark_run_id FK, case_id FK, prediction_ref, outcome, metric_components, reviewer_notes</td>
+</tr>
+<tr>
+  <td>system_checks / backup_runs</td>
+  <td>id PK, component, status, checked_at, diagnostic; backup object/hash, restore_verified_at?</td>
+</tr>
+</tbody>
+</table>
+<p>Metrics may be aggregated for retention; raw source text not in logs. Pin benchmark inputs and artifacts. Use access-controlled evaluation and admin scopes, not arbitrary downloadable logs.</p>
+<h2>API and integrations</h2>
+<p><code>GET /jobs/:id</code> counts/status; <code>POST /jobs/:id/cancel</code> / <code>retry</code> authorized with reason; <code>GET /admin/health</code> component states; <code>GET /admin/metrics?service&amp;range</code>; <code>GET /admin/models</code>; <code>POST /admin/benchmarks</code> {dataset_id,variant,config}; <code>GET /admin/benchmarks/:id</code> metrics with denominators; <code>GET /projects/:id/evaluation?revision</code>; health/readiness endpoints minimal public info; sensitive diagnostics protected. Receives all service job/events, records stage metrics and errors. Emits <code>job.progress</code>, <code>job.failed</code>, <code>benchmark.completed</code>, <code>system.degraded</code>; S12 admin/overview subscribe; no synthetic progress. S11 supplies full/incremental comparison.</p>
+<h2>UI and motion</h2>
+<p><code>/admin</code>: pipeline swimlane with queue/running/partial/failed counts and actual throughput; worker memory/CPU line charts, heavy model invocation split, latency percentiles, cache hit and storage, model version/licence matrix, job detail with trace/retry/cancel and sanitized diagnostics. Evaluation view: confusion matrix, per-domain field/linkage/citation metrics, error taxonomy, measured baseline vs adaptive bars, accuracy-vs-latency scatter, revision equivalence and mobile device test matrix. Click metric opens underlying authorized cases; raw denominator and hardware shown. Show unmeasured target as target, not achieved; empty benchmark, failed run, degraded service, stale cache, worker offline, unsupported model, redacted log. Use SSE actual changes and 150ms transitions; no looping decorative motion; accessible tables and reduced motion. Benchmark export includes config/version and limitations.</p>
+<h2>Deployment and acceptance</h2>
+<p>Docker Compose or equivalent: API, Postgres/PostGIS, bounded worker(s), private volume/object store and frontend; same host/network reachable by mobile via approved HTTPS; optional GPU worker; no Kubernetes/Redis mandatory. <code>.env.example</code> without secrets, migrations, seed synthetic fixture, setup scripts, lockfiles, licence inventory, backup/restore runbook. Authentication/project RBAC, rate limits, signed object links, archive limits, secure conversion, sandboxed DSL, prompt injection defenses, no public sample redistribution; test unauthorized object access, malicious ZIP/macro, job replay, lease expiry, cancellation, failed publish, backup/restore, resource cap, no sensitive logs. Deliver evaluation report (actual results only), ablation notebook/script, fixture manifest, operational dashboard, deployment guide and known limitations. Hackathon submission requires actual cross-document working PoC, concept note, sample evidence-backed discrepancies, documentation and source code; full production certification excluded.</p>
+<a class="top" href="#home">Back to contents</a></section></main><script>const search=document.getElementById('search'), sections=[...document.querySelectorAll('.service')], links=[...document.querySelectorAll('nav a')];search.addEventListener('input',()=>{let q=search.value.trim().toLowerCase(),n=0;sections.forEach((s,i)=>{let show=!q||s.textContent.toLowerCase().includes(q);s.hidden=!show;links[i].hidden=!show;if(show)n++});document.getElementById('matches').textContent=n+' matching documents'});</script></body></html>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" width="420" height="460" role="img" aria-label="Blueprint floorplan and highway engineer schematic illustration">
+  <rect width="420" height="460" fill="#ffffff"/>
+
+  <!-- Blueprint Grid Backdrop -->
+  <g transform="translate(24, 34)">
+    <rect width="236" height="296" rx="8" fill="#f7fbff" stroke="#5b9be0" stroke-width="1.5"/>
+    <g stroke="#d7e7f8" stroke-width="1">
+      <path d="M 0 40 H 236 M 0 80 H 236 M 0 120 H 236 M 0 160 H 236 M 0 200 H 236 M 0 240 H 236"/>
+      <path d="M 40 0 V 296 M 80 0 V 296 M 120 0 V 296 M 160 0 V 296 M 200 0 V 296"/>
+    </g>
+    <!-- Engineering Cross-Section & Bridge Span Plan -->
+    <g stroke="#1b4978" stroke-width="1.5" fill="none">
+      <rect x="20" y="24" width="196" height="106"/>
+      <line x1="20" y1="68" x2="216" y2="68"/>
+      <line x1="118" y1="24" x2="118" y2="130"/>
+      <path d="M 34 108 Q 76 74 118 108 Q 160 74 202 108" stroke="#e46d22" stroke-width="2"/>
+      <rect x="20" y="152" width="196" height="118"/>
+      <path d="M 20 208 H 216 M 88 152 V 270 M 156 152 V 270"/>
+      <circle cx="54" cy="180" r="14" stroke="#0f6e6d"/>
+      <rect x="102" y="168" width="40" height="24" fill="#d9eefb"/>
+      <text x="118" y="286" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#1b4978" stroke="none">CH. 12+400 · SPAN 30m / 25m</text>
+    </g>
+  </g>
+
+  <!-- Engineer in Blue Overalls & Orange Helmet Explaining Blueprint -->
+  <g transform="translate(154, 62)">
+    <!-- Legs & Boots -->
+    <rect x="74" y="256" width="28" height="122" rx="6" fill="#1b4999" stroke="#10263f" stroke-width="1.8"/>
+    <rect x="112" y="256" width="28" height="122" rx="6" fill="#1b4999" stroke="#10263f" stroke-width="1.8"/>
+    <rect x="68" y="370" width="38" height="16" rx="6" fill="#4f3321"/>
+    <rect x="110" y="370" width="38" height="16" rx="6" fill="#4f3321"/>
+    <!-- Shirt & Overalls -->
+    <path d="M 60 120 L 154 120 L 166 196 L 48 196 Z" fill="#dc422a" stroke="#10263f" stroke-width="1.8"/>
+    <rect x="68" y="136" width="76" height="132" rx="8" fill="#2155b3" stroke="#10263f" stroke-width="1.8"/>
+    <rect x="78" y="118" width="12" height="36" fill="#2155b3" stroke="#10263f" stroke-width="1.5"/>
+    <rect x="124" y="118" width="12" height="36" fill="#2155b3" stroke="#10263f" stroke-width="1.5"/>
+    <!-- Tool Belt -->
+    <rect x="64" y="218" width="84" height="20" rx="4" fill="#18222d"/>
+    <rect x="74" y="222" width="18" height="18" rx="3" fill="#e46d22"/>
+    <rect x="122" y="222" width="18" height="18" rx="3" fill="#e46d22"/>
+    <!-- Raised Pointing Arm -->
+    <path d="M 60 132 L 22 96 L 34 84 L 72 118 Z" fill="#f7cfb0" stroke="#10263f" stroke-width="1.6"/>
+    <!-- Right Arm on Hip -->
+    <path d="M 152 132 L 178 168 L 154 198 L 142 184 L 158 166 L 142 146 Z" fill="#f7cfb0" stroke="#10263f" stroke-width="1.6"/>
+    <!-- Head & Hardhat -->
+    <circle cx="107" cy="84" r="24" fill="#f6cfb0" stroke="#10263f" stroke-width="1.8"/>
+    <path d="M 81 74 a 26 22 0 0 1 52 0 Z" fill="#f27322" stroke="#10263f" stroke-width="1.8"/>
+    <rect x="76" y="72" width="62" height="6" rx="3" fill="#f27322" stroke="#10263f" stroke-width="1.6"/>
+    <path d="M 99 95 q 8 5 16 0" fill="none" stroke="#10263f" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

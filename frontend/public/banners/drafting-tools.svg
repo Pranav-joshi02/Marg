@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Technical drafting tools and infrastructure crane illustration">
+  <rect width="560" height="220" fill="#fbfcfd"/>
+
+  <!-- Subtle Background House / Station Silhouette -->
+  <g fill="#e6eaee">
+    <polygon points="326,184 326,120 398,74 472,120 472,184"/>
+    <rect x="444" y="76" width="18" height="32"/>
+  </g>
+
+  <!-- Baseline & Datum Dashes -->
+  <line x1="24" y1="184" x2="536" y2="184" stroke="#1e293b" stroke-width="1.8"/>
+  <path d="M 60 198 h 64 M 148 198 h 42 M 224 198 h 74 M 340 198 h 58 M 420 198 h 82" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- Drafting Pencil, Compass & Clipboard -->
+  <g stroke="#1e293b" stroke-width="1.5" fill="#ffffff">
+    <rect x="64" y="88" width="9" height="92" fill="#f5a623"/>
+    <polygon points="64,88 68.5,76 73,88" fill="#ffffff"/>
+    <circle cx="88" cy="70" r="3.5" fill="#0d94a3"/>
+    <line x1="88" y1="74" x2="78" y2="108" stroke="#0d94a3" stroke-width="2"/>
+    <line x1="88" y1="74" x2="98" y2="108" stroke="#0d94a3" stroke-width="2"/>
+    <!-- Clipboard -->
+    <rect x="84" y="132" width="38" height="50" rx="3" fill="#dfe6ec"/>
+    <rect x="89" y="138" width="28" height="38" fill="#ffffff"/>
+    <rect x="96" y="128" width="14" height="7" rx="2" fill="#0d94a3"/>
+    <path d="M94 148 l3 3 l5 -5 M94 158 l3 3 l5 -5 M94 168 l3 3 l5 -5" fill="none" stroke="#0d94a3"/>
+  </g>
+
+  <!-- Stopwatch & Bolt -->
+  <g stroke="#1e293b" stroke-width="1.4" fill="#ffffff">
+    <circle cx="136" cy="100" r="21" fill="#e2e8f0" stroke="none"/>
+    <circle cx="136" cy="100" r="15"/>
+    <path d="M136 85 A 15 15 0 0 1 151 100 L 136 100 Z" fill="#0d94a3" opacity="0.45" stroke="none"/>
+    <line x1="136" y1="100" x2="144" y2="92"/>
+    <rect x="132" y="79" width="8" height="5"/>
+    <!-- Bolt & Screwdriver -->
+    <rect x="168" y="64" width="12" height="7" rx="1" fill="#f5a623" stroke="none"/>
+    <rect x="171" y="71" width="6" height="48"/>
+    <path d="M170 78 l8 4 M170 86 l8 4 M170 94 l8 4 M170 102 l8 4 M170 110 l8 4"/>
+    <rect x="194" y="136" width="14" height="44" rx="3" fill="#cbd5e1"/>
+    <line x1="201" y1="92" x2="201" y2="136" stroke-width="2"/>
+  </g>
+
+  <!-- Culvert Pipe Bend -->
+  <path d="M 134 162 h 22 v 16 h 16 v -24 h 14" fill="none" stroke="#f5a623" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 150 162 h 6 v 16 h 16 v -16" fill="none" stroke="#0d94a3" stroke-width="4"/>
+
+  <!-- Central Tower Crane -->
+  <g stroke="#1e293b" stroke-width="1.5" fill="none">
+    <rect x="220" y="176" width="32" height="8" fill="#ffffff"/>
+    <rect x="230" y="34" width="12" height="142" fill="#ffffff"/>
+    <path d="M230 34 L242 48 M242 34 L230 48 M230 48 L242 62 M242 48 L230 62 M230 62 L242 76 M242 62 L230 76 M230 76 L242 90 M242 76 L230 90 M230 90 L242 104 M242 90 L230 104 M230 104 L242 118 M242 104 L230 118 M230 118 L242 132 M242 118 L230 132 M230 132 L242 146 M242 132 L230 146 M230 146 L242 160 M242 146 L230 160"/>
+    <polygon points="196,42 332,42 324,32 204,32" fill="#ffffff"/>
+    <path d="M206 32 L218 42 M218 32 L230 42 M254 32 L266 42 M266 32 L278 42 M278 32 L290 42 M290 32 L302 42 M302 32 L314 42 M314 32 L326 42"/>
+    <polygon points="236,16 196,32 332,32" fill="none"/>
+    <rect x="226" y="28" width="20" height="16" fill="#cbd5e1"/>
+    <!-- Suspended Portal Frame -->
+    <line x1="324" y1="42" x2="324" y2="86"/>
+    <path d="M324 86 a 4 4 0 1 0 4 4"/>
+    <path d="M 308 148 v -30 a 16 16 0 0 1 32 0 v 30 Z" fill="#ffffff" stroke="#0d94a3" stroke-width="2.5"/>
+    <path d="M312 118 h24 M324 102 v46 M312 132 h24" stroke="#1e293b" stroke-width="1.2"/>
+  </g>
+
+  <!-- Wrench, Hammer & Bricks -->
+  <g stroke="#1e293b" stroke-width="1.4">
+    <path d="M 264 62 a 9 9 0 0 1 12 4 h 24 a 9 9 0 0 1 12 -4 v 5 l -5 3 l 5 3 v 5 a 9 9 0 0 1 -12 -4 h -24 a 9 9 0 0 1 -12 4 v -5 l 5 -3 l -5 -3 Z" fill="#f5a623"/>
+    <rect x="272" y="130" width="8" height="50" rx="2" fill="#f5a623"/>
+    <path d="M 260 112 h 28 l 8 10 h -16 v 8 h -12 v -8 h -8 Z" fill="#ffffff"/>
+    <g fill="#f5a623">
+      <rect x="292" y="172" width="16" height="8"/><rect x="308" y="172" width="16" height="8"/><rect x="324" y="172" width="16" height="8"/>
+      <rect x="300" y="164" width="16" height="8"/><rect x="316" y="164" width="16" height="8"/>
+      <rect x="308" y="156" width="16" height="8"/>
+    </g>
+  </g>
+
+  <!-- Right Tools: Socket, Roller, Frame, Pipe, Ruler -->
+  <g stroke="#1e293b" stroke-width="1.4" fill="#ffffff">
+    <rect x="348" y="54" width="28" height="32" rx="6"/>
+    <circle cx="362" cy="70" r="10" fill="#f5a623" stroke="none"/>
+    <circle cx="358" cy="70" r="1.5" fill="#1e293b"/><circle cx="366" cy="70" r="1.5" fill="#1e293b"/>
+    <rect x="408" y="68" width="38" height="10" rx="3" fill="#0d94a3" stroke="none"/>
+    <path d="M446 73 h 8 v 12 h -24 v 14" fill="none"/>
+    <rect x="364" y="102" width="38" height="28"/>
+    <rect x="368" y="106" width="30" height="20" fill="#0d94a3" stroke="none"/>
+    <path d="M368 122 l9 -9 l6 6 l8 -10 l7 13 Z" fill="#ffffff" stroke="none"/>
+    <!-- Standpipe & Surveying Ruler -->
+    <path d="M 442 184 v -62 a 12 12 0 0 1 24 0 v 8 h -8 v -8 a 4 4 0 0 0 -8 0 v 62 Z"/>
+    <rect x="478" y="66" width="42" height="24" rx="2"/>
+    <rect x="482" y="70" width="34" height="16" fill="#f5a623" stroke="none"/>
+    <rect x="492" y="94" width="14" height="90"/>
+    <path d="M492 104 h6 M492 114 h9 M492 124 h6 M492 134 h9 M492 144 h6 M492 154 h9 M492 164 h6 M492 174 h9"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g stroke="#1e293b" stroke-width="1.4">
+    <circle cx="218" cy="78" r="5" fill="#0d94a3" stroke="none"/>
+    <path d="M216 76 l4 4 M220 76 l-4 4" stroke="#ffffff"/>
+    <path d="M98 62 l3 3 M104 62 l-3 3 M98 68 l3 -3 M104 68 l-3 -3"/>
+    <path d="M292 136 l3 3 M298 136 l-3 3 M292 142 l3 -3 M298 142 l-3 -3"/>
+  </g>
+</svg>
