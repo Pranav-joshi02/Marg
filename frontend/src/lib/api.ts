@@ -2,7 +2,8 @@ import { createClient } from '@supabase/supabase-js'
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-export const supabase = url && key ? createClient(url, key) : null
+const presentation = process.env.NEXT_PUBLIC_PRESENTATION_MODE === '1'
+export const supabase = !presentation && url && key ? createClient(url, key) : null
 const base = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '')
 
 function localApiFallback() {
