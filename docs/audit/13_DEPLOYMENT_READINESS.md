@@ -2,9 +2,9 @@
 
 ## 1. Verified Hosting Targets & Configurations
 
-- **Frontend (Cloudflare Pages / Static Export)**:
+- **Frontend (Cloudflare Workers Static Assets / Static Export)**:
   - `frontend/next.config.mjs` outputs static files to `frontend/out` (`output: 'export'`).
-  - `frontend/public/_redirects` provides `/* /index.html 200` for SPA deep links (`/projects`, `/field`, `/about`, `/working`).
+  - `frontend/wrangler.jsonc` serves `./out` with `"not_found_handling": "single-page-application"` for SPA deep links (`/projects`, `/field`, `/about`, `/working`) without triggering Workers `_redirects` loop errors (`100324`).
   - Production build (`npm run build`) compiled in 874 ms + TypeScript 3.5 s; `frontend/out/_next/static` has 34 files (4.75 MB total on disk).
   - Note: Ensure `NEXT_PUBLIC_API_URL` is set to the public HTTPS Render API URL in Cloudflare Pages build environment variables (currently empty in local `.env.local` so `localApiFallback` targets `127.0.0.1:8000` only on `:5173`).
 - **Backend API & Free-Tier In-Process Ingestion (Render Free — `render.yaml`)**:
