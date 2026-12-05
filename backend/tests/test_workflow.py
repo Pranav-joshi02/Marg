@@ -518,7 +518,7 @@ def test_mixed_page_reader_receives_only_scan_crop(client, demo, monkeypatch):
         assert suffix == '.png'
         with Image.open(BytesIO(blob)) as image:
             assert 2 < image.width/image.height < 3
-        return [('25', 'Page 1 OCR table R2C2', {'header':'Span (m)', 'method':'ocr_table'})]
+        return [('25', 'Page 1 OCR table R2C2', {'header':'Span (m)', 'method':'ocr_table', 'bbox':[.5,.5,.9,.8]})]
     monkeypatch.setenv('MARG_ENABLE_OCR','1')
     monkeypatch.setattr(extraction, 'ocr', recognize)
     path, _ = demo
@@ -529,7 +529,8 @@ def test_mixed_page_reader_receives_only_scan_crop(client, demo, monkeypatch):
     evidence = client.get(f"{path}/sources/{source['id']}/evidence").json()['data']
     cell = next(b for b in evidence if b.get('method') == 'ocr_table')
     assert cell['raw'] == '25' and cell['review_required'] and cell['header'] == 'Span (m)'
-    assert cell['bbox'] and cell['locator'].startswith('Page 1 image 1')
+    assert cell['bbox'] == pytest.approx([.275, .7625, .455, .815], abs=.001)
+    assert cell['locator'].startswith('Page 1 image 1')
 
 
 @pytest.mark.parametrize('rate,unit,spec,outcome', [
@@ -838,3 +839,68 @@ def test_presentation_disable_auth_mode(client, monkeypatch):
     res = client.get('/api/v1/projects')
     assert res.status_code == 200 and res.json()[0]['name'] == 'Western Bypass Corridor'
     assert api._demo_actor_cache[('https://example.supabase.co', 'demo-presenter@marg.local')] == demo_uid
+
+
+def test_tesseract_ocr_tsv_parsing(monkeypatch):
+    import shutil
+    import subprocess
+    from PIL import Image
+    from marg import extraction
+
+    buf = BytesIO()
+    Image.new('RGB', (200, 100), 'white').save(buf, format='PNG')
+    tsv = '\n'.join([
+        'level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext',
+        '5\t1\t1\t1\t1\t1\t20\t10\t40\t15\t95\tSpan',
+        '5\t1\t1\t1\t1\t2\t70\t12\t30\t15\t94\t30m',
+        '5\t1\t1\t1\t2\t1\t20\t50\t60\t20\t92\tB-07',
+    ])
+    monkeypatch.setenv('MARG_ENABLE_OCR', '1')
+    monkeypatch.setattr(shutil, 'which', lambda name: '/usr/bin/tesseract' if name == 'tesseract' else None)
+    monkeypatch.setattr(subprocess, 'run', lambda *a, **kw: subprocess.CompletedProcess(a[0], 0, stdout=tsv, stderr=''))
+
+    rows = extraction.ocr(buf.getvalue(), '.png')
+    assert len(rows) == 2
+    assert rows[0][0] == 'Span 30m' and rows[0][1] == 'Image OCR'
+    assert rows[0][2] == {'bbox': [0.1, 0.1, 0.5, 0.27], 'method': 'ocr'}
+    assert rows[1][0] == 'B-07' and rows[1][2] == {'bbox': [0.1, 0.5, 0.4, 0.7], 'method': 'ocr'}
+
+def test_missing_tesseract_reports_unavailability(monkeypatch):
+    import shutil
+    from marg import extraction
+
+    monkeypatch.setattr(shutil, 'which', lambda name: None)
+    monkeypatch.setenv('MARG_ENABLE_OCR', '1')
+    with pytest.raises(extraction.OcrUnavailable, match='Tesseract executable'):
+        extraction.ocr(b'', '.png')
+    monkeypatch.setenv('MARG_ENABLE_OCR', '0')
+    assert extraction.ocr(b'', '.png') == []
+
+
+@pytest.mark.parametrize('raw, expected', [
+    ('CH. 121 + 058', '121058'), ('KM 121.058', '121058.000'),
+    ('121 + 058.5', '121058.5'), ('CH 121 + 1058', None), ('KM 121O58', None),
+])
+def test_chainage_notation(raw, expected):
+    from marg.validation import normalize
+    assert normalize('chainage_m', 'chainage', raw) == (expected, 'm' if expected else None)
+
+def test_empty_crop_retries_page_ocr(client, demo, monkeypatch):
+    import shutil
+    from marg import extraction
+    if not shutil.which('pdftoppm'):
+        pytest.skip('PDF renderer required for crop selection')
+    calls = []
+    def recognize(data, suffix):
+        calls.append(suffix)
+        return [] if suffix == '.png' else [('B-42 25 m', 'Page 1 OCR', {})]
+    monkeypatch.setenv('MARG_ENABLE_OCR', '1')
+    monkeypatch.setattr(extraction, 'ocr', recognize)
+    path, _ = demo
+    response = client.post(path + '/uploads', data={'role': 'schedule'}, files={'files': (
+        'empty-crop.pdf', positioned_pdf([[(20,375,'Structure Schedule')]], image=True))})
+    response.raise_for_status()
+    assert calls == ['.png', '.pdf']
+    source = response.json()['sources'][0]
+    blocks = client.get(f"{path}/sources/{source['id']}/evidence").json()['data']
+    assert any(b['raw'] == 'B-42 25 m' and b['review_required'] for b in blocks)

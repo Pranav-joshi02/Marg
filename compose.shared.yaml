@@ -18,7 +18,7 @@ services:
     image: marg-shared-backend:local
     environment:
       <<: *supabase
-      OLLAMA_URL: "${MARG_CONTAINER_OLLAMA_URL:-${OLLAMA_URL:-http://ollama:11434}}"
+      OLLAMA_URL: "${MARG_CONTAINER_OLLAMA_URL:-${OLLAMA_URL:-}}"
   worker:
     logging:
       driver: json-file
@@ -30,7 +30,7 @@ services:
     command: ["python", "-m", "marg.worker"]
     environment:
       <<: *supabase
-      MARG_ENABLE_OCR: "${MARG_ENABLE_OCR:-${MARG_INSTALL_OCR:-0}}"
+      MARG_ENABLE_OCR: "${MARG_ENABLE_OCR:-1}"
     depends_on:
       backend:
         condition: service_healthy

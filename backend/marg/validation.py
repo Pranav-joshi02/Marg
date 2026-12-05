@@ -63,8 +63,13 @@ def normalize(key, alias, raw):
         if not (western or indian) or (text.count(',') == 1 and '.' not in text):
             return None, None
         text = text.replace(',', '')
-    if (key == 'chainage_m' or key in STATIONS) and (match := re.fullmatch(r'(\d+)\+(\d{1,3}(?:\.\d+)?)', text)):
-        return str(Decimal(match[1]) * 1000 + Decimal(match[2])), 'm'
+    if key == 'chainage_m' or key in STATIONS:
+        station = re.fullmatch(r'(?:(?:ch\.?|km)\s*)?(\d+)\s*\+\s*(\d{1,3}(?:\.\d+)?)', text, re.I)
+        if station:
+            return str(Decimal(station[1]) * 1000 + Decimal(station[2])), 'm'
+        km = re.fullmatch(r'km\s+(\d+(?:\.\d+)?)', text, re.I)
+        if km:
+            return str(Decimal(km[1]) * 1000), 'm'
     if key in STATIONS:
         return None, None
     if key in METRIC:
@@ -402,7 +407,7 @@ def numeric_check(rule, asset, comparison, facts, count, unique=True):
     return make_check(rule, asset, comparison, 'fail' if fail else 'pass', inputs, trace)
 
 
-NORMALIZATION_VERSION = 6
+NORMALIZATION_VERSION = 7
 
 
 def boq_coverage(project):

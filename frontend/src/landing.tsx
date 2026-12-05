@@ -7,10 +7,25 @@ import './landing.css'
 
 export { AboutPage, WorkingPage } from './about-working'
 
-const TOTAL_FRAMES = 120
-const STUDIO_BG = '#e6e5dc'
+const TOTAL_FRAMES = 121
+const STUDIO_BG = '#e8e7de'
+const MAX_CONCURRENT_LOADS = 6
 
-const frameSrc = (index: number) => `/frames/frame_${String(index).padStart(3, '0')}.webp`
+const frameSrc = (index: number) => `/frames/frame_${String(index + 1).padStart(4, '0')}.webp`
+
+const PRELOAD_ORDER: number[] = (() => {
+  const order: number[] = [0, TOTAL_FRAMES - 1]
+  const seen = new Set<number>(order)
+  for (const stride of [16, 8, 4, 2, 1]) {
+    for (let i = 0; i < TOTAL_FRAMES; i += stride) {
+      if (!seen.has(i)) {
+        seen.add(i)
+        order.push(i)
+      }
+    }
+  }
+  return order
+})()
 
 interface FeatureItem {
   id: string
@@ -187,7 +202,8 @@ export function LandingPage() {
   const currentFrameRef = useRef(0)
   const requestFrameRef = useRef<(index: number) => void>(() => {})
   const targetFrameRef = useRef(0)
-  const lastDrawnFrameRef = useRef(-1)
+  const lastDrawnKeyRef = useRef(-1)
+  const lastTimeRef = useRef<number | null>(null)
   const rafIdRef = useRef<number | null>(null)
   const canvasSizeRef = useRef({ width: 0, height: 0, dpr: 1 })
 
@@ -208,7 +224,7 @@ export function LandingPage() {
   }, [])
 
   const drawFrame = useCallback(
-    (frameIdx: number) => {
+    (frameFloat: number, force = false) => {
       const canvas = canvasRef.current
       if (!canvas) return
       const ctx = canvas.getContext('2d', { alpha: false })
@@ -217,15 +233,37 @@ export function LandingPage() {
       const { width, height, dpr } = canvasSizeRef.current
       if (!width || !height) return
 
+      const clamped = clamp(frameFloat, 0, TOTAL_FRAMES - 1)
+      const baseIdx = Math.floor(clamped)
+      const nextIdx = Math.min(TOTAL_FRAMES - 1, baseIdx + 1)
+      const frac = clamped - baseIdx
+      const shouldBlend = frac > 0.04 && frac < 0.96 && nextIdx !== baseIdx
+      const roundedIdx = clamp(Math.round(clamped), 0, TOTAL_FRAMES - 1)
+
+      const baseImg = loadedSetRef.current.has(baseIdx) ? framesRef.current[baseIdx] : null
+      const nextImg = shouldBlend && loadedSetRef.current.has(nextIdx) ? framesRef.current[nextIdx] : null
+      const canBlend = Boolean(shouldBlend && baseImg && nextImg)
+
+      const primaryImg = canBlend
+        ? baseImg
+        : loadedSetRef.current.has(roundedIdx)
+          ? framesRef.current[roundedIdx]
+          : findNearestLoaded(roundedIdx)
+
+      const drawKey = canBlend
+        ? baseIdx * 100 + Math.round(frac * 20)
+        : roundedIdx * 100
+
+      if (!force && drawKey === lastDrawnKeyRef.current) return
+
       ctx.save()
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.fillStyle = STUDIO_BG
       ctx.fillRect(0, 0, width, height)
 
-      const img = findNearestLoaded(frameIdx)
-      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
-        const iw = img.naturalWidth
-        const ih = img.naturalHeight
+      if (primaryImg && primaryImg.naturalWidth > 0 && primaryImg.naturalHeight > 0) {
+        const iw = primaryImg.naturalWidth
+        const ih = primaryImg.naturalHeight
         const viewAspect = width / height
         const imgAspect = iw / ih
 
@@ -240,7 +278,13 @@ export function LandingPage() {
 
         ctx.imageSmoothingEnabled = true
         ctx.imageSmoothingQuality = 'high'
-        ctx.drawImage(img, dx, dy, dw, dh)
+        ctx.drawImage(primaryImg, dx, dy, dw, dh)
+
+        if (canBlend && nextImg && nextImg.naturalWidth > 0 && nextImg.naturalHeight > 0) {
+          ctx.globalAlpha = frac
+          ctx.drawImage(nextImg, dx, dy, dw, dh)
+          ctx.globalAlpha = 1
+        }
 
         if (Math.abs(viewAspect - imgAspect) > 0.08) {
           const grad = ctx.createRadialGradient(
@@ -251,14 +295,14 @@ export function LandingPage() {
             height / 2,
             Math.max(width, height) * 0.62,
           )
-          grad.addColorStop(0, 'rgba(230, 229, 220, 0)')
-          grad.addColorStop(1, 'rgba(230, 229, 220, 0.35)')
+          grad.addColorStop(0, 'rgba(232, 231, 222, 0)')
+          grad.addColorStop(1, 'rgba(232, 231, 222, 0.35)')
           ctx.fillStyle = grad
           ctx.fillRect(0, 0, width, height)
         }
       }
       ctx.restore()
-      lastDrawnFrameRef.current = frameIdx
+      lastDrawnKeyRef.current = drawKey
     },
     [findNearestLoaded],
   )
@@ -270,30 +314,38 @@ export function LandingPage() {
     introRef.current.style.transform = `translate3d(0, ${(1 - fade) * -20}px, 0)`
   }, [])
 
-  const stepAnimation = useCallback(() => {
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    const target = targetFrameRef.current
-    const current = currentFrameRef.current
-    const diff = target - current
+  const stepAnimation = useCallback(
+    (timestamp: number) => {
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      const target = targetFrameRef.current
+      const current = currentFrameRef.current
+      const diff = target - current
 
-    if (reducedMotion || Math.abs(diff) < 0.04) {
-      currentFrameRef.current = target
-      rafIdRef.current = null
-    } else {
-      currentFrameRef.current = current + diff * 0.16
-      rafIdRef.current = window.requestAnimationFrame(stepAnimation)
-    }
+      if (reducedMotion || Math.abs(diff) < 0.015) {
+        currentFrameRef.current = target
+        lastTimeRef.current = null
+        rafIdRef.current = null
+      } else {
+        const prevTime = lastTimeRef.current ?? timestamp
+        const dt = Math.min(Math.max((timestamp - prevTime) / 1000, 0.001), 0.05)
+        lastTimeRef.current = timestamp
+        const smoothing = 1 - Math.exp(-13 * dt)
+        currentFrameRef.current = current + diff * smoothing
+        rafIdRef.current = window.requestAnimationFrame(stepAnimation)
+      }
 
-    const rounded = clamp(Math.round(currentFrameRef.current), 0, TOTAL_FRAMES - 1)
-    requestFrameRef.current(reducedMotion ? 0 : rounded)
-    if (rounded !== lastDrawnFrameRef.current) {
-      drawFrame(rounded)
-    }
-    updateIntroOpacity(currentFrameRef.current)
-  }, [drawFrame, updateIntroOpacity])
+      const activeFloat = clamp(currentFrameRef.current, 0, TOTAL_FRAMES - 1)
+      const rounded = clamp(Math.round(activeFloat), 0, TOTAL_FRAMES - 1)
+      requestFrameRef.current(rounded)
+      drawFrame(reducedMotion ? rounded : activeFloat)
+      updateIntroOpacity(activeFloat)
+    },
+    [drawFrame, updateIntroOpacity],
+  )
 
   const kickLoop = useCallback(() => {
     if (rafIdRef.current === null) {
+      lastTimeRef.current = null
       rafIdRef.current = window.requestAnimationFrame(stepAnimation)
     }
   }, [stepAnimation])
@@ -301,38 +353,73 @@ export function LandingPage() {
   useEffect(() => {
     let cancelled = false
     let desired = 0
+    let preloadCursor = 0
     const pending = new Set<number>()
     const failed = new Set<number>()
     const loaded = loadedSetRef.current
     const frames = framesRef.current
+
+    const enqueueFrame = (index: number) => {
+      if (
+        cancelled ||
+        index < 0 ||
+        index >= TOTAL_FRAMES ||
+        pending.has(index) ||
+        loaded.has(index) ||
+        failed.has(index)
+      ) {
+        return false
+      }
+      const image = new Image()
+      pending.add(index)
+      image.decoding = 'async'
+      const commitLoaded = () => {
+        if (cancelled) return
+        pending.delete(index)
+        frames[index] = image
+        loaded.add(index)
+        if (lastDrawnKeyRef.current < 0 || Math.abs(index - currentFrameRef.current) <= 2) {
+          drawFrame(currentFrameRef.current, true)
+        }
+        pump()
+      }
+      image.onload = () => {
+        if (cancelled) return
+        if (typeof image.decode === 'function') {
+          image.decode().then(commitLoaded, commitLoaded)
+        } else {
+          commitLoaded()
+        }
+      }
+      image.onerror = () => {
+        pending.delete(index)
+        failed.add(index)
+        pump()
+      }
+      image.src = frameSrc(index)
+      return true
+    }
+
     const pump = () => {
       if (cancelled) return
-      const nearby = desired === 0 ? [0] : [desired, desired + 1, desired - 1]
-      for (const index of nearby) {
-        if (pending.size >= 3) break
-        if (index < 0 || index >= TOTAL_FRAMES || pending.has(index) || loaded.has(index) || failed.has(index)) continue
-        const image = new Image()
-        pending.add(index)
-        image.decoding = 'async'
-        image.onload = () => {
-          if (cancelled) return
-          pending.delete(index)
-          frames[index] = image
-          loaded.add(index)
-          for (const cached of loaded) {
-            if (cached !== 0 && Math.abs(cached - desired) > 5) {
-              loaded.delete(cached)
-              frames[cached] = null
-            }
-          }
-          drawFrame(desired)
-          pump()
-        }
-        image.onerror = () => { pending.delete(index); failed.add(index); pump() }
-        image.src = frameSrc(index)
+      const localWindow: number[] = [desired]
+      for (let offset = 1; offset <= 8; offset++) {
+        localWindow.push(desired + offset, desired - offset)
+      }
+      for (const index of localWindow) {
+        if (pending.size >= MAX_CONCURRENT_LOADS) return
+        enqueueFrame(index)
+      }
+      while (pending.size < MAX_CONCURRENT_LOADS && preloadCursor < PRELOAD_ORDER.length) {
+        const nextIndex = PRELOAD_ORDER[preloadCursor++]
+        enqueueFrame(nextIndex)
       }
     }
-    requestFrameRef.current = index => { desired = index; pump() }
+
+    requestFrameRef.current = (index) => {
+      desired = index
+      pump()
+    }
     pump()
     return () => {
       cancelled = true
@@ -356,8 +443,7 @@ export function LandingPage() {
         canvas.height = ph
       }
       canvasSizeRef.current = { width: rect.width, height: rect.height, dpr }
-      const active = clamp(Math.round(currentFrameRef.current), 0, TOTAL_FRAMES - 1)
-      drawFrame(active)
+      drawFrame(clamp(currentFrameRef.current, 0, TOTAL_FRAMES - 1), true)
     }
 
     syncSize()
@@ -396,7 +482,7 @@ export function LandingPage() {
 
   return (
     <MarketingChrome>
-      {/* 120-Frame Scroll-Scrubbed Transformation */}
+      {/* 121-Frame Scroll-Scrubbed Transformation */}
       <section ref={trackRef} className="cinema-track" aria-label="MARG highway corridor animation">
         <div className="cinema-sticky">
           <canvas ref={canvasRef} className="cinema-canvas" aria-hidden="true" />

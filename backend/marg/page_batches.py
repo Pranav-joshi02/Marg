@@ -17,17 +17,12 @@ def extract_batches(source, data, pdf, reader):
     size = 24
     total = len(pdf.pages)
     identity = source.get('key','').split('/')[0] or 'evaluation'
-    versions = []
-    for package in ('docling','rapidocr','onnxruntime','pypdf'):
-        try:
-            versions.append(metadata.version(package))
-        except metadata.PackageNotFoundError:
-            versions.append('missing')
+    versions = [metadata.version('pypdf')]
     digest = sha256(data).hexdigest()
     adapters = ('page_batches.py','extraction.py','cost_register.py','curve_register.py','pdf_layout.py','dimensions.py','validation.py')
     signature = sha256(b''.join(Path(__file__).with_name(name).read_bytes() for name in adapters)).hexdigest()
     options = [digest, source['role'], os.getenv('MARG_ENABLE_OCR','0'), versions,
-               shutil.which('pdftoppm'), signature]
+               shutil.which('pdftoppm'), shutil.which('tesseract'), signature]
     cache = config.ROOT / 'checkpoints' / sha256(json.dumps([identity,options]).encode()).hexdigest()
     cache.mkdir(parents=True, exist_ok=True)
     batches = source['page_batches'] = []

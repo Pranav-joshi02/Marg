@@ -1,5 +1,3 @@
-from functools import lru_cache
-from threading import Lock
 from hashlib import sha256
 from io import BytesIO, StringIO
 from pathlib import PurePosixPath
@@ -128,41 +126,85 @@ def text_rows(text, locator, blocks, records, runs=()):
         records.append({'locator': locator, 'fields': fields})
 
 
-_ocr_lock = Lock()
+class OcrUnavailable(ValueError):
+    pass
 
 
-@lru_cache(maxsize=1)
-def ocr_converter():
-    from docling.datamodel.base_models import InputFormat
-    from docling.datamodel.pipeline_options import PdfPipelineOptions, RapidOcrOptions
-    from docling.document_converter import DocumentConverter, ImageFormatOption, PdfFormatOption
-    options = PdfPipelineOptions(do_table_structure=True, ocr_options=RapidOcrOptions(backend='onnxruntime', force_full_page_ocr=True))
-    return DocumentConverter(format_options={
-        InputFormat.PDF: PdfFormatOption(pipeline_options=options),
-        InputFormat.IMAGE: ImageFormatOption(pipeline_options=options),
-    })
+def _tesseract_tsv(image, locator, output):
+    import shutil
+    import subprocess
+    from tempfile import TemporaryDirectory
+
+    binary = shutil.which('tesseract')
+    if not binary:
+        raise OcrUnavailable('Tesseract executable could not be found on PATH.')
+    if image is None or image.width <= 0 or image.height <= 0:
+        raise OcrUnavailable('No rendered image was available for OCR.')
+    with TemporaryDirectory() as temp:
+        img_path = f'{temp}/page.png'
+        image.save(img_path, format='PNG')
+        proc = subprocess.run(
+            [binary, img_path, 'stdout', '--psm', '6', 'tsv'],
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            timeout=30,
+            check=True,
+        )
+    lines = {}
+    for row in csv.DictReader(StringIO(proc.stdout), delimiter='\t'):
+        if row.get('level') != '5':
+            continue
+        word = (row.get('text') or '').strip()
+        if not word:
+            continue
+        key = (row.get('block_num'), row.get('par_num'), row.get('line_num'))
+        left = int(row['left'])
+        top = int(row['top'])
+        right = left + int(row['width'])
+        bottom = top + int(row['height'])
+        entry = lines.setdefault(key, {'words': [], 'box': [left, top, right, bottom]})
+        entry['words'].append(word)
+        box = entry['box']
+        box[0] = min(box[0], left)
+        box[1] = min(box[1], top)
+        box[2] = max(box[2], right)
+        box[3] = max(box[3], bottom)
+    w, h = float(image.width), float(image.height)
+    for entry in lines.values():
+        text = ' '.join(entry['words']).strip()
+        if not text:
+            continue
+        l, t, r, b = entry['box']
+        bbox = [round(max(0.0, l / w), 4), round(max(0.0, t / h), 4), round(min(1.0, r / w), 4), round(min(1.0, b / h), 4)]
+        output.append((text, locator, {'bbox': bbox, 'method': 'ocr'}))
 
 
 def ocr(data, suffix):
     if os.getenv('MARG_ENABLE_OCR') != '1':
         return []
-    from docling.datamodel.base_models import DocumentStream
-    with _ocr_lock:
-        result = ocr_converter().convert(DocumentStream(name=f'source{suffix}', stream=BytesIO(data)),
-                                         max_num_pages=200, max_file_size=MAX_BYTES)
+    import shutil
+    from PIL import Image
+
+    if not shutil.which('tesseract'):
+        raise OcrUnavailable('Tesseract executable could not be found on PATH.')
     output = []
-    for item, _ in result.document.iterate_items():
-        location = f'Page {item.prov[0].page_no} OCR' if item.prov else 'OCR page unlocated'
-        if getattr(item, 'text', None):
-            output.append((item.text, location))
-        table = getattr(item, 'data', None)
-        cells = getattr(table, 'table_cells', [])
-        headers = [c for c in cells if c.column_header]
-        for cell in cells:
-            names = [h.text for h in headers if h.end_row_offset_idx <= cell.start_row_offset_idx
-                     and h.start_col_offset_idx <= cell.start_col_offset_idx < h.end_col_offset_idx]
-            output.append((cell.text, f'{location} table {item.self_ref} R{cell.start_row_offset_idx+1}C{cell.start_col_offset_idx+1}',
-                           {'header': ' / '.join(names), 'method': 'ocr_table'}))
+    if suffix == '.pdf':
+        from pypdf import PdfReader
+        from .pdf_layout import previews
+
+        pages = min(len(PdfReader(BytesIO(data)).pages), 200)
+        if not pages:
+            return []
+        stream = previews(data, pages, first=1, scale=1800)
+        try:
+            for page_no, image in enumerate(stream, 1):
+                _tesseract_tsv(image, f'Page {page_no} OCR', output)
+        finally:
+            stream.close()
+        return output
+    with Image.open(BytesIO(data)) as img:
+        _tesseract_tsv(img.convert('L'), 'Image OCR', output)
     return output
 
 
@@ -262,15 +304,26 @@ def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None):
                     finally:
                         rendered.close()
                     if hi is not None:
-                        crop = hi.crop((int(left*hi.width),int(top*hi.height),int(right*hi.width),int(bottom*hi.height)))
+                        x0, y0 = int(left * hi.width), int(top * hi.height)
+                        crop = hi.crop((x0, y0, int(right * hi.width), int(bottom * hi.height)))
                         stream = BytesIO()
                         crop.save(stream, format='PNG')
                         try:
                             for raw,label,*extra in ocr(stream.getvalue(), '.png'):
-                                candidate(raw, f'{locator} image 1 / {label}', {**(extra[0] if extra else {}), 'bbox': images[0]})
+                                metadata = dict(extra[0]) if extra else {}
+                                bounds = metadata.get('bbox')
+                                if bounds:
+                                    l, t, r, b = bounds
+                                    metadata['bbox'] = [(x0 + l * crop.width) / hi.width, (y0 + t * crop.height) / hi.height,
+                                                        (x0 + r * crop.width) / hi.width, (y0 + b * crop.height) / hi.height]
+                                else:
+                                    metadata['bbox'] = images[0]
+                                candidate(raw, f'{locator} image 1 / {label}', metadata)
+                                crop_read = True
                                 if len(blocks) >= ITEM_LIMIT:
                                     break
-                            crop_read = True
+                        except OcrUnavailable as error:
+                            region('OCR crop unavailable', locator, str(error), images[0])
                         except Exception as error:
                             region('OCR crop unavailable', locator, f'Crop reader failed ({type(error).__name__}).', images[0])
             if (images and not crop_read) or not text.strip() or page.rotation or (
@@ -304,6 +357,8 @@ def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None):
                         coverage['overflow'] = batch[0]
                         region('OCR limit reached', f'Pages {batch[0]}-{ocr_pages[-1]}', 'OCR evidence budget reached. Inspect remaining candidates.')
                         break
+            except OcrUnavailable as error:
+                region('OCR unavailable', f'Pages {batch}', str(error))
             except Exception as error:
                 region('OCR unavailable', f'Pages {batch}', f'OCR reader failed ({type(error).__name__}).')
             if len(blocks) >= ITEM_LIMIT:

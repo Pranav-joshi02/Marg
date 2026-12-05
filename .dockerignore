@@ -13,7 +13,6 @@
 # Local runtime state & archives
 .marg/
 checkpoints/
-/New folder/
 /*.zip
 *.db
 *.sqlite*

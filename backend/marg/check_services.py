@@ -3,7 +3,6 @@ import os
 import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
-from importlib.metadata import version
 
 import httpx
 
@@ -64,7 +63,10 @@ def renderer():
 def ocr():
     if os.getenv('MARG_ENABLE_OCR') != '1':
         return 'DISABLED'
-    return 'INSTALLED (Docling '+version('docling')+', RapidOCR '+version('rapidocr')+')'
+    binary = shutil.which('tesseract') or 'tesseract'
+    proc = subprocess.run([binary, '--version'], check=True, capture_output=True, text=True, timeout=5)
+    first_line = (proc.stdout or proc.stderr or '').splitlines()[0].strip() if (proc.stdout or proc.stderr) else 'installed'
+    return f'OK ({first_line})'
 
 
 def probe(entry):

@@ -27,16 +27,14 @@ services:
     logging: *marg-logging
     build:
       context: ./backend
-      args:
-        MARG_INSTALL_OCR: "${MARG_INSTALL_OCR:-${MARG_ENABLE_OCR:-0}}"
     environment:
       MARG_MODE: local
       MARG_SEED_DEMO: "${MARG_SEED_DEMO:-1}"
-      MARG_ENABLE_OCR: "${MARG_ENABLE_OCR:-${MARG_INSTALL_OCR:-0}}"
+      MARG_ENABLE_OCR: "${MARG_ENABLE_OCR:-1}"
       MARG_ENABLE_GEMINI: "${MARG_ENABLE_GEMINI:-0}"
       GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
       GEMINI_MODEL: "${GEMINI_MODEL:-}"
-      OLLAMA_URL: "${OLLAMA_URL:-http://ollama:11434}"
+      OLLAMA_URL: "${OLLAMA_URL:-}"
       OLLAMA_EMBED_MODEL: "${OLLAMA_EMBED_MODEL:-}"
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=5).close()"]
@@ -48,14 +46,5 @@ services:
       - marg_data:/data
     restart: unless-stopped
 
-  ollama:
-    logging: *marg-logging
-    image: "${MARG_OLLAMA_IMAGE:-ollama/ollama:latest}"
-    profiles: [ollama]
-    volumes:
-      - ollama_models:/root/.ollama
-    restart: unless-stopped
-
 volumes:
   marg_data:
-  ollama_models:

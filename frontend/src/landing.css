@@ -1,6 +1,6 @@
 /* ==========================================================================
    MARG Landing Page — Minimalist Architectural Aesthetic
-   Color palette sampled from the 190 corridor diorama frames:
+   Color palette sampled from the 121 corridor diorama frames:
    Studio Stone #e6e5dc | Warm Paper #f3f2eb | Asphalt #182026 | Teal #0f6e6d
    ========================================================================== */
 
@@ -184,7 +184,7 @@
   background: #148483;
 }
 
-/* ---------- Pure 120-Frame Scroll-Scrubbed Cinema ---------- */
+/* ---------- Pure 121-Frame Scroll-Scrubbed Cinema ---------- */
 .cinema-track {
   position: relative;
   height: 420vh;
@@ -206,6 +206,8 @@
   width: 100%;
   height: 100%;
   display: block;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 .cinema-intro-note {
