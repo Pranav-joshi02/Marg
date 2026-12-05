@@ -49,18 +49,79 @@ async def api_error(request, error):
     return JSONResponse({'detail': error.detail, 'request_id': request.state.request_id}, status_code=error.status_code, headers=error.headers)
 
 
+_demo_actor_cache: dict[tuple[str, str], str] = {}
+
+
+def _demo_credentials() -> tuple[str, str]:
+    email = os.getenv('MARG_DEMO_EMAIL', 'demo-presenter@marg.local')
+    password = os.getenv('MARG_DEMO_PASSWORD') or sha256(f'marg-demo-auth:{config.SERVICE_KEY}'.encode()).hexdigest()[:24] + 'Aa1!'
+    return email, password
+
+
+def _ensure_demo_user(email: str, password: str, *, sync_password: bool = False) -> str:
+    admin_headers = {'apikey': config.SERVICE_KEY, 'Authorization': f'Bearer {config.SERVICE_KEY}', 'Content-Type': 'application/json'}
+    created = httpx.post(
+        f'{config.SUPABASE}/auth/v1/admin/users',
+        headers=admin_headers,
+        json={'email': email, 'password': password, 'email_confirm': True},
+        timeout=10,
+    )
+    if created.status_code in (200, 201):
+        return str(created.json()['id'])
+    listed = httpx.get(
+        f'{config.SUPABASE}/auth/v1/admin/users',
+        headers=admin_headers,
+        params={'filter': email},
+        timeout=10,
+    )
+    listed.raise_for_status()
+    match = next((u for u in listed.json().get('users', []) if u.get('email') == email), None)
+    if not match:
+        created.raise_for_status()
+    if sync_password:
+        httpx.put(
+            f'{config.SUPABASE}/auth/v1/admin/users/{match["id"]}',
+            headers=admin_headers,
+            json={'password': password, 'email_confirm': True},
+            timeout=10,
+        ).raise_for_status()
+    return str(match['id'])
+
+
+def _demo_actor_id() -> str:
+    email, password = _demo_credentials()
+    cache_key = (config.SUPABASE, email)
+    if cached := _demo_actor_cache.get(cache_key):
+        return cached
+    try:
+        user_id = _ensure_demo_user(email, password)
+    except (httpx.HTTPError, KeyError, ValueError) as error:
+        raise HTTPException(503, 'Demo workspace is temporarily unavailable.') from error
+    _demo_actor_cache[cache_key] = user_id
+    return user_id
+
+
 def actor(authorization: Annotated[str | None, Header()] = None):
     if config.MODE == 'local':
         return 'local-reviewer'
+    disable_auth = os.getenv('MARG_DISABLE_AUTH') == '1'
     if not authorization or not authorization.startswith('Bearer '):
+        if disable_auth:
+            return _demo_actor_id()
         raise HTTPException(401, 'Sign in to access the workspace.')
     try:
         result = httpx.get(f'{config.SUPABASE}/auth/v1/user', headers={'apikey': config.ANON_KEY, 'Authorization': authorization}, timeout=8)
     except httpx.RequestError as error:
+        if disable_auth:
+            return _demo_actor_id()
         raise HTTPException(503, 'Authentication service unavailable.') from error
     if result.status_code >= 500:
+        if disable_auth:
+            return _demo_actor_id()
         raise HTTPException(503, 'Authentication service unavailable.')
     if result.status_code != 200:
+        if disable_auth:
+            return _demo_actor_id()
         raise HTTPException(401, 'Session expired or invalid.')
     return str(UUID(result.json()['id']))
 
@@ -173,8 +234,7 @@ def demo_session():
         raise HTTPException(403, 'Demo sign-in is disabled on this deployment.')
     if config.MODE != 'shared':
         raise HTTPException(400, 'Local mode does not require authentication.')
-    email = os.getenv('MARG_DEMO_EMAIL', 'demo-presenter@marg.local')
-    password = os.getenv('MARG_DEMO_PASSWORD') or sha256(f'marg-demo-auth:{config.SERVICE_KEY}'.encode()).hexdigest()[:24] + 'Aa1!'
+    email, password = _demo_credentials()
     try:
         token = httpx.post(
             f'{config.SUPABASE}/auth/v1/token?grant_type=password',
@@ -183,30 +243,7 @@ def demo_session():
             timeout=10,
         )
         if token.status_code != 200:
-            admin_headers = {'apikey': config.SERVICE_KEY, 'Authorization': f'Bearer {config.SERVICE_KEY}', 'Content-Type': 'application/json'}
-            created = httpx.post(
-                f'{config.SUPABASE}/auth/v1/admin/users',
-                headers=admin_headers,
-                json={'email': email, 'password': password, 'email_confirm': True},
-                timeout=10,
-            )
-            if created.status_code not in (200, 201):
-                listed = httpx.get(
-                    f'{config.SUPABASE}/auth/v1/admin/users',
-                    headers=admin_headers,
-                    params={'filter': email},
-                    timeout=10,
-                )
-                listed.raise_for_status()
-                match = next((u for u in listed.json().get('users', []) if u.get('email') == email), None)
-                if not match:
-                    created.raise_for_status()
-                httpx.put(
-                    f'{config.SUPABASE}/auth/v1/admin/users/{match["id"]}',
-                    headers=admin_headers,
-                    json={'password': password, 'email_confirm': True},
-                    timeout=10,
-                ).raise_for_status()
+            _demo_actor_cache[(config.SUPABASE, email)] = _ensure_demo_user(email, password, sync_password=True)
             token = httpx.post(
                 f'{config.SUPABASE}/auth/v1/token?grant_type=password',
                 headers={'apikey': config.ANON_KEY, 'Content-Type': 'application/json'},

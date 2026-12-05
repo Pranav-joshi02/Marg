@@ -239,6 +239,7 @@ function ProjectShell({ cards, user, signOut, summary }: ShellProps & { summary:
 function ConsoleRoutes() {
   const [session, setSession] = useState<Session | null>(null)
   const [ready, setReady] = useState(!supabase)
+  const [needsLogin, setNeedsLogin] = useState(false)
   const [cards, setCards] = useState<ProjectCard[]>([])
   const [error, setError] = useState('')
   const [loaded, setLoaded] = useState(false)
@@ -247,15 +248,18 @@ function ConsoleRoutes() {
     if (!supabase) return
     const { data } = supabase.auth.onAuthStateChange((event, current) => {
       setSession(current); setReady(true)
+      if (current) setNeedsLogin(false)
       if (event === 'SIGNED_OUT') { setCards([]); setLoaded(false); void clearOffline().catch(() => {}) }
     })
     return () => data.subscription.unsubscribe()
   }, [])
   const refresh = useCallback(async () => {
-    try { setCards(await request<ProjectCard[]>('/projects')); setError('') }
+    try { setCards(await request<ProjectCard[]>('/projects')); setNeedsLogin(false); setError('') }
     catch (cause) {
-      if (cause instanceof ApiError && cause.status === 401 && supabase && session) {
-        await supabase.auth.signOut().catch(() => {})
+      if (cause instanceof ApiError && cause.status === 401) {
+        if (supabase && session) await supabase.auth.signOut().catch(() => {})
+        setNeedsLogin(true)
+        setError('')
         return
       }
       if (!(cause instanceof ApiError)) {
@@ -265,11 +269,11 @@ function ConsoleRoutes() {
       setError(cause instanceof Error ? cause.message : String(cause))
     } finally { setLoaded(true) }
   }, [user, session])
-  useEffect(() => { if (ready && (session || !supabase)) void refresh() }, [ready, session?.user.id, refresh])
+  useEffect(() => { if (ready) void refresh() }, [ready, session?.user.id, refresh])
   if (!ready) return <Empty>Loading session…</Empty>
-  if (supabase && !session) return <Login />
+  if (needsLogin && !session) return <Login />
   const auth = supabase?.auth
-  const signOut = auth ? async () => {
+  const signOut = auth && session ? async () => {
     const pending = await queued(user).catch(() => [])
     if (pending.length && !window.confirm('Signing out removes queued photos stored on this device. Sign out?')) return
     await clearOffline().catch(() => {})

@@ -17,6 +17,8 @@ services:
         value: "1"
       - key: MARG_ENABLE_DEMO_LOGIN
         value: "0"
+      - key: MARG_DISABLE_AUTH
+        value: "1"
       - key: MARG_ENABLE_OCR
         value: "0"
       - key: MARG_ORIGINS

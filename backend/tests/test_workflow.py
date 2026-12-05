@@ -816,3 +816,25 @@ def test_demo_session_endpoint_controls(client, monkeypatch):
     monkeypatch.setattr(httpx, 'post', fake_post)
     res = client.post('/api/v1/auth/demo-session')
     assert res.status_code == 200 and res.json() == {'access_token': 'tok-a', 'refresh_token': 'tok-r'}
+
+
+def test_presentation_disable_auth_mode(client, monkeypatch):
+    import httpx
+    from uuid import uuid4
+    from marg import api, config
+    monkeypatch.setattr(config, 'MODE', 'shared')
+    monkeypatch.setattr(config, 'SUPABASE', 'https://example.supabase.co')
+    monkeypatch.setattr(config, 'ANON_KEY', 'anon-key')
+    monkeypatch.setattr(config, 'SERVICE_KEY', 'service-key')
+    monkeypatch.setenv('MARG_DISABLE_AUTH', '0')
+    assert client.get('/api/v1/projects').status_code == 401
+
+    demo_uid = str(uuid4())
+    api._demo_actor_cache.clear()
+    monkeypatch.setenv('MARG_DISABLE_AUTH', '1')
+    monkeypatch.setattr(httpx, 'post', lambda url, **kw: httpx.Response(201, json={'id': demo_uid}, request=httpx.Request('POST', url)))
+    monkeypatch.setattr(api.repo, 'projects', lambda actor: [{'id': 'p1', 'name': 'Western Bypass Corridor', 'highway': 'NH 48', 'package': 'PKG-07', 'revision': 1, 'demo': True, 'created_at': '2026-01-01', 'members': {actor: 'owner'}}])
+    monkeypatch.setenv('MARG_SEED_DEMO', '0')
+    res = client.get('/api/v1/projects')
+    assert res.status_code == 200 and res.json()[0]['name'] == 'Western Bypass Corridor'
+    assert api._demo_actor_cache[('https://example.supabase.co', 'demo-presenter@marg.local')] == demo_uid
