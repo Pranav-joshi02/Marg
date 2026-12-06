@@ -2,7 +2,8 @@
 
 > **NHAI Problem Statement Area (v):** *"Generation of structured observations identifying potential deficiencies, supporting evidence, source-document references and applicable technical requirements, wherever relevant."*  
 > **Primary Modules:** [`backend/marg/validation.py`](file:///d:/MARG.io/backend/marg/validation.py), [`backend/marg/api.py`](file:///d:/MARG.io/backend/marg/api.py), [`frontend/src/review.tsx`](file:///d:/MARG.io/frontend/src/review.tsx), [`supabase/migrations/202612020001_marg.sql`](file:///d:/MARG.io/supabase/migrations/202612020001_marg.sql)  
-> **Live Reference Deployment:** [https://marg.24070579.workers.dev/](https://marg.24070579.workers.dev/)
+> **Live Reference Deployment:** [https://marg.24070579.workers.dev/](https://marg.24070579.workers.dev/)  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ---
 

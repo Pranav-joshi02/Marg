@@ -2,7 +2,8 @@
 
 > **System:** `MARG` (Multi-source Audit & Road Governance) · **Subsystem:** Automated Multi-Format DPR Extraction, Visual Coverage Accounting & Officer Disposition API  
 > **Primary Backend Modules:** [`extraction.py`](file:///d:/MARG.io/backend/marg/extraction.py) (`564 L`), [`pdf_layout.py`](file:///d:/MARG.io/backend/marg/pdf_layout.py) (`134 L`), [`dimensions.py`](file:///d:/MARG.io/backend/marg/dimensions.py) (`69 L`), [`workbook.py`](file:///d:/MARG.io/backend/marg/workbook.py) (`46 L`), [`cost_register.py`](file:///d:/MARG.io/backend/marg/cost_register.py) (`84 L`), [`curve_register.py`](file:///d:/MARG.io/backend/marg/curve_register.py) (`49 L`), [`page_batches.py`](file:///d:/MARG.io/backend/marg/page_batches.py) (`94 L`), [`evaluate_parsing.py`](file:///d:/MARG.io/backend/marg/evaluate_parsing.py) (`72 L`), [`worker.py`](file:///d:/MARG.io/backend/marg/worker.py) (`63 L`), [`api.py`](file:///d:/MARG.io/backend/marg/api.py)  
-> **Primary Frontend Modules:** [`modules.tsx`](file:///d:/MARG.io/frontend/src/modules.tsx), [`review.tsx`](file:///d:/MARG.io/frontend/src/review.tsx), [`dpr-parsing-loader.tsx`](file:///d:/MARG.io/frontend/src/components/dpr-parsing-loader.tsx)
+> **Primary Frontend Modules:** [`modules.tsx`](file:///d:/MARG.io/frontend/src/modules.tsx), [`review.tsx`](file:///d:/MARG.io/frontend/src/review.tsx), [`dpr-parsing-loader.tsx`](file:///d:/MARG.io/frontend/src/components/dpr-parsing-loader.tsx)  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ---
 

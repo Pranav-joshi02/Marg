@@ -1,5 +1,7 @@
 # MARG implementation plan for large, mixed-volume DPRs
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## Decision and baseline
 
 Build one resumable extraction and validation pipeline inside the existing FastAPI, worker, PostgreSQL/SQLite and private object storage architecture. Keep the existing officer, field and crossing routes available during rollout. NH-999 is a disclosed development benchmark from now on. Preserve its original ZIP and input hash. Reserve a second unseen document or generator variant for an independent release score.

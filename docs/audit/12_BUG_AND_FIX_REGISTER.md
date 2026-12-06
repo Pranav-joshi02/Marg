@@ -1,5 +1,7 @@
 # Bug & Fix Register
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 | ID | Service / Scope | Severity | Root Cause & Original Behaviour | Implemented Fix | Verification & Regression Status |
 | --- | --- | --- | --- | --- | --- |
 | AI-01 | S07 Clause fallback | P1 (Prior Fix) | Malformed Ollama JSON raised `IndexError`/`TypeError` | Envelope validation in `providers.py:embed` | `test_providers.py` (3 cases PASSED) |

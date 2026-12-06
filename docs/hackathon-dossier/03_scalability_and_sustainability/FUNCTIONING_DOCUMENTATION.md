@@ -1,5 +1,7 @@
 # MARG — Scalability & Sustainability Functioning Documentation (Technical Operations & Architecture Manual)
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 **System:** Multi-source Audit & Road Governance (MARG)  
 **Criterion:** 03 — Scalability & Sustainability (Engineering & Operations Reference)  
 **Scope:** Runtime configuration (`config.py`), 24-page checkpointed batching (`page_batches.py`), distributed leased workers (`worker.py`), dual-mode repository & SQLite/PostgreSQL translation (`repository.py`), PostgreSQL/PostGIS/pgvector/RLS migration (`202612020001_marg.sql`), ephemeral DuckDB analytics & exports (`api.py`), decoupled AI providers (`providers.py`), and Docker/Render/Cloudflare deployment manifests.

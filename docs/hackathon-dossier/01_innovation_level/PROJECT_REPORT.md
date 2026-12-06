@@ -1,4 +1,7 @@
 # MARG — Criterion 1: Innovation Level
+
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## Project Report: Proof-Carrying Architecture, Deterministic Verification, and Spatial Corridor Governance
 
 **Project:** MARG (*Multi-source Audit & Road Governance*)  

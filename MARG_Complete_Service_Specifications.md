@@ -1,5 +1,7 @@
 # MARG | Complete service specifications
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 - 00 | Shared architecture and integration contract
 
 - S01 | Intake and document registry

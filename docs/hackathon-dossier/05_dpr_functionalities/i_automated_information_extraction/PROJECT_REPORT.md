@@ -3,7 +3,8 @@
 > **NHAI Innovation Hackathon 8.0 — Problem Statement Area (i)**  
 > *"Extraction of relevant information from DPR reports, technical schedules, tables, drawings, General Arrangement Drawings (GADs), BOQs and cost estimates."*
 >
-> **Workspace:** `MARG` (Multi-source Audit & Road Governance) · **Verified Codebase Baseline:** `backend/marg/` (`extraction.py`, `pdf_layout.py`, `dimensions.py`, `workbook.py`, `cost_register.py`, `curve_register.py`, `page_batches.py`, `evaluate_parsing.py`) · **Document Classification:** Publication-Grade Engineering Project Report
+> **Workspace:** `MARG` (Multi-source Audit & Road Governance) · **Verified Codebase Baseline:** `backend/marg/` (`extraction.py`, `pdf_layout.py`, `dimensions.py`, `workbook.py`, `cost_register.py`, `curve_register.py`, `page_batches.py`, `evaluate_parsing.py`) · **Document Classification:** Publication-Grade Engineering Project Report  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ---
 

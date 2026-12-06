@@ -1,5 +1,7 @@
 # MARG Architecture & Dependency Audit
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## 1. Implemented Architecture & Technology Stack
 
 MARG implements a modular FastAPI backend (`backend/marg/`), a separate leased ingestion worker (`backend/marg/worker.py`), and a Next.js 16.5.0 / React 19 / TypeScript static-export shell (`frontend/`) delegating client routing to React Router 7.

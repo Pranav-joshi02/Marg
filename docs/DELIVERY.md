@@ -1,5 +1,7 @@
 # MARG prototype delivery
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## Concept note
 
 Highway DPR reviewers need to verify repeated claims across long schedules, drawings, reports and quantity sheets. MARG gives reviewers a repeatable workflow for reconciling source claims, then attaches each discrepancy to source evidence, asset identity and a calculation trace. An officer records the review decision, and a field engineer can submit a location-tagged photo against an assignment for further review.

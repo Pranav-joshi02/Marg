@@ -2,7 +2,8 @@
 
 > **Target Audience:** NHAI Innovation Hackathon 8.0 Technical Jury, Domain Experts, and Independent QA Evaluators  
 > **Live Hosted Portal:** [https://marg.24070579.workers.dev/](https://marg.24070579.workers.dev/)  
-> **Automated Smoke Script:** [`run_evaluator_smoke_test.py`](file:///d:/MARG.io/docs/hackathon-dossier/06_evaluator_testing_kit/run_evaluator_smoke_test.py) | **Expected Key:** [`expected_outputs.json`](file:///d:/MARG.io/docs/hackathon-dossier/06_evaluator_testing_kit/expected_outputs.json)
+> **Automated Smoke Script:** [`run_evaluator_smoke_test.py`](file:///d:/MARG.io/docs/hackathon-dossier/06_evaluator_testing_kit/run_evaluator_smoke_test.py) | **Expected Key:** [`expected_outputs.json`](file:///d:/MARG.io/docs/hackathon-dossier/06_evaluator_testing_kit/expected_outputs.json)  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ---
 

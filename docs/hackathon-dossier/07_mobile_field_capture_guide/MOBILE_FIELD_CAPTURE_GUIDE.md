@@ -4,7 +4,8 @@
 > **Live Mobile Field Entry Route (Workspace-Aware):** [`https://marg.24070579.workers.dev/field`](https://marg.24070579.workers.dev/field)  
 > **Live Multi-Workspace Portfolio Route:** [`https://marg.24070579.workers.dev/projects`](https://marg.24070579.workers.dev/projects)  
 > **In-App Per-Workspace Deep-Link Pattern:** `/projects/<project_id>/field?task=<task_id>` (generated live via **Phone capture QR** inside `FieldWorkspace`)  
-> **Primary Implementation Files:** [`frontend/src/field.tsx`](file:///d:/MARG.io/frontend/src/field.tsx), [`frontend/src/lib/qr.ts`](file:///d:/MARG.io/frontend/src/lib/qr.ts), [`frontend/src/lib/offline.ts`](file:///d:/MARG.io/frontend/src/lib/offline.ts) (`73L`), [`frontend/src/app.tsx`](file:///d:/MARG.io/frontend/src/app.tsx), [`frontend/public/manifest.webmanifest`](file:///d:/MARG.io/frontend/public/manifest.webmanifest), [`frontend/public/sw.js`](file:///d:/MARG.io/frontend/public/sw.js), [`backend/marg/api.py`](file:///d:/MARG.io/backend/marg/api.py) (`L341-L364`, `L803-L921`)
+> **Primary Implementation Files:** [`frontend/src/field.tsx`](file:///d:/MARG.io/frontend/src/field.tsx), [`frontend/src/lib/qr.ts`](file:///d:/MARG.io/frontend/src/lib/qr.ts), [`frontend/src/lib/offline.ts`](file:///d:/MARG.io/frontend/src/lib/offline.ts) (`73L`), [`frontend/src/app.tsx`](file:///d:/MARG.io/frontend/src/app.tsx), [`frontend/public/manifest.webmanifest`](file:///d:/MARG.io/frontend/public/manifest.webmanifest), [`frontend/public/sw.js`](file:///d:/MARG.io/frontend/public/sw.js), [`backend/marg/api.py`](file:///d:/MARG.io/backend/marg/api.py) (`L341-L364`, `L803-L921`)  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ---
 

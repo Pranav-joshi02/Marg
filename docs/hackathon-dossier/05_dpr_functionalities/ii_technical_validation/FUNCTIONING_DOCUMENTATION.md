@@ -3,7 +3,8 @@
 > **System:** `MARG` (Multi-source Audit & Road Governance) · **Subsystem:** Geometric & Engineering Normalization, `X04` Curve Reconciliation, Hybrid Clause Library, Declarative Rule Compiler & Geometry Visualization  
 > **Primary Backend Modules:** [`validation.py`](file:///d:/MARG.io/backend/marg/validation.py) (`521 L`), [`curve_register.py`](file:///d:/MARG.io/backend/marg/curve_register.py) (`49 L`), [`api.py`](file:///d:/MARG.io/backend/marg/api.py) (`L617-L782`), [`repository.py`](file:///d:/MARG.io/backend/marg/repository.py) (`L112-L133`), [`providers.py`](file:///d:/MARG.io/backend/marg/providers.py) (`L10-L25`)  
 > **Database Schema:** [`supabase/migrations/202612020001_marg.sql`](file:///d:/MARG.io/supabase/migrations/202612020001_marg.sql) (`marg.marg_clause_index`, `marg.workspaces`, `marg.audit`, `public.marg_events`)  
-> **Primary Frontend Modules:** [`modules.tsx`](file:///d:/MARG.io/frontend/src/modules.tsx) (`Geometry`, `Rules`, `Revisions`), [`chart.tsx`](file:///d:/MARG.io/frontend/src/visual/chart.tsx), [`section.tsx`](file:///d:/MARG.io/frontend/src/visual/section.tsx), [`corridor3d.tsx`](file:///d:/MARG.io/frontend/src/visual/corridor3d.tsx), [`corridor3d-data.ts`](file:///d:/MARG.io/frontend/src/visual/corridor3d-data.ts)
+> **Primary Frontend Modules:** [`modules.tsx`](file:///d:/MARG.io/frontend/src/modules.tsx) (`Geometry`, `Rules`, `Revisions`), [`chart.tsx`](file:///d:/MARG.io/frontend/src/visual/chart.tsx), [`section.tsx`](file:///d:/MARG.io/frontend/src/visual/section.tsx), [`corridor3d.tsx`](file:///d:/MARG.io/frontend/src/visual/corridor3d.tsx), [`corridor3d-data.ts`](file:///d:/MARG.io/frontend/src/visual/corridor3d-data.ts)  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ---
 

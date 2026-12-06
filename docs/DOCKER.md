@@ -1,5 +1,7 @@
 # MARG Docker Compose
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## Shared workspace with hosted Supabase
 
 When the repository root `.env` already contains shared-mode settings, plain `docker compose up --build -d --wait` selects the shared stack if that file also contains the following entries. The frontend receives the public authentication settings at build time. The API and worker use the same PostgreSQL database and private object storage. Existing SQLite projects belong to the local stack and require a separate migration to appear in a shared project.

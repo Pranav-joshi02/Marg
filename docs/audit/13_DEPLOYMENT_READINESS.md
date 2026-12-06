@@ -1,5 +1,7 @@
 # Deployment & Hosting Readiness Audit
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## 1. Verified Hosting Targets & Configurations
 
 - **Frontend (Cloudflare Workers Static Assets / Static Export)**:

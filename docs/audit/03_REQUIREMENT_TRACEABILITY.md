@@ -1,5 +1,7 @@
 # Requirement Traceability Matrix (Mandatory Scenarios & PRD Acceptance)
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 | Scenario / ID | Requirement | Executed Verification | Observed Result | Remaining Gap |
 | --- | --- | --- | --- | --- |
 | Scenario A (Complete DPR) | Project -> upload -> extract -> normalize -> validate -> observation -> source preview | Shared-mode browser walkthrough (`Western Bypass Audit`) + `test_comparison_proof_revision_and_review` | 9 sources, 27 checks, 3 active observations; B-07 proof dialog opened original PDF page with orange bbox | None in synthetic scope |

@@ -1,5 +1,7 @@
 # Service Health Report (Local + Live Shared Environments)
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 Evaluated across local SQLite mode, live Supabase shared mode (PostgreSQL/PostGIS/pgvector/Auth/Storage/Realtime), local Ollama, Gemini API, and live headless Chromium desktop & mobile browser sessions.
 
 | ID | Service | Completeness | Backend / API | Frontend | Shared DB / Infra | Test & Verification Evidence | Open Limitations | Final Status |

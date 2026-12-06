@@ -1,4 +1,7 @@
 # MARG — Criterion 1: Innovation Level
+
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## Functioning Documentation: Canonical Schemas, Deterministic Algorithms, Vector & Crossing Mechanics, and Execution Walkthroughs
 
 **System:** MARG (*Multi-source Audit & Road Governance*)  

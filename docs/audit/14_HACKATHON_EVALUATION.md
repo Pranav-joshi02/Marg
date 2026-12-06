@@ -1,5 +1,7 @@
 # NHAI Innovation Hackathon 8.0 — Capabilities & Qualification Readiness Summary
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 Strict evidence-based technical assessment aligned with the NHAI Innovation Hackathon 8.0 evaluation rubric (`MARG_PRD.md` Section 19). Entries reflect only capabilities verified working in code, live Supabase/Ollama/Gemini services, and browser/regression testing, alongside open qualification items.
 
 | Evaluation Criterion | Rubric Weight | Verified Engineering Capabilities | Open Qualification & Expansion Scope |

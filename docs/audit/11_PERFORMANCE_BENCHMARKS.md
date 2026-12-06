@@ -1,5 +1,7 @@
 # Performance & Scalability Benchmarks
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 **Host Environment**: Windows x64 (`Python 3.13.2`, `Node v24.6.0`), `MARG_ENABLE_OCR=0` for native benchmarks, `MARG_ENABLE_OCR=1` (`Docling 2.156.0` + `RapidOCR 3.10.0`) for OCR benchmarks.
 
 ## 1. Document Extraction & Validation Benchmarks

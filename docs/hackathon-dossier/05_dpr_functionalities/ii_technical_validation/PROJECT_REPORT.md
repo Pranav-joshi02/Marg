@@ -3,7 +3,8 @@
 > **NHAI Innovation Hackathon 8.0 — Problem Statement Area (ii)**  
 > *"Verification of design parameters, including geometric design parameters, against applicable IRC Codes, MoRTH requirements and other relevant technical provisions."*
 >
-> **Workspace:** `MARG` (Multi-source Audit & Road Governance) · **Verified Codebase Baseline:** `backend/marg/` (`validation.py`, `curve_register.py`, `api.py`, `repository.py`, `providers.py`), `docs/engineering-rule-catalogue.csv`, `frontend/src/modules.tsx`, `frontend/src/visual/` (`chart.tsx`, `section.tsx`, `corridor3d.tsx`) · **Document Classification:** Publication-Grade Engineering Project Report
+> **Workspace:** `MARG` (Multi-source Audit & Road Governance) · **Verified Codebase Baseline:** `backend/marg/` (`validation.py`, `curve_register.py`, `api.py`, `repository.py`, `providers.py`), `docs/engineering-rule-catalogue.csv`, `frontend/src/modules.tsx`, `frontend/src/visual/` (`chart.tsx`, `section.tsx`, `corridor3d.tsx`) · **Document Classification:** Publication-Grade Engineering Project Report  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ---
 

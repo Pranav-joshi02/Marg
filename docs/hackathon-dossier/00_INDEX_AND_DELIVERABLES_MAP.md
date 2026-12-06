@@ -3,7 +3,8 @@
 > **Project:** **MARG** (*Multi-source Audit & Road Governance*)  
 > **Track:** NHAI Innovation Hackathon 8.0 — Automated AI-Enabled Review & Validation of National Highway Detailed Project Reports (DPRs)  
 > **Live Presentation Deployment:** [https://marg.24070579.workers.dev/](https://marg.24070579.workers.dev/)  
-> **Master Compilation:** [`MARG_NHAI_Hackathon_8_0_Complete_Dossier.pdf`](file:///d:/MARG.io/docs/hackathon-dossier/pdf_reports/MARG_NHAI_Hackathon_8_0_Complete_Dossier.pdf)
+> **Master Compilation:** [`MARG_NHAI_Hackathon_8_0_Complete_Dossier.pdf`](file:///d:/MARG.io/docs/hackathon-dossier/pdf_reports/MARG_NHAI_Hackathon_8_0_Complete_Dossier.pdf)  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ![MARG System Architecture Overview](assets/diagrams/arch_01_system_overview.png)
 

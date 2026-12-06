@@ -1,7 +1,8 @@
 # Functionality (v): Automated Generation of Review Observations — Functioning Documentation
 
 > **Module Scope:** [`backend/marg/validation.py`](file:///d:/MARG.io/backend/marg/validation.py), [`backend/marg/api.py`](file:///d:/MARG.io/backend/marg/api.py), [`backend/marg/pdf_layout.py`](file:///d:/MARG.io/backend/marg/pdf_layout.py), [`backend/marg/repository.py`](file:///d:/MARG.io/backend/marg/repository.py), [`frontend/src/review.tsx`](file:///d:/MARG.io/frontend/src/review.tsx), [`supabase/migrations/202612020001_marg.sql`](file:///d:/MARG.io/supabase/migrations/202612020001_marg.sql)  
-> **Runtime Modes:** `MARG_MODE=local` (SQLite + local object directory) and `MARG_MODE=shared` (Supabase PostgreSQL 15+ / PostGIS 3.3.7 / pgvector 0.8.2 / Auth / Storage / Realtime)
+> **Runtime Modes:** `MARG_MODE=local` (SQLite + local object directory) and `MARG_MODE=shared` (Supabase PostgreSQL 15+ / PostGIS 3.3.7 / pgvector 0.8.2 / Auth / Storage / Realtime)  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ---
 

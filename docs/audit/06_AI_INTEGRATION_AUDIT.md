@@ -1,5 +1,7 @@
 # Gemini & Ollama AI Integration Audit
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## 1. AI Boundaries & Data Governance
 
 - **API Key Hygiene**: `GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `MARG_DATABASE_URL` reside exclusively in backend `.env` / server environment. Frontend bundles (`frontend/out`) only receive `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (verified via grep and built bundle inspection).

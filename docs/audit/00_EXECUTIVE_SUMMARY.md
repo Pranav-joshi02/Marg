@@ -1,5 +1,7 @@
 # MARG Comprehensive Engineering Audit — Executive Summary
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 **Audit Date:** 5 December 2026  
 **Verdict:** **CONDITIONAL GO (Staging / Local Jury Demo Ready; Physical-Device & Public HTTPS Smoke Pending)**
 

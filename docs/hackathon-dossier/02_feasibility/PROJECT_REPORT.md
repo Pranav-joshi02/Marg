@@ -1,4 +1,7 @@
 # MARG — Criterion 2: Feasibility
+
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## Project Report: Dual-Runtime Architecture, Security Hardening, Large-Volume Throughput, and Offline Field Deployability
 
 **Project:** MARG (*Multi-source Audit & Road Governance*)  

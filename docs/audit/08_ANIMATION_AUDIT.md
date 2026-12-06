@@ -1,5 +1,7 @@
 # Scroll-Driven Landing Page & Motion Audit
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## 1. Asset & Frame Sequence Verification
 
 - **Frame inventory**: `120` WebP frames (`frontend/public/frames/frame_000.webp` through `frame_119.webp`), matching `TOTAL_FRAMES = 120` in `frontend/src/landing.tsx`.

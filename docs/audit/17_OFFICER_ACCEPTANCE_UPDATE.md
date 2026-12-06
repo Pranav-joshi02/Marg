@@ -1,5 +1,7 @@
 # Officer acceptance update
 
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
+
 ## What now runs locally
 
 A fresh synthetic project explicitly activates a span-comparison rule. The schedule records B-81 at 30 m and B-82 at 18 m. The first drawing records B-81 at 25 m. The acceptance test verifies the 5 m discrepancy, the missing counterpart for B-82, both original files, the source bounds, the officer decision and retained historical trace after replacing the drawing with 30 m. A second synthetic owner can open their own project and receives 404 for the first owner's project, observation and original file. Authentication is substituted in that last check. Adding a second schedule value of 29 m for B-81 yields insufficient evidence and preserves all three comparison inputs.

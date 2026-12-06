@@ -4,7 +4,8 @@
 >
 > **Track:** NHAI Innovation Hackathon 8.0 — *Automated AI-Enabled Review & Validation of National Highway Detailed Project Reports (DPRs)*  
 > **Live Console:** [`https://marg.24070579.workers.dev/projects`](https://marg.24070579.workers.dev/projects) · **Mobile Field Portal:** [`https://marg.24070579.workers.dev/field`](https://marg.24070579.workers.dev/field)  
-> **Complete Technical Dossier (`21` Volumes · `436` A4 Pages):** [`MARG_NHAI_Hackathon_8_0_Complete_Dossier.pdf`](docs/hackathon-dossier/pdf_reports/MARG_NHAI_Hackathon_8_0_Complete_Dossier.pdf)
+> **Complete Technical Dossier (`21` Volumes · `436` A4 Pages):** [`MARG_NHAI_Hackathon_8_0_Complete_Dossier.pdf`](docs/hackathon-dossier/pdf_reports/MARG_NHAI_Hackathon_8_0_Complete_Dossier.pdf)  
+> **GitHub Repository:** [https://github.com/Pranav-joshi02/Marg](https://github.com/Pranav-joshi02/Marg)
 
 ---
 
