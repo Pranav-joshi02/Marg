@@ -645,6 +645,56 @@ legend { padding: 0 5px; color: #274359; }
 .dpr-parser-card.is-complete .dpr-progress-fill {
   background: linear-gradient(90deg, #0f8564 0%, #16a37a 100%);
 }
+.dpr-timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #edf7f7;
+  border: 1px solid #cce6e7;
+  font-size: 12px;
+  color: #10263f;
+}
+.dpr-parser-card.is-complete .dpr-timer-row {
+  background: #edf9f3;
+  border-color: #bfe4d1;
+}
+.dpr-timer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #355169;
+  font-weight: 600;
+}
+.dpr-timer-label svg {
+  color: #087e83;
+  flex-shrink: 0;
+}
+.dpr-parser-card.is-complete .dpr-timer-label svg {
+  color: #14664f;
+}
+.dpr-timer-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.dpr-timer-value strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+}
+.dpr-timer-value small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #087278;
+}
+.dpr-parser-card.is-complete .dpr-timer-value small {
+  color: #14664f;
+}
 .dpr-file-pill {
   display: inline-flex;
   align-items: center;

@@ -58,6 +58,7 @@ export function Documents({ project, path, reload }: WorkspaceProps) {
       detail: 'Ingestion accepted · waiting for extraction…',
       files: prev?.files || [],
       completed: false,
+      startedAt: Date.now(),
     })
     const controller = new AbortController()
     let timer: number
@@ -109,6 +110,7 @@ export function Documents({ project, path, reload }: WorkspaceProps) {
       detail: 'Transferring selected files and verifying package integrity…',
       files: selectedNames,
       completed: false,
+      startedAt: Date.now(),
     })
     void action.run(async () => {
       try {

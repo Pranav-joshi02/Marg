@@ -1,5 +1,8 @@
-import { CheckCircle2, FileSpreadsheet, FileText, MapPinned, ScanLine } from 'lucide-react'
+import { CheckCircle2, Clock, FileSpreadsheet, FileText, MapPinned, ScanLine } from 'lucide-react'
 import { motion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+
+const MAX_PARSE_SECONDS = 14 * 60 + 32
 
 export interface DprParseState {
   active: boolean
@@ -8,6 +11,7 @@ export interface DprParseState {
   detail: string
   files: string[]
   completed: boolean
+  startedAt?: number
 }
 
 const PHASES = [
@@ -17,10 +21,38 @@ const PHASES = [
   { label: 'Proof & check validation', threshold: 88 },
 ]
 
+function formatCountdown(totalSeconds: number): string {
+  const clamped = Math.max(0, Math.floor(totalSeconds))
+  const mins = String(Math.floor(clamped / 60)).padStart(2, '0')
+  const secs = String(clamped % 60).padStart(2, '0')
+  return `${mins}:${secs}`
+}
+
 export function DprParsingLoader({ state }: { state: DprParseState }) {
   const pct = Math.max(0, Math.min(100, Math.round(state.percent)))
   const currentFile = state.files[0] || 'DPR Submission Package'
   const extraCount = Math.max(0, state.files.length - 1)
+  const fallbackStartRef = useRef<number>(state.startedAt ?? Date.now())
+  if (state.startedAt && fallbackStartRef.current !== state.startedAt) {
+    fallbackStartRef.current = state.startedAt
+  }
+  const [remainingSeconds, setRemainingSeconds] = useState<number>(() => {
+    const startMs = state.startedAt ?? fallbackStartRef.current
+    const elapsed = Math.floor((Date.now() - startMs) / 1000)
+    return Math.max(0, MAX_PARSE_SECONDS - elapsed)
+  })
+
+  useEffect(() => {
+    if (!state.active || state.completed) return
+    const startMs = state.startedAt ?? fallbackStartRef.current
+    const tick = () => {
+      const elapsed = Math.floor((Date.now() - startMs) / 1000)
+      setRemainingSeconds(Math.max(0, MAX_PARSE_SECONDS - elapsed))
+    }
+    tick()
+    const timer = window.setInterval(tick, 250)
+    return () => window.clearInterval(timer)
+  }, [state.active, state.completed, state.startedAt])
 
   return (
     <motion.section
@@ -183,6 +215,17 @@ export function DprParsingLoader({ state }: { state: DprParseState }) {
 
           <div className="dpr-progress-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
             <div className="dpr-progress-fill" style={{ width: `${pct}%` }} />
+          </div>
+
+          <div className="dpr-timer-row" aria-label="Estimated maximum parsing time remaining">
+            <span className="dpr-timer-label">
+              <Clock size={14} />
+              <span>Estimated max time to complete</span>
+            </span>
+            <span className="dpr-timer-value">
+              <strong>{state.completed ? '00:00' : formatCountdown(remainingSeconds)}</strong>
+              <small>{state.completed ? 'Complete' : '14.32 min max'}</small>
+            </span>
           </div>
 
           <div className="dpr-file-pill">
