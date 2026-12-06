@@ -1,0 +1,3010 @@
+{
+  "corridor": "NH-48E (Khed - Shirur Section, Synthetic Evaluator Sample, Km 120+000 to Km 168+500)",
+  "seed": 20261206,
+  "master_pdf": "Sample_DPR_NH48E_Master.pdf",
+  "total_pages": 1608,
+  "volume_page_counts": {
+    "I": 70,
+    "II": 200,
+    "III": 166,
+    "IV": 508,
+    "V": 237,
+    "VI": 319,
+    "VII": 108
+  },
+  "total_seeded_defects": 103,
+  "severity_counts": {
+    "Critical": 19,
+    "Major": 69,
+    "Minor": 11,
+    "Advisory": 4
+  },
+  "category_counts": {
+    "Technical validation (design vs code)": 19,
+    "Cross-document consistency": 39,
+    "Completeness": 13,
+    "Advisory / documentation": 5,
+    "BOQ / cost estimate": 27
+  },
+  "sample_verifiable_defects": [
+    {
+      "id": "D001",
+      "category": "Technical validation (design vs code)",
+      "severity": "Critical",
+      "title": "Horizontal curve HC-03: radius below minimum for design speed",
+      "description": "HC-03 (PI 123+520, Plain terrain, design speed 100 km/h) has R = 300 m; minimum radius for 100 km/h is 360 m. Required superelevation (8.3%) exceeds the 7.0% maximum.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 2.1 curve schedule: R = 300 m",
+          "pages_local": [
+            4
+          ],
+          "pages_abs": [
+            74
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Curve design sheet HC-03",
+          "pages_local": [
+            7
+          ],
+          "pages_abs": [
+            77
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Plan & profile sheet annotation HC-03 R=300",
+          "pages_local": [
+            19
+          ],
+          "pages_abs": [
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D002",
+      "category": "Technical validation (design vs code)",
+      "severity": "Critical",
+      "title": "Horizontal curve HC-16: radius below minimum for design speed",
+      "description": "HC-16 (PI 138+823, Rolling terrain, design speed 80 km/h) has R = 190 m; minimum radius for 80 km/h is 230 m. Required superelevation (8.4%) exceeds the 7.0% maximum.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 2.1 curve schedule: R = 190 m",
+          "pages_local": [
+            4
+          ],
+          "pages_abs": [
+            74
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Curve design sheet HC-16",
+          "pages_local": [
+            20
+          ],
+          "pages_abs": [
+            90
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Plan & profile sheet annotation HC-16 R=190",
+          "pages_local": [
+            34
+          ],
+          "pages_abs": [
+            1215
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D003",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "Horizontal curve HC-30: radius below minimum for design speed",
+      "description": "HC-30 (PI 153+674, Hilly terrain, design speed 60 km/h) has R = 100 m; minimum radius for 60 km/h is 130 m. Required superelevation (9.0%) exceeds the 7.0% maximum.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 2.1 curve schedule: R = 100 m",
+          "pages_local": [
+            4
+          ],
+          "pages_abs": [
+            74
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Curve design sheet HC-30",
+          "pages_local": [
+            34
+          ],
+          "pages_abs": [
+            104
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Plan & profile sheet annotation HC-30 R=100",
+          "pages_local": [
+            49
+          ],
+          "pages_abs": [
+            1230
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D004",
+      "category": "Technical validation (design vs code)",
+      "severity": "Critical",
+      "title": "Gradient 3.80% exceeds limiting gradient (Plain)",
+      "description": "Segment starting 122+499 (VIP-006) has a design gradient of +3.80%, above the 3.3% limiting gradient for Plain terrain.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 3.1 VIP schedule: VIP-006 grade out +3.80%",
+          "pages_local": [
+            47
+          ],
+          "pages_abs": [
+            117
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Profile annotation VIP-006",
+          "pages_local": [
+            18
+          ],
+          "pages_abs": [
+            1199
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D005",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "Gradient 4.20% exceeds limiting gradient (Rolling)",
+      "description": "Segment starting 138+109 (VIP-036) has a design gradient of -4.20%, above the 3.3% limiting gradient for Rolling terrain.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 3.1 VIP schedule: VIP-036 grade out -4.20%",
+          "pages_local": [
+            47
+          ],
+          "pages_abs": [
+            117
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Profile annotation VIP-036",
+          "pages_local": [
+            34
+          ],
+          "pages_abs": [
+            1215
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D006",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "Gradient 6.80% exceeds limiting gradient (Hilly)",
+      "description": "Segment starting 153+695 (VIP-067) has a design gradient of +6.80%, above the 6.0% limiting gradient for Hilly terrain.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 3.1 VIP schedule: VIP-067 grade out +6.80%",
+          "pages_local": [
+            48
+          ],
+          "pages_abs": [
+            118
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Profile annotation VIP-067",
+          "pages_local": [
+            49
+          ],
+          "pages_abs": [
+            1230
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D007",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "Vertical curve at VIP-005: K value below minimum (crest)",
+      "description": "VIP-005 (121+985) crest curve provided K = 52 against the minimum 74 for 100 km/h (SSD-based).",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 3.1: K = 52",
+          "pages_local": [
+            47
+          ],
+          "pages_abs": [
+            117
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Vertical curve design sheet VIP-005",
+          "pages_local": [
+            52
+          ],
+          "pages_abs": [
+            122
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D008",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "Vertical curve at VIP-032: K value below minimum (crest)",
+      "description": "VIP-032 (136+004) crest curve provided K = 21 against the minimum 33 for 80 km/h (SSD-based).",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 3.1: K = 21",
+          "pages_local": [
+            47
+          ],
+          "pages_abs": [
+            117
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Vertical curve design sheet VIP-032",
+          "pages_local": [
+            79
+          ],
+          "pages_abs": [
+            149
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D009",
+      "category": "Technical validation (design vs code)",
+      "severity": "Critical",
+      "title": "VUP-03: vertical clearance 5.0 m below 5.5 m",
+      "description": "VUP-03 at 139+120 has vertical clearance 5.0 m; minimum for vehicular underpass is 5.5 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Structure design sheet VUP-03: clearance 5.00 m",
+          "pages_local": [
+            166
+          ],
+          "pages_abs": [
+            236
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B structure list VUP-03: 5.00 m",
+          "pages_local": [
+            5,
+            74
+          ],
+          "pages_abs": [
+            275,
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D010",
+      "category": "Technical validation (design vs code)",
+      "severity": "Critical",
+      "title": "VUP-06: vertical clearance 4.8 m below 5.5 m",
+      "description": "VUP-06 at 154+515 has vertical clearance 4.8 m; minimum for vehicular underpass is 5.5 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Structure design sheet VUP-06: clearance 4.80 m",
+          "pages_local": [
+            183
+          ],
+          "pages_abs": [
+            253
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B structure list VUP-06: 4.80 m",
+          "pages_local": [
+            5,
+            88
+          ],
+          "pages_abs": [
+            275,
+            358
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D011",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "LVUP-02: vertical clearance 3.00 m below 3.5 m",
+      "description": "LVUP-02 at 136+400 provides 3.00 m clearance; minimum 3.5 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Structure design sheet LVUP-02",
+          "pages_local": [
+            165
+          ],
+          "pages_abs": [
+            235
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B structure list LVUP-02",
+          "pages_local": [
+            5,
+            73
+          ],
+          "pages_abs": [
+            275,
+            343
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D012",
+      "category": "Technical validation (design vs code)",
+      "severity": "Critical",
+      "title": "MNB-08: clear carriageway width 10.50 m below 12.00 m standard",
+      "description": "Minor bridge MNB-08 at 146+585 has 10.50 m clear width per carriageway; project standard is 12.00 m (7.0 m carriageway + 2.5 m shoulders + crash barriers).",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Structure design sheet MNB-08",
+          "pages_local": [
+            176
+          ],
+          "pages_abs": [
+            246
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B list MNB-08 width",
+          "pages_local": [
+            5,
+            82
+          ],
+          "pages_abs": [
+            275,
+            352
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "GAD MNB-08",
+          "pages_local": [
+            195
+          ],
+          "pages_abs": [
+            1376
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D013",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "CV-018: pipe culvert diameter 0.9 m below 1.2 m minimum",
+      "description": "CV-018 at 127+005 is a pipe culvert of 0.9 m diameter; minimum on NH is 1.2 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 9.1 culvert design: CV-018 0.9 m dia",
+          "pages_local": [
+            147
+          ],
+          "pages_abs": [
+            217
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B culvert list CV-018",
+          "pages_local": [
+            6,
+            18,
+            111
+          ],
+          "pages_abs": [
+            276,
+            288,
+            381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D014",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "CV-045: pipe culvert diameter 0.9 m below 1.2 m minimum",
+      "description": "CV-045 at 137+815 is a pipe culvert of 0.9 m diameter; minimum on NH is 1.2 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 9.1 culvert design: CV-045 0.9 m dia",
+          "pages_local": [
+            147
+          ],
+          "pages_abs": [
+            217
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B culvert list CV-045",
+          "pages_local": [
+            6,
+            28,
+            125
+          ],
+          "pages_abs": [
+            276,
+            298,
+            395
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D015",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "TCS-2 (cutting): median width 3.0 m below 4.5 m minimum",
+      "description": "Typical cross-section TCS-2 shows median width 3.0 m; standard is 4.5 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 4.1 typical cross sections",
+          "pages_local": [
+            144
+          ],
+          "pages_abs": [
+            214
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Typical cross-section drawing TCS-2",
+          "pages_local": [
+            9
+          ],
+          "pages_abs": [
+            1190
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D016",
+      "category": "Technical validation (design vs code)",
+      "severity": "Minor",
+      "title": "TCS-5 (built-up stretch): ROW 40 m below 60 m standard without justification",
+      "description": "TCS-5 adopts ROW 40.0 m; standard ROW for the project is 60 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 4.1 typical cross sections",
+          "pages_local": [
+            144
+          ],
+          "pages_abs": [
+            214
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B TCS table",
+          "pages_local": [
+            9
+          ],
+          "pages_abs": [
+            279
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D017",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "HC-07: superelevation 8.0% exceeds 7.0% maximum",
+      "description": "Design report adopts e = 8.0% for HC-07 (R = 1200 m).",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 2.1 e = 8.0",
+          "pages_local": [
+            4
+          ],
+          "pages_abs": [
+            74
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Curve design sheet",
+          "pages_local": [
+            11
+          ],
+          "pages_abs": [
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D018",
+      "category": "Technical validation (design vs code)",
+      "severity": "Major",
+      "title": "HC-13: transition length 40 m shorter than required 75 m",
+      "description": "Design report provides Ls = 40 m while computed minimum for V = 80 km/h, R = 300 m is 75 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 2.1 Ls = 40",
+          "pages_local": [
+            4
+          ],
+          "pages_abs": [
+            74
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Curve design sheet",
+          "pages_local": [
+            17
+          ],
+          "pages_abs": [
+            87
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D019",
+      "category": "Technical validation (design vs code)",
+      "severity": "Critical",
+      "title": "Pavement section P3: design traffic (MSA) under-computed",
+      "description": "Design report states 110.7 msa for P3; recomputing from stated CVPD, growth, VDF and LDF gives 153.8 msa. Crust (DBM 110 mm) is therefore inadequate; 130 mm required.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Table 6.2 pavement design traffic P3",
+          "pages_local": [
+            146
+          ],
+          "pages_abs": [
+            216
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Table 6.3 crust composition P3 (adopted on under-computed MSA)",
+          "pages_local": [
+            146
+          ],
+          "pages_abs": [
+            216
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D020",
+      "category": "Cross-document consistency",
+      "severity": "Critical",
+      "title": "MJB-03: chainage differs between Technical Schedule and design/drawings",
+      "description": "Schedule B lists MJB-03 at 159+315; design report and drawings place it at 159+225.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: MJB-03 at 159+315",
+          "pages_local": [
+            5,
+            50,
+            91
+          ],
+          "pages_abs": [
+            275,
+            320,
+            361
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report: MJB-03 at 159+225",
+          "pages_local": [
+            150,
+            186
+          ],
+          "pages_abs": [
+            220,
+            256
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Drawing: MJB-03 at 159+225",
+          "pages_local": [
+            55,
+            204,
+            205,
+            206
+          ],
+          "pages_abs": [
+            1236,
+            1385,
+            1386,
+            1387
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D021",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MNB-02: chainage differs between Technical Schedule and design/drawings",
+      "description": "Schedule B lists MNB-02 at 124+285; design report and drawings place it at 124+345.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: MNB-02 at 124+285",
+          "pages_local": [
+            5,
+            15,
+            63
+          ],
+          "pages_abs": [
+            275,
+            285,
+            333
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report: MNB-02 at 124+345",
+          "pages_local": [
+            150,
+            153
+          ],
+          "pages_abs": [
+            220,
+            223
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Drawing: MNB-02 at 124+345",
+          "pages_local": [
+            20,
+            168
+          ],
+          "pages_abs": [
+            1201,
+            1349
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D022",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MNB-09: chainage differs between Technical Schedule and design/drawings",
+      "description": "Schedule B lists MNB-09 at 149+030; design report and drawings place it at 148+900.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: MNB-09 at 149+030",
+          "pages_local": [
+            5,
+            39,
+            84
+          ],
+          "pages_abs": [
+            275,
+            309,
+            354
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report: MNB-09 at 148+900",
+          "pages_local": [
+            150,
+            179
+          ],
+          "pages_abs": [
+            220,
+            249
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Drawing: MNB-09 at 148+900",
+          "pages_local": [
+            44,
+            198
+          ],
+          "pages_abs": [
+            1225,
+            1379
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D023",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "VUP-04: chainage differs between Technical Schedule and design/drawings",
+      "description": "Schedule B lists VUP-04 at 141+830; design report and drawings place it at 141+875.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: VUP-04 at 141+830",
+          "pages_local": [
+            5,
+            32,
+            76
+          ],
+          "pages_abs": [
+            275,
+            302,
+            346
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report: VUP-04 at 141+875",
+          "pages_local": [
+            150,
+            169
+          ],
+          "pages_abs": [
+            220,
+            239
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Drawing: VUP-04 at 141+875",
+          "pages_local": [
+            37,
+            187
+          ],
+          "pages_abs": [
+            1218,
+            1368
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D024",
+      "category": "Cross-document consistency",
+      "severity": "Critical",
+      "title": "ROB-01: chainage differs between Technical Schedule and design/drawings",
+      "description": "Schedule B lists ROB-01 at 148+440; design report and drawings place it at 148+370.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: ROB-01 at 148+440",
+          "pages_local": [
+            5,
+            39,
+            83
+          ],
+          "pages_abs": [
+            275,
+            309,
+            353
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report: ROB-01 at 148+370",
+          "pages_local": [
+            150,
+            177
+          ],
+          "pages_abs": [
+            220,
+            247
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Drawing: ROB-01 at 148+370",
+          "pages_local": [
+            44,
+            196,
+            197
+          ],
+          "pages_abs": [
+            1225,
+            1377,
+            1378
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D025",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "CV-037: chainage differs between Technical Schedule and design/drawings",
+      "description": "Schedule B lists CV-037 at 134+695; design report and drawings place it at 134+600.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: CV-037 at 134+695",
+          "pages_local": [
+            6,
+            25,
+            121
+          ],
+          "pages_abs": [
+            276,
+            295,
+            391
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report: CV-037 at 134+600",
+          "pages_local": [
+            147
+          ],
+          "pages_abs": [
+            217
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Drawing: CV-037 at 134+600",
+          "pages_local": [
+            30
+          ],
+          "pages_abs": [
+            1211
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D026",
+      "category": "Cross-document consistency",
+      "severity": "Critical",
+      "title": "MJB-01: span arrangement / overall length differs",
+      "description": "Schedule B: 9 x 35.0 m = 315.0 m; design report and GAD: 8 x 35.0 m = 280.0 m.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: MJB-01 9 x 35.0",
+          "pages_local": [
+            5,
+            65
+          ],
+          "pages_abs": [
+            275,
+            335
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report MJB-01 8 x 35.0",
+          "pages_local": [
+            150,
+            155
+          ],
+          "pages_abs": [
+            220,
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D027",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MNB-05: span arrangement / overall length differs",
+      "description": "Schedule B: 4 x 10.0 m = 40.0 m; design report and GAD: 3 x 10.0 m = 30.0 m.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: MNB-05 4 x 10.0",
+          "pages_local": [
+            5,
+            69
+          ],
+          "pages_abs": [
+            275,
+            339
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report MNB-05 3 x 10.0",
+          "pages_local": [
+            150,
+            161
+          ],
+          "pages_abs": [
+            220,
+            231
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D028",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MNB-11: span arrangement / overall length differs",
+      "description": "Schedule B: 4 x 20.0 m = 80.0 m; design report and GAD: 3 x 20.0 m = 60.0 m.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: MNB-11 4 x 20.0",
+          "pages_local": [
+            5,
+            90
+          ],
+          "pages_abs": [
+            275,
+            360
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report MNB-11 3 x 20.0",
+          "pages_local": [
+            150,
+            185
+          ],
+          "pages_abs": [
+            220,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D029",
+      "category": "Cross-document consistency",
+      "severity": "Critical",
+      "title": "MJB-05: span arrangement / overall length differs",
+      "description": "Schedule B: 13 x 40.0 m = 520.0 m; design report and GAD: 12 x 40.0 m = 480.0 m.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B: MJB-05 13 x 40.0",
+          "pages_local": [
+            6,
+            101
+          ],
+          "pages_abs": [
+            276,
+            371
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report MJB-05 12 x 40.0",
+          "pages_local": [
+            150,
+            199
+          ],
+          "pages_abs": [
+            220,
+            269
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D030",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MNB-07: clear width differs (TS 11.0 m vs design 12.0 m)",
+      "description": "Schedule B lists width 11.0 m; design report 12.00 m.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B MNB-07 width 11.0",
+          "pages_local": [
+            5,
+            77
+          ],
+          "pages_abs": [
+            275,
+            347
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report MNB-07 12.00",
+          "pages_local": [
+            150,
+            170
+          ],
+          "pages_abs": [
+            220,
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D031",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MJB-02: clear width differs (TS 11.5 m vs design 12.0 m)",
+      "description": "Schedule B lists width 11.5 m; design report 12.00 m.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B MJB-02 width 11.5",
+          "pages_local": [
+            5,
+            81
+          ],
+          "pages_abs": [
+            275,
+            351
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report MJB-02 12.00",
+          "pages_local": [
+            150,
+            174
+          ],
+          "pages_abs": [
+            220,
+            244
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D032",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "Culvert count: Schedule B summary 118 vs 120 listed",
+      "description": "Schedule B summary states 118 culverts; the culvert list and BOQ contain 120.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B summary table",
+          "pages_local": [
+            5
+          ],
+          "pages_abs": [
+            275
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B culvert list (120 rows)",
+          "pages_local": [
+            8,
+            58,
+            162
+          ],
+          "pages_abs": [
+            278,
+            328,
+            432
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D033",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "Minor bridge count: Main Report 15 vs 14 in schedule/BOQ",
+      "description": "Main report executive summary states 15 minor bridges; the Schedule and BOQ contain 14.",
+      "locations": [
+        {
+          "vol": "I",
+          "label": "Main Report Table 1.1",
+          "pages_local": [
+            5
+          ],
+          "pages_abs": [
+            5
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B list ends at MNB-14",
+          "pages_local": [
+            5,
+            56,
+            99
+          ],
+          "pages_abs": [
+            275,
+            326,
+            369
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D034",
+      "category": "Cross-document consistency",
+      "severity": "Critical",
+      "title": "Project end chainage: Schedule A 168+850 vs Main Report 168+500",
+      "description": "Schedule A gives project length 48.850 km (168+850); main report, drawings and BOQ are for 168+500 (48.500 km).",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule A site description",
+          "pages_local": [
+            3
+          ],
+          "pages_abs": [
+            273
+          ]
+        },
+        {
+          "vol": "I",
+          "label": "Main Report Table 1.1",
+          "pages_local": [
+            1,
+            5,
+            7,
+            11
+          ],
+          "pages_abs": [
+            1,
+            5,
+            7,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D035",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "Total land to be acquired: Main Report vs Schedule A land schedule",
+      "description": "Main report quotes 121.51 ha; village-wise schedule totals 114.94 ha.",
+      "locations": [
+        {
+          "vol": "I",
+          "label": "Main report LA total",
+          "pages_local": [
+            5
+          ],
+          "pages_abs": [
+            5
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule A total",
+          "pages_local": [
+            4
+          ],
+          "pages_abs": [
+            274
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D036",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "Pavement P2: DBM thickness differs (TS vs DR)",
+      "description": "Schedule B pavement composition shows DBM 110 mm for P2; design report 130 mm.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B pavement table",
+          "pages_local": [
+            9,
+            38
+          ],
+          "pages_abs": [
+            279,
+            308
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report Table 6.3",
+          "pages_local": [
+            146
+          ],
+          "pages_abs": [
+            216
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D037",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "Design speed for rolling section: Schedule 100 km/h vs design 80 km/h",
+      "description": "Schedule D lists 100 km/h for 135+000-152+000 (rolling); design report adopts 80 km/h.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule D design speed table",
+          "pages_local": [
+            165
+          ],
+          "pages_abs": [
+            435
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report Table 1.2",
+          "pages_local": [
+            3
+          ],
+          "pages_abs": [
+            73
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D038",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "Pavement section P2 start: 135+500 (TS) vs 135+000 (DR)",
+      "description": "Schedule B starts pavement section P2 at 135+500; design report at 135+000, leaving 500 m with undefined crust.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B pavement table",
+          "pages_local": [
+            9
+          ],
+          "pages_abs": [
+            279
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report Table 6.3",
+          "pages_local": [
+            146
+          ],
+          "pages_abs": [
+            216
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D039",
+      "category": "Cross-document consistency",
+      "severity": "Minor",
+      "title": "Km 131+000-132+000 terrain: Main Report 'Rolling' vs 'Plain' elsewhere",
+      "description": "Kilometre inventory classifies the km as Rolling while design/schedules treat it as Plain.",
+      "locations": [
+        {
+          "vol": "I",
+          "label": "Main Report km inventory",
+          "pages_local": [
+            33
+          ],
+          "pages_abs": [
+            33
+          ]
+        },
+        {
+          "vol": "III",
+          "label": "Schedule B km-wise table",
+          "pages_local": [
+            22
+          ],
+          "pages_abs": [
+            292
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D040",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "Toll plaza chainage: Schedule vs drawings",
+      "description": "Schedule C: 121+175; drawings and BOQ: 120+875.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule C",
+          "pages_local": [
+            5,
+            11,
+            163
+          ],
+          "pages_abs": [
+            275,
+            281,
+            433
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Toll plaza layout",
+          "pages_local": [
+            3,
+            16,
+            163,
+            164
+          ],
+          "pages_abs": [
+            1184,
+            1197,
+            1344,
+            1345
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D041",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MJB-04: founding depth exceeds explored depth of boreholes",
+      "description": "Design adopts Pile 1.2 m dia to 31 m; boreholes explored only 25 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Design report MJB-04: founding depth 31 m",
+          "pages_local": [
+            197
+          ],
+          "pages_abs": [
+            267
+          ]
+        },
+        {
+          "vol": "IV",
+          "label": "Borehole log MJB-04",
+          "pages_local": [
+            282
+          ],
+          "pages_abs": [
+            718
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D042",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MNB-12: founding depth exceeds explored depth of boreholes",
+      "description": "Design adopts Pile 1.0 m dia to 16 m; boreholes explored only 10 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Design report MNB-12: founding depth 16 m",
+          "pages_local": [
+            189
+          ],
+          "pages_abs": [
+            259
+          ]
+        },
+        {
+          "vol": "IV",
+          "label": "Borehole log MNB-12",
+          "pages_local": [
+            272
+          ],
+          "pages_abs": [
+            708
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D043",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MJB-02: HFL differs between hydrology and design report",
+      "description": "Hydrology: 164.98 m; design report 165.83 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Design report HFL 165.83",
+          "pages_local": [
+            150,
+            174
+          ],
+          "pages_abs": [
+            220,
+            244
+          ]
+        },
+        {
+          "vol": "IV",
+          "label": "Hydrology HFL 164.98",
+          "pages_local": [
+            313
+          ],
+          "pages_abs": [
+            749
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D044",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MNB-10: HFL differs between hydrology and design report",
+      "description": "Hydrology: 219.38 m; design report 220.23 m.",
+      "locations": [
+        {
+          "vol": "II",
+          "label": "Design report HFL 220.23",
+          "pages_local": [
+            150,
+            180
+          ],
+          "pages_abs": [
+            220,
+            250
+          ]
+        },
+        {
+          "vol": "IV",
+          "label": "Hydrology HFL 219.38",
+          "pages_local": [
+            319
+          ],
+          "pages_abs": [
+            755
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D045",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "CV-012: culvert size differs between Schedule and design/BOQ",
+      "description": "Schedule B: 2 x 3.0 x 3.0; design report/BOQ: 2 x 5.0 span slab.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B CV-012: 2 x 3.0 x 3.0",
+          "pages_local": [
+            6,
+            108
+          ],
+          "pages_abs": [
+            276,
+            378
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report CV-012: 2 x 5.0 span slab",
+          "pages_local": [
+            147
+          ],
+          "pages_abs": [
+            217
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D046",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "CV-066: culvert size differs between Schedule and design/BOQ",
+      "description": "Schedule B: 2 x 3.0 x 3.0; design report/BOQ: 3 row NP4 1.2 m dia.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B CV-066: 2 x 3.0 x 3.0",
+          "pages_local": [
+            7,
+            135
+          ],
+          "pages_abs": [
+            277,
+            405
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report CV-066: 3 row NP4 1.2 m dia",
+          "pages_local": [
+            148
+          ],
+          "pages_abs": [
+            218
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D047",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "CV-101: culvert size differs between Schedule and design/BOQ",
+      "description": "Schedule B: 2 x 3.0 x 3.0; design report/BOQ: 1 x 2.0 x 2.0.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B CV-101: 2 x 3.0 x 3.0",
+          "pages_local": [
+            7,
+            153
+          ],
+          "pages_abs": [
+            277,
+            423
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report CV-101: 1 x 2.0 x 2.0",
+          "pages_local": [
+            148
+          ],
+          "pages_abs": [
+            218
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D048",
+      "category": "Cross-document consistency",
+      "severity": "Minor",
+      "title": "JN-14: junction type differs (Schedule T vs drawing X)",
+      "description": "Schedule B lists type T; junction layout drawing shows X.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B JN-14",
+          "pages_local": [
+            8
+          ],
+          "pages_abs": [
+            278
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Junction drawing JN-14",
+          "pages_local": [
+            25
+          ],
+          "pages_abs": [
+            1206
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D049",
+      "category": "Cross-document consistency",
+      "severity": "Minor",
+      "title": "JN-51: junction type differs (Schedule T vs drawing X)",
+      "description": "Schedule B lists type T; junction layout drawing shows X.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B JN-51",
+          "pages_local": [
+            8
+          ],
+          "pages_abs": [
+            278
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Junction drawing JN-51",
+          "pages_local": [
+            52
+          ],
+          "pages_abs": [
+            1233
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D050",
+      "category": "Cross-document consistency",
+      "severity": "Minor",
+      "title": "VUP-05: vertical clearance differs between Schedule and design",
+      "description": "Schedule: 6.30 m; design: 6.00 m.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B",
+          "pages_local": [
+            5,
+            78
+          ],
+          "pages_abs": [
+            275,
+            348
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report",
+          "pages_local": [
+            150,
+            171
+          ],
+          "pages_abs": [
+            220,
+            241
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D051",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MNB-04: GAD span arrangement differs from design report",
+      "description": "GAD annotation: 4 x 20.0 m; design report: 3 x 20.0 m.",
+      "locations": [
+        {
+          "vol": "VI",
+          "label": "GAD MNB-04",
+          "pages_local": [
+            173
+          ],
+          "pages_abs": [
+            1354
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report MNB-04",
+          "pages_local": [
+            150,
+            157
+          ],
+          "pages_abs": [
+            220,
+            227
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D052",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MJB-02: GAD span arrangement differs from design report",
+      "description": "GAD annotation: 12 x 30.0 m; design report: 11 x 30.0 m.",
+      "locations": [
+        {
+          "vol": "VI",
+          "label": "GAD MJB-02",
+          "pages_local": [
+            192,
+            193,
+            194
+          ],
+          "pages_abs": [
+            1373,
+            1374,
+            1375
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report MJB-02",
+          "pages_local": [
+            150,
+            174
+          ],
+          "pages_abs": [
+            220,
+            244
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D053",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "MNB-13: GAD span arrangement differs from design report",
+      "description": "GAD annotation: 4 x 25.0 m; design report: 3 x 25.0 m.",
+      "locations": [
+        {
+          "vol": "VI",
+          "label": "GAD MNB-13",
+          "pages_local": [
+            209
+          ],
+          "pages_abs": [
+            1390
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report MNB-13",
+          "pages_local": [
+            150,
+            190
+          ],
+          "pages_abs": [
+            220,
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D054",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "HC-12: radius on plan sheet differs from curve schedule",
+      "description": "Plan-profile sheet shows R = 2050 m; curve schedule: 2000 m.",
+      "locations": [
+        {
+          "vol": "VI",
+          "label": "Plan sheet R=2050",
+          "pages_local": [
+            30
+          ],
+          "pages_abs": [
+            1211
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Curve schedule R=2000",
+          "pages_local": [
+            4
+          ],
+          "pages_abs": [
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D055",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "HC-22: radius on plan sheet differs from curve schedule",
+      "description": "Plan-profile sheet shows R = 1050 m; curve schedule: 1000 m.",
+      "locations": [
+        {
+          "vol": "VI",
+          "label": "Plan sheet R=1050",
+          "pages_local": [
+            41
+          ],
+          "pages_abs": [
+            1222
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Curve schedule R=1000",
+          "pages_local": [
+            4
+          ],
+          "pages_abs": [
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D056",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "HC-33: radius on plan sheet differs from curve schedule",
+      "description": "Plan-profile sheet shows R = 210 m; curve schedule: 160 m.",
+      "locations": [
+        {
+          "vol": "VI",
+          "label": "Plan sheet R=210",
+          "pages_local": [
+            53
+          ],
+          "pages_abs": [
+            1234
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Curve schedule R=160",
+          "pages_local": [
+            4
+          ],
+          "pages_abs": [
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D057",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "VIP-020: FRL at VIP differs between profile drawing and design report",
+      "description": "Profile sheet FRL 238.284 m; design report 237.834 m.",
+      "locations": [
+        {
+          "vol": "VI",
+          "label": "Profile sheet VIP-020",
+          "pages_local": [
+            26
+          ],
+          "pages_abs": [
+            1207
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report VIP table VIP-020",
+          "pages_local": [
+            47
+          ],
+          "pages_abs": [
+            117
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D058",
+      "category": "Cross-document consistency",
+      "severity": "Major",
+      "title": "VIP-052: FRL at VIP differs between profile drawing and design report",
+      "description": "Profile sheet FRL 175.065 m; design report 174.615 m.",
+      "locations": [
+        {
+          "vol": "VI",
+          "label": "Profile sheet VIP-052",
+          "pages_local": [
+            42
+          ],
+          "pages_abs": [
+            1223
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Design report VIP table VIP-052",
+          "pages_local": [
+            47
+          ],
+          "pages_abs": [
+            117
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D059",
+      "category": "Completeness",
+      "severity": "Major",
+      "title": "MNB-06: borehole log not provided",
+      "description": "Boring plan / index lists boreholes for MNB-06 but no log is included in Volume IV.",
+      "locations": [
+        {
+          "vol": "IV",
+          "label": "Borehole index row MNB-06",
+          "pages_local": [
+            193
+          ],
+          "pages_abs": [
+            629
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D060",
+      "category": "Completeness",
+      "severity": "Critical",
+      "title": "ROB-02: borehole log not provided",
+      "description": "Boring plan / index lists boreholes for ROB-02 but no log is included in Volume IV.",
+      "locations": [
+        {
+          "vol": "IV",
+          "label": "Borehole index row ROB-02",
+          "pages_local": [
+            193
+          ],
+          "pages_abs": [
+            629
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D061",
+      "category": "Completeness",
+      "severity": "Major",
+      "title": "MNB-10: GAD not included in drawing set",
+      "description": "Schedule and design report include MNB-10 but the drawing index has no GAD for it.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B",
+          "pages_local": [
+            5,
+            40,
+            85
+          ],
+          "pages_abs": [
+            275,
+            310,
+            355
+          ]
+        },
+        {
+          "vol": "VI",
+          "label": "Drawing index entry",
+          "pages_local": [
+            6
+          ],
+          "pages_abs": [
+            1187
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D062",
+      "category": "Completeness",
+      "severity": "Major",
+      "title": "MNB-04: hydrology / waterway calculation missing",
+      "description": "No hydrology sheet for MNB-04 in Volume IV although the design report relies on it.",
+      "locations": [
+        {
+          "vol": "IV",
+          "label": "Hydrology index row",
+          "pages_local": [
+            298
+          ],
+          "pages_abs": [
+            734
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D063",
+      "category": "Completeness",
+      "severity": "Critical",
+      "title": "LVUP-02: structure missing from BOQ",
+      "description": "LVUP-02 is in Schedule B and drawings but there are no BOQ items; cost omitted.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B lists LVUP-02",
+          "pages_local": [
+            5,
+            27,
+            73
+          ],
+          "pages_abs": [
+            275,
+            297,
+            343
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "BOQ cross-check lists LVUP-02 without items",
+          "pages_local": [
+            32
+          ],
+          "pages_abs": [
+            976
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D064",
+      "category": "Completeness",
+      "severity": "Major",
+      "title": "PUP-03: structure missing from BOQ",
+      "description": "PUP-03 is in Schedule B and drawings but there are no BOQ items; cost omitted.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B lists PUP-03",
+          "pages_local": [
+            5,
+            35,
+            80
+          ],
+          "pages_abs": [
+            275,
+            305,
+            350
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "BOQ cross-check lists PUP-03 without items",
+          "pages_local": [
+            33
+          ],
+          "pages_abs": [
+            977
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D065",
+      "category": "Completeness",
+      "severity": "Major",
+      "title": "CV-088: not included in culvert design table",
+      "description": "CV-088 appears in Schedule B and BOQ but is absent from Table 9.1 of the design report.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule B",
+          "pages_local": [
+            7,
+            46,
+            146
+          ],
+          "pages_abs": [
+            277,
+            316,
+            416
+          ]
+        },
+        {
+          "vol": "II",
+          "label": "Table 9.1 jumps from CV-087 to CV-089 (CV-088 absent)",
+          "pages_local": [
+            148
+          ],
+          "pages_abs": [
+            218
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D066",
+      "category": "Completeness",
+      "severity": "Minor",
+      "title": "Subgrade sample at 147+250 missing",
+      "description": "Sampling plan requires a sample every 500 m; SS-055 at 147+250 has no test data.",
+      "locations": [
+        {
+          "vol": "IV",
+          "label": "Soil sample index",
+          "pages_local": [
+            93
+          ],
+          "pages_abs": [
+            529
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D067",
+      "category": "Completeness",
+      "severity": "Minor",
+      "title": "TC-04: 7-day count incomplete (day 7 missing)",
+      "description": "Traffic survey plan requires 7 days at each station; Day-7 sheet for TC-04 is absent.",
+      "locations": [
+        {
+          "vol": "IV",
+          "label": "Traffic survey index",
+          "pages_local": [
+            3
+          ],
+          "pages_abs": [
+            439
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D068",
+      "category": "Completeness",
+      "severity": "Major",
+      "title": "Utility shifting cost not included in cost estimate",
+      "description": "Abstract of cost carries 'To be furnished' for utility shifting although Vol VII lists 720 utilities with costs.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "Abstract of cost",
+          "pages_local": [
+            3
+          ],
+          "pages_abs": [
+            947
+          ]
+        },
+        {
+          "vol": "VII",
+          "label": "Vol VII utility cost",
+          "pages_local": [
+            104
+          ],
+          "pages_abs": [
+            1604
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D069",
+      "category": "Completeness",
+      "severity": "Major",
+      "title": "Forest / environmental clearance status not stated",
+      "description": "Vol VII clearance status table shows 'TBD'.",
+      "locations": [
+        {
+          "vol": "VII",
+          "label": "Vol VII clearance table",
+          "pages_local": [
+            3
+          ],
+          "pages_abs": [
+            1503
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D070",
+      "category": "Completeness",
+      "severity": "Minor",
+      "title": "Material source BA-17: test results blank",
+      "description": "BA-17 row has no test results.",
+      "locations": [
+        {
+          "vol": "IV",
+          "label": "Material source table",
+          "pages_local": [
+            335
+          ],
+          "pages_abs": [
+            771
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D071",
+      "category": "Completeness",
+      "severity": "Major",
+      "title": "Land plan for village Pipalpur (V-37) missing",
+      "description": "Schedule A lists V-37 but no land plan sheet is provided.",
+      "locations": [
+        {
+          "vol": "VI",
+          "label": "Drawing index entry",
+          "pages_local": [
+            6
+          ],
+          "pages_abs": [
+            1187
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D072",
+      "category": "Advisory / documentation",
+      "severity": "Advisory",
+      "title": "Approval / certification page unsigned",
+      "description": "Main report approval block has blank 'Checked by' and 'Approved by' fields.",
+      "locations": [
+        {
+          "vol": "I",
+          "label": "Main Report page iii",
+          "pages_local": [
+            2
+          ],
+          "pages_abs": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D073",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Duplicate BOQ item RW-302 (Road)",
+      "description": "Item RW-302 for Road appears twice with identical quantity (5,400.00 cum); amount Rs 2,22,80,400 double-counted.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0015",
+          "pages_local": [
+            8
+          ],
+          "pages_abs": [
+            952
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "BOQ duplicate row R0015D",
+          "pages_local": [
+            8
+          ],
+          "pages_abs": [
+            952
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D074",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Duplicate BOQ item ST-704 (VUP-02)",
+      "description": "Item ST-704 for VUP-02 appears twice with identical quantity (828.00 cum); amount Rs 78,46,956 double-counted.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0853",
+          "pages_local": [
+            26
+          ],
+          "pages_abs": [
+            970
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "BOQ duplicate row R0853D",
+          "pages_local": [
+            26
+          ],
+          "pages_abs": [
+            970
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D075",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Duplicate BOQ item ST-703 (CV-050)",
+      "description": "Item ST-703 for CV-050 appears twice with identical quantity (433.68 cum); amount Rs 37,37,021 double-counted.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0314",
+          "pages_local": [
+            13
+          ],
+          "pages_abs": [
+            957
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "BOQ duplicate row R0314D",
+          "pages_local": [
+            13
+          ],
+          "pages_abs": [
+            957
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D076",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Unit mismatch BOQ vs rate analysis: RW-303 (Road)",
+      "description": "BOQ unit 'cum' vs rate analysis unit 'sqm'.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0016 unit cum",
+          "pages_local": [
+            8
+          ],
+          "pages_abs": [
+            952
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "Rate analysis RW-303",
+          "pages_local": [
+            203
+          ],
+          "pages_abs": [
+            1147
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D077",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Unit mismatch BOQ vs rate analysis: ST-713 (MJB-04)",
+      "description": "BOQ unit 'cum' vs rate analysis unit 'sqm'.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R1142 unit cum",
+          "pages_local": [
+            24
+          ],
+          "pages_abs": [
+            968
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "Rate analysis ST-713",
+          "pages_local": [
+            222
+          ],
+          "pages_abs": [
+            1166
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D078",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Rate mismatch BOQ vs rate analysis: RW-401 (Road)",
+      "description": "BOQ rate Rs 2,055 vs analysed rate Rs 1,939.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0008",
+          "pages_local": [
+            6
+          ],
+          "pages_abs": [
+            950
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "Rate analysis RW-401",
+          "pages_local": [
+            195
+          ],
+          "pages_abs": [
+            1139
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D079",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Rate mismatch BOQ vs rate analysis: ST-705 (MJB-03)",
+      "description": "BOQ rate Rs 10,060 vs analysed rate Rs 10,590.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R1045",
+          "pages_local": [
+            24
+          ],
+          "pages_abs": [
+            968
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "Rate analysis ST-705",
+          "pages_local": [
+            214
+          ],
+          "pages_abs": [
+            1158
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D080",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Rate mismatch BOQ vs rate analysis: RW-502 (Road)",
+      "description": "BOQ rate Rs 9,067 vs analysed rate Rs 9,445.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0012",
+          "pages_local": [
+            7
+          ],
+          "pages_abs": [
+            951
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "Rate analysis RW-502",
+          "pages_local": [
+            199
+          ],
+          "pages_abs": [
+            1143
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D081",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "BOQ quantity differs from take-off: RW-202",
+      "description": "BOQ qty 1,343,318.93 cum vs km-wise take-off total 1,199,391.90.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0006",
+          "pages_local": [
+            5
+          ],
+          "pages_abs": [
+            949
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "Take-off total RW-202",
+          "pages_local": [
+            35
+          ],
+          "pages_abs": [
+            979
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D082",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "BOQ quantity differs from take-off: RW-402",
+      "description": "BOQ qty 314,280.00 cum vs km-wise take-off total 291,000.00.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0009",
+          "pages_local": [
+            6
+          ],
+          "pages_abs": [
+            950
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "Take-off total RW-402",
+          "pages_local": [
+            35
+          ],
+          "pages_abs": [
+            979
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D083",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "BOQ quantity differs from take-off: RW-503",
+      "description": "BOQ qty 34,279.80 cum vs km-wise take-off total 36,860.00.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0013",
+          "pages_local": [
+            7
+          ],
+          "pages_abs": [
+            951
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "Take-off total RW-503",
+          "pages_local": [
+            35
+          ],
+          "pages_abs": [
+            979
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D084",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Arithmetic error: amount != qty x rate (R0011, RW-501)",
+      "description": "1,843,000.00 x 27 = 4,97,61,000, but BOQ shows 4,99,11,000.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0011 amount 4,99,11,000",
+          "pages_local": [
+            7
+          ],
+          "pages_abs": [
+            951
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D085",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Arithmetic error: amount != qty x rate (R0249, ST-706)",
+      "description": "16.39 x 77,943 = 12,77,486, but BOQ shows 10,47,486.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0249 amount 10,47,486",
+          "pages_local": [
+            12
+          ],
+          "pages_abs": [
+            956
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D086",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Arithmetic error: amount != qty x rate (R0530, ST-716)",
+      "description": "108.00 x 7,713 = 8,33,004, but BOQ shows 9,20,504.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0530 amount 9,20,504",
+          "pages_local": [
+            17
+          ],
+          "pages_abs": [
+            961
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D087",
+      "category": "BOQ / cost estimate",
+      "severity": "Critical",
+      "title": "Arithmetic error: amount != qty x rate (R0747, ST-704)",
+      "description": "198.40 x 9,477 = 18,80,237, but BOQ shows 23,00,237.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0747 amount 23,00,237",
+          "pages_local": [
+            21
+          ],
+          "pages_abs": [
+            965
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D088",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Arithmetic error: amount != qty x rate (R0823, ST-712)",
+      "description": "225.00 x 21,044 = 47,34,900, but BOQ shows 46,70,900.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0823 amount 46,70,900",
+          "pages_local": [
+            26
+          ],
+          "pages_abs": [
+            970
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D089",
+      "category": "BOQ / cost estimate",
+      "severity": "Critical",
+      "title": "Arithmetic error: amount != qty x rate (R0911, ST-715)",
+      "description": "3,300.00 x 8,527 = 2,81,39,100, but BOQ shows 2,84,49,100.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R0911 amount 2,84,49,100",
+          "pages_local": [
+            22
+          ],
+          "pages_abs": [
+            966
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D090",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Arithmetic error: amount != qty x rate (R1006, ST-714)",
+      "description": "92.00 x 6,976 = 6,41,792, but BOQ shows 6,96,792.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R1006 amount 6,96,792",
+          "pages_local": [
+            27
+          ],
+          "pages_abs": [
+            971
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D091",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Arithmetic error: amount != qty x rate (R1085, ST-719)",
+      "description": "67.20 x 9,348 = 6,28,186, but BOQ shows 4,48,186.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "BOQ row R1085 amount 4,48,186",
+          "pages_local": [
+            23
+          ],
+          "pages_abs": [
+            967
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D092",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Chapter subtotal CH-3 does not equal sum of items",
+      "description": "Printed subtotal 1,25,52,72,710; sum of items 1,25,48,09,460 (diff 4,63,250).",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "Subtotal CH-3",
+          "pages_local": [
+            6
+          ],
+          "pages_abs": [
+            950
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D093",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Chapter subtotal CH-6 does not equal sum of items",
+      "description": "Printed subtotal 55,54,07,681; sum of items 55,66,95,081 (diff -12,87,400).",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "Subtotal CH-6",
+          "pages_local": [
+            20
+          ],
+          "pages_abs": [
+            964
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D094",
+      "category": "BOQ / cost estimate",
+      "severity": "Critical",
+      "title": "Chapter subtotal CH-8 does not equal sum of items",
+      "description": "Printed subtotal 1,06,11,93,007; sum of items 1,05,62,72,007 (diff 49,21,000).",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "Subtotal CH-8",
+          "pages_local": [
+            25
+          ],
+          "pages_abs": [
+            969
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D095",
+      "category": "BOQ / cost estimate",
+      "severity": "Critical",
+      "title": "Abstract of cost: civil cost differs from sum of chapter totals",
+      "description": "Abstract shows 8,22,56,00,906; chapters sum to 8,22,32,30,906.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "Abstract of cost line A",
+          "pages_local": [
+            3
+          ],
+          "pages_abs": [
+            947
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D096",
+      "category": "BOQ / cost estimate",
+      "severity": "Major",
+      "title": "Contingency stated as 3% but computed at 2%",
+      "description": "Abstract line B states 3.0% but the amount equals 2.0% of civil cost.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "Abstract of cost line B",
+          "pages_local": [
+            3
+          ],
+          "pages_abs": [
+            947
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D097",
+      "category": "BOQ / cost estimate",
+      "severity": "Minor",
+      "title": "Escalation computed for 6 months instead of stated 12 months",
+      "description": "Line shows escalation @5% p.a. for 1 year but amount equals half-year escalation.",
+      "locations": [
+        {
+          "vol": "V",
+          "label": "Abstract of cost",
+          "pages_local": [
+            3
+          ],
+          "pages_abs": [
+            947
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D098",
+      "category": "BOQ / cost estimate",
+      "severity": "Critical",
+      "title": "Total project cost: Main Report differs from Abstract of Cost",
+      "description": "Main report Table 1.1 TPC does not equal the total in Volume V.",
+      "locations": [
+        {
+          "vol": "I",
+          "label": "Main Report Table 1.1",
+          "pages_local": [
+            5
+          ],
+          "pages_abs": [
+            5
+          ]
+        },
+        {
+          "vol": "V",
+          "label": "Abstract of Cost",
+          "pages_local": [
+            3
+          ],
+          "pages_abs": [
+            947
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D099",
+      "category": "BOQ / cost estimate",
+      "severity": "Minor",
+      "title": "Cost per km misstated in Main Report",
+      "description": "Cost per km in the Main Report is not TPC / length.",
+      "locations": [
+        {
+          "vol": "I",
+          "label": "Main Report Table 1.1",
+          "pages_local": [
+            5
+          ],
+          "pages_abs": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D100",
+      "category": "Advisory / documentation",
+      "severity": "Advisory",
+      "title": "Superseded code edition cited (IRC:37-2012)",
+      "description": "Main report cites IRC:37-2012 for flexible pavement design; the 2018 edition supersedes it.",
+      "locations": [
+        {
+          "vol": "I",
+          "label": "Main Report Ch.6",
+          "pages_local": [
+            11
+          ],
+          "pages_abs": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D101",
+      "category": "Advisory / documentation",
+      "severity": "Advisory",
+      "title": "Superseded code edition cited (IRC:SP:84-2009)",
+      "description": "Schedule D cites IRC:SP:84-2009; later revision applies.",
+      "locations": [
+        {
+          "vol": "III",
+          "label": "Schedule D",
+          "pages_local": [
+            165
+          ],
+          "pages_abs": [
+            435
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D102",
+      "category": "Advisory / documentation",
+      "severity": "Advisory",
+      "title": "Submission date precedes survey dates",
+      "description": "Report dated 14-Jun-2026 but investigations were done Aug-Oct 2026.",
+      "locations": [
+        {
+          "vol": "I",
+          "label": "Main Report cover",
+          "pages_local": [
+            1
+          ],
+          "pages_abs": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D103",
+      "category": "Advisory / documentation",
+      "severity": "Minor",
+      "title": "Project / highway number inconsistent (NH-48F vs NH-48E)",
+      "description": "Volume IV cover shows NH-48F; other volumes NH-48E.",
+      "locations": [
+        {
+          "vol": "IV",
+          "label": "Vol IV cover",
+          "pages_local": [
+            1
+          ],
+          "pages_abs": [
+            437
+          ]
+        },
+        {
+          "vol": "I",
+          "label": "Vol I cover",
+          "pages_local": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "pages_abs": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}

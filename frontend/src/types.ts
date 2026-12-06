@@ -31,7 +31,7 @@ export interface Event { id: string; at: string; actor: string; action: string; 
 export interface Geometry { type: string; coordinates: unknown }
 export interface GeoFeature { type: 'Feature'; geometry: Geometry | null; properties: Record<string, unknown> | null }
 export interface Project extends ProjectCard {
-  tasks: Task[]; photos: Photo[]; manifest?: string[]; assets?: Asset[]; checks?: Check[]; sources?: Source[]; active?: string[];
+  viewer?: string; tasks: Task[]; photos: Photo[]; manifest?: string[]; assets?: Asset[]; checks?: Check[]; sources?: Source[]; active?: string[];
   observations?: Observation[]; revisions?: Revision[]; geojson?: {type: 'FeatureCollection'; features: GeoFeature[]};
   audit_summary?: { checks: number; completed: number; current: number; awaiting: number; affected_assets: string[] }
   boq_coverage?: { received: number; evaluated: number; passed: number; failed: number; insufficient: number; active: boolean }

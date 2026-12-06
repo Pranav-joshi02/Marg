@@ -1,0 +1,84 @@
+{
+  "evaluator_package": "NHAI Innovation Hackathon 8.0 - MARG Sample Verification Dataset",
+  "revision_1_expected": {
+    "sources_uploaded": 8,
+    "discrepancies": [
+      {
+        "asset": "design:B-07",
+        "rule": "SPAN",
+        "title": "Schedule span reconciliation",
+        "severity": "Major",
+        "outcome": "fail",
+        "schedule_value": "30 m",
+        "drawing_value": "25 m",
+        "expected_trace": "|30 − 25| = 5 m. Tolerance 0.10 m."
+      },
+      {
+        "asset": "design:C-12",
+        "rule": "WIDTH",
+        "title": "Schedule width reconciliation",
+        "severity": "Major",
+        "outcome": "fail",
+        "schedule_value": "8.0 m",
+        "drawing_value": "7.6 m",
+        "expected_trace": "|8.0 − 7.6| = 0.4 m. Tolerance 0.10 m."
+      },
+      {
+        "asset": "design:E-02",
+        "rule": "BOQ",
+        "title": "BOQ line amount",
+        "severity": "Major",
+        "outcome": "fail",
+        "quantity": "130",
+        "rate": "4500",
+        "declared_amount": "570000",
+        "expected_trace": "130 × 4500 = 585000. Declared 570000. Absolute difference 15000, tolerance 0.01."
+      }
+    ],
+    "passes": [
+      {
+        "asset": "design:B-08",
+        "rule": "SPAN",
+        "outcome": "pass",
+        "expected_trace": "|24 − 24| = 0 m. Tolerance 0.10 m."
+      },
+      {
+        "asset": "design:E-01",
+        "rule": "BOQ",
+        "outcome": "pass",
+        "expected_trace": "1270 × 250 = 317500. Declared 317500. Absolute difference 0, tolerance 0.01."
+      },
+      {
+        "asset": "unspecified:E-04",
+        "rule": "BOQ",
+        "outcome": "pass",
+        "note": "Verifies Indian 2,2,3 digit grouping (1,25,000 × 10 = 12,50,000)."
+      }
+    ],
+    "abstentions": [
+      {
+        "asset": "design:B-14",
+        "rule": "SPAN",
+        "outcome": "insufficient_evidence",
+        "note": "B-14 exists in schedule (36 m) but is omitted from 02_gad_bridge_register.csv; MARG abstains rather than emitting a false pass."
+      }
+    ]
+  },
+  "revision_2_expected_after_replacing_gad": {
+    "replaced_file": "02_gad_bridge_register.csv",
+    "replacement_file": "03_revised_gad_register.csv",
+    "b07_span_recheck_outcome": "pass",
+    "b07_observation_state": "current=False, revalidation='pass', can_resolve=True",
+    "historical_trace_preserved": true
+  },
+  "crossing_u04_commercial_preview": {
+    "baseline_dimensions_m": [20, 6, 1],
+    "baseline_volume_m3": "120",
+    "boq_rate_inr_per_m3": "8000",
+    "baseline_cost_inr": "960000",
+    "draft_dimensions_m": ["20", "6", "1.2"],
+    "draft_volume_m3": "144",
+    "draft_cost_inr": "1152000",
+    "cost_delta_inr": "192000"
+  }
+}

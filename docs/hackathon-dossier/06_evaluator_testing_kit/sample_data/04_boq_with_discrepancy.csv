@@ -1,0 +1,5 @@
+item_id,description,unit,currency,quantity,rate,amount
+E-01,Clearing and grubbing earthworks,m3,INR,1270,250,317500
+E-02,M35 structural concrete superstructure,m3,INR,130,4500,570000
+E-03,NP4 RCC Hume drainage pipe 1200mm,m,INR,700,420,294000
+E-04,Subgrade granular sub-base (Indian grouping test),m3,INR,"1,25,000",10,"12,50,000"

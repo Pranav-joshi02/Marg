@@ -169,7 +169,7 @@ function ProjectList({ cards, refresh, field }: { cards: ProjectCard[]; refresh:
   </main>
 }
 
-type ShellProps = { cards: ProjectCard[]; user: string; signOut?: () => Promise<void> }
+type ShellProps = { cards: ProjectCard[]; user: string; signOut?: () => Promise<void>; onUnauthorized: () => void }
 
 function Shell(props: ShellProps) {
   const { id, view = 'overview' } = useParams()
@@ -177,7 +177,7 @@ function Shell(props: ShellProps) {
   return <ProjectShell key={`${id}:${summary}`} {...props} summary={summary} />
 }
 
-function ProjectShell({ cards, user, signOut, summary }: ShellProps & { summary: boolean }) {
+function ProjectShell({ cards, user, signOut, onUnauthorized, summary }: ShellProps & { summary: boolean }) {
   const { id, view = 'overview' } = useParams()
   const [project, setProject] = useState<Project | null>(null)
   const [error, setError] = useState('')
@@ -191,12 +191,13 @@ function ProjectShell({ cards, user, signOut, summary }: ShellProps & { summary:
       const result = await request<Project>(`/projects/${id}${summary ? '?summary=true' : ''}`)
       setProject(result); setError('')
     } catch (cause) {
+      if (cause instanceof ApiError && cause.status === 401) { onUnauthorized(); return }
       if (cause instanceof ApiError) { setProject(null); setError(cause.message); return }
       const offline = (await cachedTasks(user).catch(() => [])).find(item => item.project.id === id)
       if (offline) { setProject({ ...offline.project, tasks: offline.tasks, photos: [] }); setError('Offline. Showing the last saved task list.'); return }
       setError(cause instanceof Error ? cause.message : String(cause))
     }
-  }, [id, user, summary])
+  }, [id, user, onUnauthorized, summary])
   useEffect(() => { void reload() }, [reload])
   useEffect(() => {
     const interval = window.setInterval(() => { if (navigator.onLine && !document.hidden) void reload() }, 30000)
@@ -204,7 +205,9 @@ function ProjectShell({ cards, user, signOut, summary }: ShellProps & { summary:
     window.addEventListener('online', reload)
     return () => { window.clearInterval(interval); window.removeEventListener('online', reload); if (channel) void supabase?.removeChannel(channel) }
   }, [id, reload])
-  if (!project || project.id !== id) return <div className="loading"><Brand />{error ? <><Empty>{error}</Empty><Button onClick={() => void reload()}>Retry</Button></> : <Empty>Loading workspace…</Empty>}</div>
+  const fallbackProject = id === '00000000-0000-4000-8000-000000000001' && cards.length ? (cards.find(card => card.demo) || cards[0]) : undefined
+  if (error && fallbackProject) return <Navigate to={`/projects/${fallbackProject.id}/${fallbackProject.role === 'field' ? 'field' : view}`} replace />
+  if (!project || project.id !== id) return <div className="loading"><Brand />{error ? <><Empty>{error}</Empty><div className="page-actions"><Button onClick={() => void reload()}>Retry</Button><Button asChild><Link to={view === 'field' ? '/field' : '/projects'}>All workspaces</Link></Button></div></> : <Empty>Loading workspace…</Empty>}</div>
   const fieldOnly = project.role === 'field'
   if (fieldOnly && view !== 'field') return <Navigate to={`${path}/field`} replace />
   const props: WorkspaceProps = { project, path, reload, reduced, user }
@@ -279,12 +282,18 @@ function ConsoleRoutes() {
     await clearOffline().catch(() => {})
     await auth.signOut()
   } : undefined
+  const onUnauthorized = useCallback(() => {
+    if (supabase && session) void supabase.auth.signOut().catch(() => {})
+    setSession(null)
+    setNeedsLogin(true)
+    setError('')
+  }, [session])
   const list = (field: boolean) => error ? <div className="loading"><Brand /><Empty>{error}</Empty><div className="page-actions"><Button variant="primary" onClick={() => void refresh()}>Retry</Button>{signOut && <Button onClick={() => void signOut()}>Sign out</Button>}<Button asChild><Link to="/">Back to home</Link></Button></div></div>
     : !loaded ? <div className="loading"><Brand /><Empty>Loading projects…</Empty></div> : <ProjectList cards={cards} refresh={refresh} field={field} />
   return <Routes>
     <RouterRoute path="/projects" element={list(false)} />
     <RouterRoute path="/field" element={list(true)} />
-    <RouterRoute path="/projects/:id/:view?" element={<Shell cards={cards} user={user} signOut={signOut} />} />
+    <RouterRoute path="/projects/:id/:view?" element={<Shell cards={cards} user={user} signOut={signOut} onUnauthorized={onUnauthorized} />} />
     <RouterRoute path="*" element={<Navigate to="/projects" replace />} />
   </Routes>
 }

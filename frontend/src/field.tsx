@@ -1,11 +1,12 @@
-import { Camera, CloudUpload, Crosshair, Image as ImageIcon, Plus } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { Camera, CloudUpload, Crosshair, Image as ImageIcon, Plus, QrCode } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Badge, date, editor, Empty, readable, useAction, type WorkspaceProps } from './app'
 import { bannerSurface, ProjectBannerArt } from './components/project-banner'
 import { Button } from './components/ui/button'
 import { post, raw, request } from './lib/api'
 import { cacheTaskList, discard, queue, queued, sendCapture, type Capture } from './lib/offline'
+import { qrMatrix } from './lib/qr'
 import type { Photo, ProjectCard } from './types'
 
 function ImagePreview({ path, photo }: { path: string; photo: Photo }) {
@@ -34,11 +35,19 @@ export function FieldWorkspace({ project, path, reload, user }: WorkspaceProps) 
   const [file, setFile] = useState<File>()
   const [preview, setPreview] = useState('')
   const [sending, setSending] = useState(false)
+  const [showQr, setShowQr] = useState(false)
   const sendingRef = useRef(false)
   const action = useAction()
   const syncAction = useAction()
   const isEditor = editor(project)
+  const viewer = project.viewer || user
   const task = project.tasks.find(task => task.id === params.get('task')) || project.tasks[0]
+  const mobileUrl = typeof window === 'undefined' ? '' : `${window.location.origin}${path}/field${task ? `?task=${encodeURIComponent(task.id)}` : ''}`
+  const qr = useMemo(() => {
+    if (!showQr || !mobileUrl) return null
+    try { return qrMatrix(mobileUrl) }
+    catch { return null }
+  }, [showQr, mobileUrl])
 
   const refreshQueue = useCallback(async () => { setOutbox(await queued(user, project.id)) }, [project.id, user])
   const sync = async () => {
@@ -70,9 +79,9 @@ export function FieldWorkspace({ project, path, reload, user }: WorkspaceProps) 
     if (!navigator.onLine) return
     const card: ProjectCard = { id: project.id, name: project.name, package: project.package, highway: project.highway,
       demo: project.demo, revision: project.revision, role: project.role, created_at: project.created_at, banner: project.banner }
-    void cacheTaskList({ id: `${user}/${project.id}`, user, project: card, tasks: project.tasks.filter(item => item.assignee === user)
+    void cacheTaskList({ id: `${user}/${project.id}`, user, project: card, tasks: project.tasks.filter(item => item.assignee === viewer)
       .map(item => ({ ...item, target: null, notes: '' })) }).catch(() => {})
-  }, [project, user])
+  }, [project, user, viewer])
   useEffect(() => {
     const url = file ? URL.createObjectURL(file) : ''
     setPreview(url)
@@ -125,15 +134,31 @@ export function FieldWorkspace({ project, path, reload, user }: WorkspaceProps) 
           <Badge tone={online ? 'parsed' : 'advisory'}>{online ? 'Online' : 'Offline'}</Badge>
           <span>{project.tasks.length} visible assignments</span>
         </div>
-        {isEditor && online && <div className="page-actions"><Button variant="primary" onClick={() => setAssigning(!assigning)}><Plus size={16} /> Assign task</Button></div>}
+        <div className="page-actions">
+          {isEditor && online && <Button variant="primary" onClick={() => setAssigning(!assigning)}><Plus size={16} /> Assign task</Button>}
+          <Button type="button" onClick={() => setShowQr(value => !value)}><QrCode size={16} /> {showQr ? 'Hide phone QR' : 'Phone capture QR'}</Button>
+        </div>
       </div>
       <div className="project-hero-art" style={{ background: bannerSurface(project.id, project.banner) }}>
         <ProjectBannerArt projectId={project.id} banner={project.banner} alt={`${project.name} decorative field banner`} />
       </div>
     </section>
+    {showQr && qr && <section className="panel panel-footer field-qr-card" aria-label="Workspace mobile capture QR">
+      <div className="field-qr-box" aria-hidden="true">
+        <svg viewBox={`0 0 ${qr.length + 8} ${qr.length + 8}`} width="164" height="164" shapeRendering="crispEdges">
+          <rect width={qr.length + 8} height={qr.length + 8} fill="#ffffff" />
+          {qr.flatMap((row, r) => row.map((on, c) => on ? <rect key={`${r}-${c}`} x={c + 4} y={r + 4} width="1" height="1" fill="#10263f" /> : null))}
+        </svg>
+      </div>
+      <div>
+        <h2>Scan to capture on phone ({project.name})</h2>
+        <p>{task ? `Opens assigned task “${task.title}” directly on mobile camera view.` : `Opens field capture for workspace ${project.name}.`}</p>
+        <code>{mobileUrl}</code>
+      </div>
+    </section>}
     {action.notice}
     {assigning && <form className="panel form-grid" onSubmit={assign}><label>Task title<input name="title" defaultValue={params.get('title') || ''} required minLength={3} /></label>
-      <label>Assignee<select name="assignee">{Object.entries(project.members || {}).filter(([, role]) => ['owner', 'officer', 'field'].includes(role)).map(([member, role]) => <option value={member} key={member}>{member === user ? 'Me' : member} · {role}</option>)}</select></label>
+      <label>Assignee<select name="assignee">{Object.entries(project.members || {}).filter(([, role]) => ['owner', 'officer', 'field'].includes(role)).map(([member, role]) => <option value={member} key={member}>{member === viewer ? 'Me' : member} · {role}</option>)}</select></label>
       <label>Asset<select name="asset" defaultValue={params.get('asset') || ''}><option value="">Unlinked</option>{project.assets?.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
       <label>Geofence radius (m)<input name="radius" type="number" defaultValue={100} min={5} max={5000} required /></label>
       <label>Target latitude<input name="latitude" type="number" min={-90} max={90} step="any" /></label><label>Target longitude<input name="longitude" type="number" min={-180} max={180} step="any" /></label>
@@ -148,7 +173,7 @@ export function FieldWorkspace({ project, path, reload, user }: WorkspaceProps) 
       <div className="panel-footer"><p>{task.target ? `Target ${task.target[1].toFixed(5)}, ${task.target[0].toFixed(5)} · ${task.radius} m radius` : 'Target coordinates unavailable in this view.'}</p>
         {task.observation && project.role !== 'field' && <p><Link to={`${path}/observations?finding=${encodeURIComponent(task.observation)}`}>View linked finding</Link></p>}
         {task.crossing && project.role !== 'field' && <p><Link to={`${path}/crossings?crossing=${encodeURIComponent(task.crossing)}`}>View linked crossing dossier</Link></p>}</div>
-      {task.assignee === user && task.state !== 'verified' && <form key={task.id} className="panel-footer field-form" onSubmit={capture}>
+      {task.assignee === viewer && task.state !== 'verified' && <form key={task.id} className="panel-footer field-form" onSubmit={capture}>
         <div className="between"><h3>Capture photo</h3><Button type="button" onClick={locate}><Crosshair size={16} /> Get location</Button></div>
         {locationMessage && <p role="status">{locationMessage}</p>}
         <label className="drop"><Camera size={22} /><strong>{file?.name || 'Take or select a photo'}</strong><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" required onChange={event => setFile(event.target.files?.[0])} /></label>
@@ -157,7 +182,7 @@ export function FieldWorkspace({ project, path, reload, user }: WorkspaceProps) 
         <label className="inline-label"><input type="checkbox" required />I consent to submit this photo and any acquired location for project review.</label>
         <Button variant="primary" disabled={action.busy || !file}><CloudUpload size={16} /> {online ? 'Queue and sync' : 'Save to outbox'}</Button>
       </form>}
-    </> : <Empty>Select an assignment to capture evidence.</Empty>}</section></div>
+    </> : <Empty>{project.tasks.length ? 'Select an assignment to capture evidence.' : isEditor ? 'No field assignments exist in this workspace yet. Select “Assign task” above to create one and enable photo capture.' : 'No field assignments are currently assigned to your account in this workspace.'}</Empty>}</section></div>
     <section className="panel"><div className="panel-heading between"><div><h2>Sync outbox</h2><p>{outbox.length} queued on this device · 12 photos / 48 MiB limit</p></div><Button onClick={() => void sync()} disabled={sending || !online || !outbox.length}><CloudUpload size={16} />{sending ? 'Syncing…' : 'Sync now'}</Button></div>
       {syncAction.notice}{outbox.length > 0 && <ul className="timeline panel-footer">{outbox.map(item => <li key={item.id}><strong>{item.file.name}</strong><small>{date(item.captured)} · Awaiting acknowledgement</small><Button disabled={sending} onClick={() => void action.run(async () => { if (window.confirm('Discard this queued photo?')) { await discard(item.id); await refreshQueue() } })}>Discard</Button></li>)}</ul>}</section>
     <section className="panel"><div className="panel-heading"><h2>Submitted photos</h2><p>Server acknowledgements and officer review</p></div>

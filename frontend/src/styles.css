@@ -169,6 +169,9 @@ legend { padding: 0 5px; color: #274359; }
 .inline-form input:not([type=checkbox]), .inline-form select { width: auto; max-width: 100%; }
 .photo-preview { width: min(100%, 460px); max-height: 350px; object-fit: contain; }
 .photo-preview img { max-height: 350px; object-fit: contain; }
+.field-qr-card { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.field-qr-card code { display: block; margin-top: 6px; word-break: break-all; font-size: 12px; color: var(--muted); }
+.field-qr-box { padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; flex-shrink: 0; }
 .portfolio, .login, .loading { width: min(1140px, 100%); margin: auto; padding: 26px 20px; }
 .portfolio .brand, .login .brand { margin-bottom: 27px; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }

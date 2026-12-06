@@ -340,10 +340,12 @@ def public_photo(photo):
 
 @app.get(V1 + '/projects/{project_id}')
 def overview(project_id: str, user: Actor, summary: bool = False):
+    if project_id == DEMO_ID and not repo.pg and os.getenv('MARG_SEED_DEMO', '1') == '1':
+        seed_demo(user)
     project = authorize(repo.read(project_id), user)
     tasks = [task for task in project['tasks'] if task['assignee'] == user or project['members'][user] in EDITOR]
     photos = [public_photo(photo) for photo in project['photos'] if any(task['id'] == photo['task'] for task in tasks)]
-    result = {**project_card(project, user), 'tasks': tasks, 'photos': photos}
+    result = {**project_card(project, user), 'viewer': user, 'tasks': tasks, 'photos': photos}
     if project['members'][user] == 'field':
         return result
     sources = [public_source(s) for s in project['sources']]

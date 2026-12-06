@@ -1,0 +1,5 @@
+asset_id,asset_type,chainage,chainage_system,span_m,width_m,latitude,longitude,inspection_note
+B-07,Bridge,12+400,design,30,12.5,18.612,73.792,Approach settlement noted
+B-08,Bridge,18+200,design,24,10.5,18.646,73.768,Joint detail verified
+C-12,Culvert,25+550,design,8,8.0,18.675,73.729,Drainage outlet to inspect
+B-14,Bridge,33+700,design,36,13.0,18.718,73.682,Drawing awaited from consultant
