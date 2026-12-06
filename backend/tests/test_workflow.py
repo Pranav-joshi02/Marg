@@ -875,6 +875,9 @@ def test_ocr_fields_require_labels_parseable_values_and_confidence():
     assert ocr_field_candidate('25 m', evidence) is None
     assert ocr_field_candidate('Clear span: 2S m', evidence) is None
     assert ocr_field_candidate('Clear span: 25 m', dict(evidence, ocr_confidence=62)) is None
+    assert ocr_field_candidate('Ch. 12+500', evidence) == ('chainage', '12+500')
+    assert ocr_field_candidate('Clear span 25 m', evidence) == ('clear_span', '25 m')
+    assert ocr_field_candidate('Radius 600 m', evidence) == ('radius_m', '600 m')
 
 
 def test_ocr_timeout_keeps_neighboring_pages_and_original_page_numbers(monkeypatch):
@@ -997,3 +1000,39 @@ def test_pdf_ocr_budget_spans_checkpoints_and_marks_deferred_pages(tmp_path, mon
     assert source['coverage']['inspected'] == 121
     assert source['coverage']['ocr_pages_deferred'] == 113
     assert any(b['field'] == 'OCR deferred' and b['locator'] == 'Page 121' for b in source['blocks'])
+
+
+def test_vector_stream_limit_falls_back_to_ocr_and_prioritizes_blank_pages(monkeypatch):
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.errors import LimitReachedError
+    from marg import extraction, pdf_layout
+
+    monkeypatch.setenv('MARG_ENABLE_OCR', '1')
+    monkeypatch.setattr(pdf_layout, 'previews', lambda data, last, *, first=1: iter([None] * (last - first + 1)))
+
+    def fake_layout(page):
+        idx = getattr(page, '_test_idx', 0)
+        if idx == 2:
+            raise LimitReachedError('Reached maximum number of tokens per stream.')
+        return ('Rich native CAD text ' * 5, [], [[0.1, 0.1, 0.4, 0.4]])
+
+    monkeypatch.setattr(pdf_layout, 'inspect_layout', fake_layout)
+    monkeypatch.setattr(extraction, 'ocr', lambda data, suffix: [('Chainage: 12+500', 'Page 1 OCR', {'bbox': [0, 0, 1, 1], 'ocr_confidence': 95.0})])
+
+    writer = PdfWriter()
+    for _ in range(3):
+        writer.add_blank_page(100, 100)
+    stream = BytesIO()
+    writer.write(stream)
+    pdf = PdfReader(BytesIO(stream.getvalue()))
+    for idx, page in enumerate(pdf.pages):
+        page._test_idx = idx
+
+    source = dict(id='s', name='cad.pdf', role='report', status='parsed', blocks=[], records=[], diagnostics=[])
+    extraction.extract_pdf(source, stream.getvalue(), pdf=pdf, ocr_budget=1)
+
+    assert source['coverage']['inspected'] == 3
+    assert source['coverage']['ocr_pages_selected'] == 1
+    assert source['coverage']['ocr_pages_deferred'] == 2
+    assert any(b['field'] == 'vector stream limit reached' and b['locator'] == 'Page 3' for b in source['blocks'])
+    assert any(b['field'] == 'chainage' and b['locator'] == 'Page 3 OCR' and b['raw'] == '12+500' for b in source['blocks'])
