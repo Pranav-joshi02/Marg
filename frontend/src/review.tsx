@@ -148,7 +148,7 @@ export function Documents({ project, path, reload }: WorkspaceProps) {
 
   return <><Page title="Documents" subtitle="Register originals, inspect parser results and submit revisions." />
     {['owner', 'officer', 'uploader'].includes(project.role) && <form className="panel form-grid upload" onSubmit={upload}>
-      <label className="drop span-all"><FileUp size={24} /><strong>{files.length ? `${files.length} selected` : 'Select DPR source files'}</strong><span>Choose up to 20 files or a ZIP archive. Combined limit 24 MiB.</span>
+      <label className="drop span-all"><FileUp size={24} /><strong>{files.length ? `${files.length} selected` : 'Select DPR source files'}</strong><span>One PDF up to 40 MiB, or up to 20 files totaling 24 MiB.</span>
         <input type="file" name="files" multiple={!replacement} onChange={event => setFiles(Array.from(event.target.files || []))} required /></label>
       <label>Source role<select name="role">{roles.map(role => <option key={role} value={role}>{readable(role)}</option>)}</select></label>
       <label>Replace active source<select name="supersedes" value={replacement} onChange={event => setReplacement(event.target.value)}>
@@ -203,6 +203,7 @@ export function Facts({ project, path }: WorkspaceProps) {
 }
 
 type Block = { id: string; raw: string | null; locator: string; field: string; formula?: string; method?: string;
+  ocr_text?: string; ocr_confidence?: number;
   review_required?: boolean; review?: { disposition: string; reason: string }; candidates?: string[]; header?: string; header_page?: number; header_locator?: string }
 function RegionDetails({ item, endpoint, project, reload }: { item: Block; endpoint: string; project: WorkspaceProps['project']; reload: WorkspaceProps['reload'] }) {
   const action = useAction()
@@ -225,6 +226,7 @@ function RegionDetails({ item, endpoint, project, reload }: { item: Block; endpo
     }, 'Evidence review saved.')
   }
   return <details><summary>Inspect evidence</summary>
+    {item.ocr_text && <p>OCR read “{item.ocr_text}” (confidence {item.ocr_confidence} / 100).</p>}
     {item.header && <p>Column {item.header}{item.header_page ? ` from page ${item.header_page}` : item.header_locator ? ` at ${item.header_locator}` : ''}</p>}
     {item.candidates && <p>Possible meanings: {item.candidates.join(' or ')}</p>}
     {/^Page \d+/.test(item.locator) && <Button disabled={action.busy} onClick={() => void action.run(async () => {
@@ -235,7 +237,7 @@ function RegionDetails({ item, endpoint, project, reload }: { item: Block; endpo
     {item.review && <p>{readable(item.review.disposition)}: {item.review.reason}</p>}
     {item.review_required && !item.review && editor(project) && <form onSubmit={submit}>
       <label>Review outcome<select value={disposition} onChange={e => choose(e.target.value)}><option value="mapped">Record verified fields</option><option value="decorative">Decorative content</option><option value="unreadable">Unreadable content</option></select></label>
-      {disposition === 'mapped' && <label>Verified fields, one per line<textarea required name="fields" placeholder={'asset_id=B-42\nchainage_system=design\nspan_m=25'} /></label>}
+      {disposition === 'mapped' && <label>Verified fields, one per line<textarea required name="fields" defaultValue={item.ocr_text ? `${item.field}=${item.raw}` : ''} placeholder={'asset_id=B-42\nchainage_system=design\nspan_m=25'} /></label>}
       {disposition === 'mapped' && <label><input type="checkbox" name="more" /> More rows in this region need review</label>}
       <label>Evidence and interpretation<textarea required minLength={3} name="reason" /></label><Button disabled={action.busy}>Save review</Button>
     </form>}{action.notice}</details>

@@ -81,12 +81,12 @@ flowchart TB
 ### 1. Multi-Format Extraction, Vector CAD & Residual Visual Boxing
 **Modules:** [`backend/marg/extraction.py`](backend/marg/extraction.py), [`backend/marg/workbook.py`](backend/marg/workbook.py), [`backend/marg/pdf_layout.py`](backend/marg/pdf_layout.py), [`backend/marg/dimensions.py`](backend/marg/dimensions.py), [`backend/marg/page_batches.py`](backend/marg/page_batches.py)
 
-- **Magic-Byte Dispatch & Bomb Protection (`identify`, `safe_zip`)**: Enforces `24 MiB` streaming read limits (`64 KiB` chunk checks), rejects traversal/symlinks/nested archive bombs (`depth < 2`, max `100` entries), and dispatches `.pdf`, `.xlsx`/`.xlsm`, `.csv`/`.tsv`, `.dxf`, `.geojson`/`.kml`/`.gpx`, `.docx`/`.pptx`, and raster images.
+- **Magic-Byte Dispatch & Bomb Protection (`identify`, `safe_zip`)**: Accepts one standalone PDF up to 40 MiB based on its file signature. Other uploads have a 24 MiB combined limit. Archive expansion retains its own byte and entry limits.
 - **Spreadsheet Formula Guard (`workbook.py`)**: Traverses OOXML spreadsheets with `defusedxml`; cells containing `<f>` formulas preserve both formula expressions and cached `<v>` values with `usable=False`, preventing stale Excel caches from causing false passes.
 - **Native PDF Layout, Residual Grid & Selective OCR (`pdf_layout.py`, `extraction.py`)**:
   - `pypdf` CTM visitors capture up to `40,000` text runs and `1,000` XObject/inline images per batch with normalized `[0..1]` bboxes and multi-page continuation table headers.
   - Poppler `pdftoppm` (`-scale-to 768 -gray`) masks out extracted native runs and clusters uncovered dark pixels (`< 205`) on a `32×32` grid via 4-connected BFS into `unassigned visual region` review items.
-  - When `MARG_ENABLE_OCR=1`, mixed pages crop unmapped regions (`2200 px`) and scanned pages batch `8` pages at `1800 px` through `tesseract --psm 6 tsv` (all OCR results flagged `review_required=True`).
+  - Render enables single-threaded Tesseract. MARG selects up to eight pages per PDF for OCR and marks deferred pages in the evidence list. Eligible mixed pages use a crop from a 2200-pixel render. Full-page OCR uses a 2600-pixel render and sparse-text recognition on wide pages. Explicit labels and parseable values with adequate OCR confidence appear as field suggestions with their original text and bounding box. OCR evidence requires review.
 - **Vector PDF Witness-Line Dimensions (`dimensions.py`)**: Parses raw PDF vector path streams (`m`/`l`/`S` strokes + dimension text labels) to extract true CAD span dimensions (e.g., `25 m` underpass span) directly alongside interactive SVG geometry.
 - **24-Page Checkpointed Batching (`page_batches.py`)**: Processes 1,600+ page DPRs in `24`-page gzipped JSON batches with recursive halving on dense overflows and disk checkpoints.
 

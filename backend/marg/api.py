@@ -429,11 +429,16 @@ def upload(project_id: str, user: Actor, files: Annotated[list[UploadFile], File
     if replaced and (supersedes not in project['active'] or replaced['parent']):
         raise HTTPException(409, 'Select an active top-level source to replace.')
     budget = config.MAX_BYTES
+    if len(files) == 1:
+        header = files[0].file.read(5)
+        files[0].file.seek(0)
+        if header == b'%PDF-':
+            budget = config.MAX_PDF_BYTES
     batches = []
     for file in files:
         data = file.file.read(budget + 1)
         if len(data) > budget:
-            raise HTTPException(413, 'Upload exceeds the 24 MiB combined limit.')
+            raise HTTPException(413, 'Upload exceeds the limit: 40 MiB for one PDF, or 24 MiB combined for other uploads.')
         budget -= len(data)
         name = PurePosixPath((file.filename or 'unknown').replace('\\', '/')).name[:240]
         batches.append((name, data, replaced['role'] if replaced else infer_role(name) if role == 'auto' else role))

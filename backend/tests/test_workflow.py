@@ -862,8 +862,64 @@ def test_tesseract_ocr_tsv_parsing(monkeypatch):
     rows = extraction.ocr(buf.getvalue(), '.png')
     assert len(rows) == 2
     assert rows[0][0] == 'Span 30m' and rows[0][1] == 'Image OCR'
-    assert rows[0][2] == {'bbox': [0.1, 0.1, 0.5, 0.27], 'method': 'ocr'}
-    assert rows[1][0] == 'B-07' and rows[1][2] == {'bbox': [0.1, 0.5, 0.4, 0.7], 'method': 'ocr'}
+    assert rows[0][2] == {'bbox': [0.1, 0.1, 0.5, 0.27], 'method': 'ocr', 'ocr_confidence': 94.0}
+    assert rows[1][0] == 'B-07' and rows[1][2] == {'bbox': [0.1, 0.5, 0.4, 0.7], 'method': 'ocr', 'ocr_confidence': 92.0}
+
+
+def test_ocr_fields_require_labels_parseable_values_and_confidence():
+    from marg.extraction import ocr_field_candidate
+
+    evidence = {'bbox': [.1, .2, .3, .4], 'ocr_confidence': 92}
+    assert ocr_field_candidate('Chainage: 12+350', evidence) == ('chainage', '12+350')
+    assert ocr_field_candidate('Clear span: 25 m', evidence) == ('clear_span', '25 m')
+    assert ocr_field_candidate('25 m', evidence) is None
+    assert ocr_field_candidate('Clear span: 2S m', evidence) is None
+    assert ocr_field_candidate('Clear span: 25 m', dict(evidence, ocr_confidence=62)) is None
+
+
+def test_ocr_timeout_keeps_neighboring_pages_and_original_page_numbers(monkeypatch):
+    import shutil
+    from subprocess import TimeoutExpired
+    from pypdf import PdfWriter
+    from marg import extraction, pdf_layout
+
+    monkeypatch.setenv('MARG_ENABLE_OCR', '1')
+    monkeypatch.setattr(shutil, 'which', lambda name: name)
+    monkeypatch.setattr(pdf_layout, 'previews', lambda data, last, first=1, scale=768: (
+        Image.new('L', (20, 20), 255) for _ in range(first, last + 1)))
+
+    def recognize(image, locator, output, *, sparse):
+        if locator == 'Page 2 OCR':
+            raise TimeoutExpired('tesseract', 30)
+        output.append(('Chainage: 12+350', locator, {'ocr_confidence': 95, 'bbox': [0, 0, 1, 1]}))
+
+    monkeypatch.setattr(extraction, '_tesseract_tsv', recognize)
+    writer = PdfWriter()
+    for _ in range(5):
+        writer.add_blank_page(100, 100)
+    data = BytesIO()
+    writer.write(data)
+    source = dict(role='drawing', blocks=[], records=[], status='parsed', diagnostics=[])
+    extraction.extract_pdf(source, data.getvalue(), first=3, last=5)
+    assert [b['locator'] for b in source['blocks'] if b['field'] == 'chainage'] == ['Page 3 OCR', 'Page 5 OCR']
+    failure, = [b for b in source['blocks'] if b['field'] == 'OCR unavailable']
+    assert failure['locator'] == 'Page 4 OCR'
+    assert failure['review_required']
+
+
+def test_standalone_pdf_gets_larger_upload_budget(client, demo, monkeypatch):
+    from marg import config
+
+    pdf = positioned_pdf([[(20, 375, 'Span: 25 m')]])
+    monkeypatch.setattr(config, 'MAX_BYTES', len(pdf) - 1)
+    monkeypatch.setattr(config, 'MAX_PDF_BYTES', len(pdf))
+    path, _ = demo
+    upload = path + '/uploads'
+    assert client.post(upload, files={'files': ('drawing.pdf', pdf)}).status_code == 201
+    assert client.post(upload, files={'files': ('drawing.pdf', pdf + b' ')}).status_code == 413
+    assert client.post(upload, files={'files': ('fake.pdf', b'x' * len(pdf))}).status_code == 413
+    assert client.post(upload, files=[('files', ('drawing.pdf', pdf)),
+                                      ('files', ('notes.txt', b'notes'))]).status_code == 413
 
 def test_missing_tesseract_reports_unavailability(monkeypatch):
     import shutil
@@ -904,3 +960,40 @@ def test_empty_crop_retries_page_ocr(client, demo, monkeypatch):
     source = response.json()['sources'][0]
     blocks = client.get(f"{path}/sources/{source['id']}/evidence").json()['data']
     assert any(b['raw'] == 'B-42 25 m' and b['review_required'] for b in blocks)
+
+def test_cross_section_interval_keeps_distinct_endpoints_and_source_boxes():
+    from marg.pdf_layout import cross_section_intervals
+    cells = [(x*30, 120, text, [x/10, .2, (x+1)/10, .25]) for x,text in enumerate(
+        ['18','9+200','10+075','875','TCS-12B','Service road'])]
+    row, = cross_section_intervals(cells, 3)
+    fields = row['fields']
+    assert fields['from_chainage']['raw'] == '9+200' and fields['to_chainage']['raw'] == '10+075'
+    assert fields['printed_length']['bbox'] == cells[3][3]
+    assert fields['cross_section_type']['locator'] == 'Page 3 / TCS row 18 / cross_section_type'
+    assert cross_section_intervals(cells[:2] + cells[3:], 3) == []
+    assert cross_section_intervals(cells + [(200, 120, 'extra', [0,0,1,1])], 3) == []
+
+
+def test_pdf_ocr_budget_spans_checkpoints_and_marks_deferred_pages(tmp_path, monkeypatch):
+    from pypdf import PdfReader, PdfWriter
+    from marg import config, extraction, pdf_layout
+
+    monkeypatch.setenv('MARG_ENABLE_OCR', '1')
+    monkeypatch.setattr(config, 'MODE', 'local')
+    monkeypatch.setattr(config, 'ROOT', tmp_path)
+    monkeypatch.setattr(pdf_layout, 'previews', lambda data, last, *, first: iter([None] * (last-first+1)))
+    calls = []
+    def recognize(data, suffix):
+        calls.append(len(PdfReader(BytesIO(data)).pages))
+        return []
+    monkeypatch.setattr(extraction, 'ocr', recognize)
+    writer = PdfWriter()
+    for _ in range(121):
+        writer.add_blank_page(100, 100)
+    stream = BytesIO()
+    writer.write(stream)
+    source = extraction.extract('scanned.pdf', stream.getvalue(), 'drawing', 'budget-test')[0]
+    assert calls == [8]
+    assert source['coverage']['inspected'] == 121
+    assert source['coverage']['ocr_pages_deferred'] == 113
+    assert any(b['field'] == 'OCR deferred' and b['locator'] == 'Page 121' for b in source['blocks'])

@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image, ImageDraw
 
 from .validation import ALIAS
+from .repository import uid
 
 
 def previews(data, pages, first=1, scale=768):
@@ -101,6 +102,33 @@ def residuals(image, covered):
         xs,ys = zip(*group)
         boxes.append([min(xs)/32,min(ys)/32,(max(xs)+1)/32,(max(ys)+1)/32])
     return sorted(boxes, key=lambda b: (b[1], b[0]))
+
+
+def cross_section_intervals(cells, page_no):
+    """Read native TCS register rows with two printed stations and a section code."""
+    code = re.compile(r'TCS-\d+[A-Z]?', re.I)
+    if not any(code.fullmatch(cell[2].strip()) for cell in cells):
+        return []
+    lines = []
+    for cell in sorted(cells, key=lambda c: (-c[1], c[0])):
+        if not lines or lines[-1][0][1] - cell[1] > 2:
+            lines.append([])
+        lines[-1].append(cell)
+    output = []
+    keys = ('serial_number', 'from_chainage', 'to_chainage', 'printed_length', 'cross_section_type', 'description')
+    for line in lines:
+        if len(line) != len(keys):
+            continue
+        line.sort(key=lambda c: c[0])
+        serial, start, end, length, section, description = [c[2].strip() for c in line]
+        if not (serial.isdecimal() and all(re.fullmatch(r'\d+\+\d{3}(?:\.\d+)?', s) for s in (start, end))
+                and re.fullmatch(r'\d+(?:\.\d+)?', length) and code.fullmatch(section) and description):
+            continue
+        locator = f'Page {page_no} / TCS row {serial}'
+        fields = {key: dict(id=uid(), field=key, raw=c[2], bbox=c[3], method='native_pdf',
+                            locator=f'{locator} / {key}') for key, c in zip(keys, line)}
+        output.append(dict(locator=locator, fields=fields, section_role='cross_section_interval'))
+    return output
 
 
 def table_rows(cells, prior, page_no):

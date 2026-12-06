@@ -13,6 +13,7 @@ SERVICE_KEY = os.getenv('SUPABASE_SERVICE_ROLE_KEY', '')
 BUCKET = 'marg-private'
 ORIGINS = [origin.strip().rstrip('/') for origin in os.getenv('MARG_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',') if origin.strip()]
 MAX_BYTES = 24 * 1024 * 1024
+MAX_PDF_BYTES = 40 * 1024 * 1024
 
 if MODE not in {'local', 'shared'}:
     raise RuntimeError('MARG_MODE must be local or shared')

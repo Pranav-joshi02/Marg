@@ -12,7 +12,9 @@ from .config import MAX_BYTES
 from .repository import now, put_blob, uid
 
 ARCHIVE_LIMIT = 100
+OFFICE_PART_LIMIT = 512
 ITEM_LIMIT = 40000
+PDF_OCR_PAGE_LIMIT = 8
 ROLE_NAMES = {'schedule', 'report', 'drawing', 'boq', 'alignment', 'other'}
 
 
@@ -32,10 +34,10 @@ def identify(name, data):
     return '', 'application/octet-stream'
 
 
-def safe_zip(data):
+def safe_zip(data, entry_limit=ARCHIVE_LIMIT):
     with zipfile.ZipFile(BytesIO(data)) as archive:
         files = [item for item in archive.infolist() if not item.is_dir()]
-        if len(files) > ARCHIVE_LIMIT or sum(item.file_size for item in files) > MAX_BYTES:
+        if len(files) > entry_limit or sum(item.file_size for item in files) > MAX_BYTES:
             raise ValueError('Archive exceeds expanded size or entry limit')
         names = set()
         remaining = MAX_BYTES
@@ -130,7 +132,7 @@ class OcrUnavailable(ValueError):
     pass
 
 
-def _tesseract_tsv(image, locator, output):
+def _tesseract_tsv(image, locator, output, *, sparse=False):
     import shutil
     import subprocess
     from tempfile import TemporaryDirectory
@@ -144,7 +146,7 @@ def _tesseract_tsv(image, locator, output):
         img_path = f'{temp}/page.png'
         image.save(img_path, format='PNG')
         proc = subprocess.run(
-            [binary, img_path, 'stdout', '--psm', '6', 'tsv'],
+            [binary, img_path, 'stdout', '--psm', '11' if sparse else '6', 'tsv'],
             capture_output=True,
             text=True,
             encoding='utf-8',
@@ -163,8 +165,9 @@ def _tesseract_tsv(image, locator, output):
         top = int(row['top'])
         right = left + int(row['width'])
         bottom = top + int(row['height'])
-        entry = lines.setdefault(key, {'words': [], 'box': [left, top, right, bottom]})
+        entry = lines.setdefault(key, {'words': [], 'box': [left, top, right, bottom], 'confidence': 100.0})
         entry['words'].append(word)
+        entry['confidence'] = min(entry['confidence'], float(row['conf']))
         box = entry['box']
         box[0] = min(box[0], left)
         box[1] = min(box[1], top)
@@ -177,13 +180,14 @@ def _tesseract_tsv(image, locator, output):
             continue
         l, t, r, b = entry['box']
         bbox = [round(max(0.0, l / w), 4), round(max(0.0, t / h), 4), round(min(1.0, r / w), 4), round(min(1.0, b / h), 4)]
-        output.append((text, locator, {'bbox': bbox, 'method': 'ocr'}))
+        output.append((text, locator, {'bbox': bbox, 'method': 'ocr', 'ocr_confidence': round(entry['confidence'], 1)}))
 
 
 def ocr(data, suffix):
     if os.getenv('MARG_ENABLE_OCR') != '1':
         return []
     import shutil
+    import subprocess
     from PIL import Image
 
     if not shutil.which('tesseract'):
@@ -196,10 +200,21 @@ def ocr(data, suffix):
         pages = min(len(PdfReader(BytesIO(data)).pages), 200)
         if not pages:
             return []
-        stream = previews(data, pages, first=1, scale=1800)
+        stream = previews(data, pages, first=1, scale=2600)
         try:
             for page_no, image in enumerate(stream, 1):
-                _tesseract_tsv(image, f'Page {page_no} OCR', output)
+                locator = f'Page {page_no} OCR'
+                sparse = image is not None and image.width > 1.25 * image.height
+                try:
+                    page_output = []
+                    _tesseract_tsv(image, locator, page_output, sparse=sparse)
+                    output.extend(page_output)
+                except OcrUnavailable as error:
+                    output.append((str(error), locator, {'ocr_failed': True}))
+                except subprocess.TimeoutExpired:
+                    output.append(('Tesseract exceeded the page time limit.', locator, {'ocr_failed': True}))
+                except (OSError, subprocess.CalledProcessError, ValueError) as error:
+                    output.append((f'OCR page reader failed ({type(error).__name__}).', locator, {'ocr_failed': True}))
         finally:
             stream.close()
         return output
@@ -208,10 +223,39 @@ def ocr(data, suffix):
     return output
 
 
-def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None):
+def ocr_field_candidate(raw, metadata):
+    """Suggest only explicit, parseable fields from a localized OCR line."""
+    from .validation import ALIAS, NUMERIC, normalize
+
+    if metadata.get('ocr_confidence', 0) < 75 or not metadata.get('bbox'):
+        return None
+    match = re.fullmatch(r'\s*([\w /().-]{2,40})\s*[:=]\s*(\S.*)', raw)
+    if not match:
+        return None
+    label, value = match.groups()
+    alias = clean_key(label)
+    key = ALIAS.get(alias)
+    if key in NUMERIC and normalize(key, alias, value)[0] is not None:
+        return alias, value
+    if key == 'asset_id' and re.fullmatch(r'[A-Za-z]{1,8}-\d+[A-Za-z]?', value):
+        return alias, value
+    return None
+
+
+def ocr_evidence(raw, locator, metadata):
+    block = {'id': uid(), 'raw': raw, 'field': 'OCR candidate', 'method': 'ocr',
+             'locator': locator, **metadata, 'review_required': True}
+    proposed = ocr_field_candidate(raw, metadata)
+    if proposed is not None:
+        alias, value = proposed
+        block.update(field=alias, raw=value, ocr_text=raw)
+    return block
+
+
+def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None, ocr_budget=PDF_OCR_PAGE_LIMIT):
     from pypdf import PdfReader, PdfWriter
     from .dimensions import page_content
-    from .pdf_layout import inspect_layout, previews, residuals, table_rows
+    from .pdf_layout import cross_section_intervals, inspect_layout, previews, residuals, table_rows
     pdf = pdf or PdfReader(BytesIO(data))
     if pdf.is_encrypted:
         raise ValueError('Encrypted PDF requires authorized decryption')
@@ -229,10 +273,8 @@ def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None):
         region('attachment', 'PDF attachment', f'Embedded file retained in original: {name.name}')
     count = last or len(pdf.pages)
     ocr_pages = []
+    coverage.update(ocr_pages_selected=0, ocr_pages_deferred=0)
     ocr_enabled = os.getenv('MARG_ENABLE_OCR') == '1'
-    def candidate(raw, locator, metadata):
-        blocks.append({'id': uid(), 'raw': raw, 'field': 'OCR candidate', 'method': 'ocr',
-                       'review_required': True, 'locator': locator, **metadata})
     from .cost_register import cost_records
     from .curve_register import curve_records
     for n, preview in zip(range(first, count + 1), previews(data, count, first=first)):
@@ -261,11 +303,20 @@ def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None):
                 block['method'] = 'native_pdf'
             if not page.rotation:
                 section_records = cost_records(runs, n) + curve_records(runs, n)
+                intervals = cross_section_intervals(runs, n)
+                section_records.extend(intervals)
                 for record in section_records:
                     records.append(record)
                     blocks.extend(record['fields'].values())
                 coverage['table_rows'] += len(section_records)
                 rows, header, unmatched = table_rows(runs, header, n)
+                if intervals:
+                    recognized = set()
+                    for interval in intervals:
+                        boxes = [b['bbox'] for b in interval['fields'].values()]
+                        recognized.add((min(b[0] for b in boxes), min(b[1] for b in boxes),
+                                        max(b[2] for b in boxes), max(b[3] for b in boxes)))
+                    unmatched = [bounds for bounds in unmatched if tuple(bounds) not in recognized]
                 for i,bounds in enumerate(unmatched,1):
                     region('unmapped columns', f'{locator} aligned text {i}', 'Verify column headers and units.', bounds)
                 for i, row in enumerate(rows, 1):
@@ -295,7 +346,16 @@ def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None):
             # A readable heading plus one painted image is a common mixed page.
             # Read the crop independently; send complex or full scans through the table pipeline as pages.
             crop_read = False
-            if ocr_enabled and text.strip() and len(images) == 1 and not page.rotation and preview is not None:
+            has_image = any((r-l)*(b-t) >= .01 for l,t,r,b in images)
+            sparse_visual = len(text.split()) < 12 and any(b.get('field') == 'unassigned visual region' for b in blocks[before:])
+            needs_ocr = not text.strip() or has_image or sparse_visual
+            selected = ocr_enabled and needs_ocr and coverage['ocr_pages_selected'] < ocr_budget
+            if selected:
+                coverage['ocr_pages_selected'] += 1
+            elif ocr_enabled and needs_ocr:
+                coverage['ocr_pages_deferred'] += 1
+                region('OCR deferred', locator, 'Document OCR page budget reached. Review the original page.')
+            if selected and text.strip() and len(images) == 1 and not page.rotation and preview is not None:
                 left,top,right,bottom = images[0]
                 if .01 <= (right-left)*(bottom-top) <= .7:
                     rendered = previews(data, n, first=n, scale=2200)
@@ -318,7 +378,7 @@ def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None):
                                                         (x0 + r * crop.width) / hi.width, (y0 + b * crop.height) / hi.height]
                                 else:
                                     metadata['bbox'] = images[0]
-                                candidate(raw, f'{locator} image 1 / {label}', metadata)
+                                blocks.append(ocr_evidence(raw, f'{locator} image 1 / {label}', metadata))
                                 crop_read = True
                                 if len(blocks) >= ITEM_LIMIT:
                                     break
@@ -326,8 +386,7 @@ def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None):
                             region('OCR crop unavailable', locator, str(error), images[0])
                         except Exception as error:
                             region('OCR crop unavailable', locator, f'Crop reader failed ({type(error).__name__}).', images[0])
-            if (images and not crop_read) or not text.strip() or page.rotation or (
-                    source['role'] != 'drawing' and any(b.get('field') == 'unassigned visual region' for b in blocks[before:])):
+            if selected and not crop_read:
                 ocr_pages.append(n)
             coverage['inspected'] += 1
         except Exception as error:
@@ -343,16 +402,20 @@ def extract_pdf(source, data, *, pdf=None, first=1, last=None, header=None):
     if ocr_enabled:
         for start in range(0,len(ocr_pages),8):
             batch = ocr_pages[start:start+8]
-            writer = PdfWriter()
-            for n in batch:
-                writer.add_page(pdf.pages[n-1])
-            stream = BytesIO()
-            writer.write(stream)
             try:
+                writer = PdfWriter()
+                for n in batch:
+                    writer.add_page(pdf.pages[n-1])
+                stream = BytesIO()
+                writer.write(stream)
                 for raw, label, *extra in ocr(stream.getvalue(), '.pdf'):
                     match = re.match(r'Page (\d+)\b(.*)', label)
                     locator = f'Page {batch[int(match[1])-1]}{match[2]}' if match and 1 <= int(match[1]) <= len(batch) else f'OCR batch {batch}'
-                    candidate(raw, locator, extra[0] if extra else {})
+                    metadata = extra[0] if extra else {}
+                    if metadata.get('ocr_failed'):
+                        region('OCR unavailable', locator, raw)
+                    else:
+                        blocks.append(ocr_evidence(raw, locator, metadata))
                     if len(blocks) >= ITEM_LIMIT:
                         coverage['overflow'] = batch[0]
                         region('OCR limit reached', f'Pages {batch[0]}-{ocr_pages[-1]}', 'OCR evidence budget reached. Inspect remaining candidates.')
@@ -408,7 +471,7 @@ def extract(name, data, role, project_id, remaining=None, depth=0, parent=None):
                          for index, row in enumerate(reader, 2)), sheet, blocks, records)
         elif suffix in {'.xlsx', '.xlsm'}:
             from .workbook import MAIN, read_workbook, sheet_rows
-            entries = list(safe_zip(data))
+            entries = list(safe_zip(data, OFFICE_PART_LIMIT))
             for path, _ in entries:
                 if path.startswith(('xl/media/', 'xl/charts/', 'xl/embeddings/', 'xl/drawings/')) and '/_rels/' not in path:
                     blocks.append({'id': uid(), 'field': 'embedded object', 'locator': path, 'raw': path, 'review_required': True})
@@ -464,13 +527,12 @@ def extract(name, data, role, project_id, remaining=None, depth=0, parent=None):
         elif suffix in {'.png', '.jpg', '.tiff', '.webp'}:
             blocks.append({'id': uid(), 'field': 'image', 'locator': 'Source image', 'raw': 'Verify image contents against original.', 'review_required': True})
             for line, locator, *extra in ocr(data, suffix):
-                blocks.append({'id': uid(), 'field': 'OCR candidate', 'raw': line, 'locator': locator, 'review_required': True,
-                               'method': 'ocr', **(extra[0] if extra else {})})
+                blocks.append(ocr_evidence(line, locator, extra[0] if extra else {}))
             source['status'] = 'partial'
             source['diagnostics'].append('Image registered. OCR text requires manual verification.')
         elif suffix in {'.docx', '.pptx'}:
             from defusedxml.ElementTree import fromstring
-            for path, blob in safe_zip(data):
+            for path, blob in safe_zip(data, OFFICE_PART_LIMIT):
                 if re.search(r'/(?:media|charts|embeddings|diagrams)/', path) and '/_rels/' not in path:
                     blocks.append({'id': uid(), 'field': 'embedded object', 'locator': path, 'raw': path, 'review_required': True})
                 if path == 'word/document.xml' or re.fullmatch(r'(?:ppt/slides/slide\d+|ppt/notesSlides/notesSlide\d+|word/(?:header\d+|footer\d+|footnotes|endnotes|comments))\.xml', path):

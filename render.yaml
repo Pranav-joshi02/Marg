@@ -20,6 +20,8 @@ services:
       - key: MARG_DISABLE_AUTH
         value: "1"
       - key: MARG_ENABLE_OCR
-        value: "0"
+        value: "1"
+      - key: OMP_THREAD_LIMIT
+        value: "1"
       - key: MARG_ORIGINS
         sync: false

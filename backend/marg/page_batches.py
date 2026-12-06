@@ -14,6 +14,7 @@ from .repository import put_blob
 
 
 def extract_batches(source, data, pdf, reader):
+    from .extraction import PDF_OCR_PAGE_LIMIT
     size = 24
     total = len(pdf.pages)
     identity = source.get('key','').split('/')[0] or 'evaluation'
@@ -27,11 +28,12 @@ def extract_batches(source, data, pdf, reader):
     cache.mkdir(parents=True, exist_ok=True)
     batches = source['page_batches'] = []
     stats = source['coverage']
-    stats.update(pages=total,inspected=0,regions=0,unresolved=0,table_rows=0)
+    stats.update(pages=total,inspected=0,regions=0,unresolved=0,table_rows=0,ocr_pages_selected=0,ocr_pages_deferred=0)
     header = None
     def process(first,last):
         nonlocal header
-        stamp = sha256(json.dumps(header).encode()).hexdigest()[:16]
+        remaining = PDF_OCR_PAGE_LIMIT - stats['ocr_pages_selected']
+        stamp = sha256(json.dumps([header, remaining]).encode()).hexdigest()[:16]
         path = cache / f'{first}-{last}-{stamp}.json.gz'
         packet = None
         if path.exists():
@@ -41,7 +43,7 @@ def extract_batches(source, data, pdf, reader):
                 packet = None
         if packet is None:
             packet = dict(role=source['role'],blocks=[],records=[],status='parsed',diagnostics=[])
-            reader(packet,data,pdf=pdf,first=first,last=last,header=header)
+            reader(packet,data,pdf=pdf,first=first,last=last,header=header,ocr_budget=remaining)
             if packet['coverage'].get('overflow') and first < last:
                 mid = (first+last)//2
                 process(first,mid)
@@ -59,6 +61,8 @@ def extract_batches(source, data, pdf, reader):
         blobkey = f'{identity}/extraction/{sha256(blob).hexdigest()}.gz'
         put_blob(blobkey,blob,'application/gzip')
         cov = packet['coverage']
+        for key in ('ocr_pages_selected', 'ocr_pages_deferred'):
+            stats[key] += cov.get(key, 0)
         batches.append(dict(first=first,last=last,key=blobkey,inspected=cov['inspected'],blocks=len(packet['blocks'])))
         for key in ('inspected','regions','unresolved','table_rows'):
             stats[key] += cov[key]
