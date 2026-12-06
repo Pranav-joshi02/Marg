@@ -46,7 +46,7 @@ Run the same shared Compose command as above. On native Linux Docker Engine, add
 
 ## Optional OCR, Ollama and Gemini
 
-- Set `MARG_INSTALL_OCR=1` and rebuild to install Docling, RapidOCR and their runtime dependencies. The first OCR job may download model assets. The `marg_data` volume also stores the cache.
+- The backend Docker image pre-installs Poppler (`pdftoppm`) and `tesseract-ocr` (`tesseract-ocr-eng`). Local and shared Compose enable `MARG_ENABLE_OCR=1` with `OMP_THREAD_LIMIT=1` by default to keep CPU and memory bounded; set `MARG_ENABLE_OCR=0` to disable OCR.
 - To enable semantic clause search in shared mode, set `OLLAMA_EMBED_MODEL=nomic-embed-text` in `.env.compose.shared` and start the Ollama profile. The database expects a model that returns 768 dimensions.
 
 ```powershell
@@ -61,7 +61,7 @@ docker compose --env-file .env.compose.shared -f compose.yaml -f compose.shared.
 
 ## Parsing coverage and local evaluation
 
-The local Compose stack uses SQLite and filesystem storage. Native parsing, PDF previews, coverage inspection and officer review run without account credentials. The backend image installs Poppler. For a host Python installation, put `pdftoppm` on PATH to enable rendered-page inspection and previews. OCR is optional and uses locally installed models. Allow for model downloads or provision the cache before offline use.
+The local Compose stack uses SQLite and filesystem storage. Native parsing, PDF previews, coverage inspection and officer review run without account credentials. The backend image installs Poppler and Tesseract OCR (`tesseract-ocr-eng`). For a host Python installation, put `pdftoppm` and `tesseract` on PATH to enable rendered-page inspection, previews, and OCR.
 
 New PDF uploads expose extraction coverage under Source evidence. Filter for items awaiting review, open a source page, and inspect the highlighted region. An officer can record verified fields, retain a region for additional rows, or classify it as decorative or unreadable. Reviewed field values retain the evidence block ID and create a new audit revision. Use source replacement to reprocess a previously imported original while retaining its earlier checks.
 

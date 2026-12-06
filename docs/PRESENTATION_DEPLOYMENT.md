@@ -6,7 +6,7 @@ This deployment uses a single synthetic Western Bypass Corridor workspace. All v
 
 ## Render
 
-Connect the source repository and create a Blueprint with path `render.presentation.yaml`. Set `MARG_ORIGINS` to the exact Cloudflare Pages origin, including HTTPS, without a trailing slash. The Blueprint starts a single Free Docker web service with native document extraction and Poppler. It needs no Supabase keys. Copy its assigned HTTPS origin. Verify `/health` returns mode `local` and `/api/v1/projects` returns the synthetic project without a token.
+Connect the source repository and create a Blueprint with path `render.yaml`. Set `MARG_ORIGINS` to the exact Cloudflare Pages origin, including HTTPS, without a trailing slash. The Blueprint starts a single Free Docker web service with native document extraction, Poppler, and single-threaded Tesseract OCR (`MARG_ENABLE_OCR=1`, `OMP_THREAD_LIMIT=1`). It needs no Supabase keys. Copy its assigned HTTPS origin. Verify `/health` returns mode `local` and `/api/v1/projects` returns the synthetic project without a token.
 
 ## Cloudflare Pages
 
@@ -17,4 +17,4 @@ Use root directory `frontend`, build command `npm run build`, and output directo
 
 With Direct Upload, set both variables in the local shell before building and upload the generated `frontend/out`. A dashboard variable cannot modify a previously exported bundle.
 
-Open `/projects` in a private window and select Western Bypass Corridor. Open an observation and both source records. For live processing, use the small native files in `fixtures/officer-review`. The initial deployment keeps OCR off.
+Open `/projects` in a private window and select Western Bypass Corridor. Open an observation and both source records. For live processing, use the small native files in `fixtures/officer-review`. Single-threaded Tesseract OCR (`MARG_ENABLE_OCR=1`, `OMP_THREAD_LIMIT=1`) is enabled on the presentation deployment within the 8-page PDF OCR budget.

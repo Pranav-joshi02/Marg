@@ -15,7 +15,7 @@ The demo uses a synthetic corridor with source-coded differences in span, width 
 | Service | Implemented prototype workflow | Remaining work from the specification |
 | --- | --- | --- |
 | S01 Intake and registry | Content hashes, source inventory, private originals, bounded nested ZIP, source roles and replacement lineage | Resumable multipart, quotas, malware service and full attachment discovery |
-| S02 Layout and OCR | Native text PDF and OOXML paragraph extraction, optional Docling/RapidOCR fallback, partial diagnostics | Page geometry, region selection, OCR quality metrics and multi-parser agreement |
+| S02 Layout and OCR | Native text PDF and OOXML paragraph extraction, selective Tesseract OCR fallback (with `LimitReachedError` routing, priority budget, `autocontrast(cutoff=0.2)`, and `tessedit_do_invert=0`), partial diagnostics | Rotated native CAD coordinate normalization, multi-parser agreement, and domain corpus benchmarks |
 | S03 Table and BOQ | CSV/TSV, XLSX/XLSM sheets, cell locators, hidden sheets, formulas, merged-range inventory and Decimal line arithmetic | Multi-row and repeated header inference, PDF table extraction, subtotals and unit/currency reconciliation |
 | S04 Drawing intelligence | Native DXF text indexing, labelled text claims from PDFs and structured GAD register comparison | Dimension associations, calibrated vector/raster overlays, title block inference and CAD conversions |
 | S05 Normalization and identity | Unit and chainage normalization, asset ID and reference-system matching, generic fields and provenance | Synonym mapping editor, entity candidate queue, chainage equations and corrections |
